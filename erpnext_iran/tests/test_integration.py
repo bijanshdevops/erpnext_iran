@@ -396,6 +396,15 @@ class TestIranLocalization(FrappeTestCase):
 		self.assertEqual(si.total_taxes_and_charges, 200_000)
 		si.submit()
 
+		# Print and Moadian must agree with the posted VAT even when only one line is taxable.
+		invoice = get_moadian_payload(si.name)["payload"]
+		self.assertEqual([(row["vra"], row["vam"]) for row in invoice["body"]], [(10, 200_000), (0, 0)])
+		self.assertEqual(invoice["header"]["tvam"], si.base_total_taxes_and_charges)
+		self.assertEqual(invoice["header"]["tbill"], si.base_grand_total)
+		html = frappe.get_print("Sales Invoice", si.name, print_format="IR Official Invoice")
+		self.assertIn("2,700,000", html)
+		self.assertNotIn("2,750,000", html)
+
 		purchase_template = frappe.db.get_value("Purchase Taxes and Charges Template", {"company": COMPANY}, "name")
 		pi = frappe.get_doc(
 			{
@@ -786,6 +795,21 @@ class TestIranLocalization(FrappeTestCase):
 			sender.process_queue()  # sends
 			sender.process_queue()  # checks
 		self.assertEqual(status(missing).ir_moadian_status, "Accepted")
+
+	def test_moadian_incomplete_item_taxes_do_not_block_other_invoices(self):
+		from erpnext_iran.moadian import sender
+
+		server, _key, invoice, status = self.moadian_env()
+		broken, valid = invoice(1_000_000), invoice(2_000_000)
+		filters = {"parenttype": "Sales Invoice", "parent": broken}
+		if frappe.get_meta("Sales Invoice").has_field("item_wise_tax_details"):
+			frappe.db.delete("Item Wise Tax Detail", filters)
+		else:
+			frappe.db.set_value("Sales Taxes and Charges", filters, "item_wise_tax_detail", None)
+		self.assertRaises(frappe.ValidationError, get_moadian_payload, broken)
+		self.assertEqual(sender.send_invoices([broken, valid], session=server), {broken: "Pending", valid: "Sent"})
+		self.assertIn("Not sent", status(broken).ir_moadian_error)
+		self.assertEqual(len(server.invoices), 1)
 
 	def test_moadian_cancel_correct_return(self):
 		from erpnext.accounts.doctype.sales_invoice.sales_invoice import make_sales_return

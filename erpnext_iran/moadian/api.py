@@ -7,7 +7,7 @@ from frappe import _
 from frappe.model.naming import getseries
 from frappe.utils import get_datetime, get_system_timezone
 
-from erpnext_iran.moadian.payload import build_payload, compute_invoice_lines, validate_payload
+from erpnext_iran.moadian.payload import InvoiceTaxError, build_payload, compute_invoice_lines, validate_payload
 from erpnext_iran.moadian.taxid import generate_tax_id
 from erpnext_iran.utils.settings import get_settings
 
@@ -104,6 +104,9 @@ def make_payload(doc, cancellation=False):
 def get_moadian_payload(sales_invoice):
 	doc = frappe.get_doc("Sales Invoice", sales_invoice)
 	doc.check_permission("read")
-	payload = make_payload(doc, cancellation=doc.docstatus == 2 and bool(doc.get("ir_cancel_tax_id")))
+	try:
+		payload = make_payload(doc, cancellation=doc.docstatus == 2 and bool(doc.get("ir_cancel_tax_id")))
+	except InvoiceTaxError as exc:
+		frappe.throw(_(str(exc)))
 	return {"payload": payload, "problems": validate_payload(payload)}
 
