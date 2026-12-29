@@ -30,6 +30,18 @@ class InvoiceTaxError(ValueError):
 	"""The recorded taxes cannot be represented safely on the official invoice."""
 
 
+FIXED_CHARGE = "A fixed or per-unit charge cannot be reported as VAT; add it (freight, for example) as an invoice item"
+
+
+def _is_fixed_charge(tax):
+	return tax.get("charge_type") in ("Actual", "On Item Quantity")
+
+
+def _differs(amount, recorded, lines):
+	"""Rounding to whole rials moves a sum by up to half a rial per line; more is a real mismatch."""
+	return abs(_flt(amount) - _flt(recorded)) > max(lines, 1)
+
+
 def item_tax_rates(doc):
 	"""ERPNext v15 stores a JSON map by item code on each tax row."""
 	rates = {}
@@ -67,8 +79,8 @@ def _taxes_by_item_row(doc):
 		if not item or item not in items or not tax or tax not in taxes:
 			raise InvoiceTaxError("Item-wise tax detail refers to an unknown invoice row")
 		amount = _flt(detail.get("amount"))
-		if amount and taxes[tax].get("charge_type") in ("Actual", "On Item Quantity"):
-			raise InvoiceTaxError("A fixed or per-unit charge cannot be reported as a VAT percentage")
+		if amount and _is_fixed_charge(taxes[tax]):
+			raise InvoiceTaxError(FIXED_CHARGE)
 		rate, total = by_item.get(item, (0.0, 0.0))
 		by_item[item] = (rate + _flt(detail.get("rate")), total + amount)
 		by_tax[tax] = by_tax.get(tax, 0.0) + amount
@@ -76,7 +88,7 @@ def _taxes_by_item_row(doc):
 	# An exempt line may have no detail. A missing or incomplete taxable breakdown is unsafe.
 	for name, tax in taxes.items():
 		recorded = tax.get("base_tax_amount_after_discount_amount")
-		if recorded is not None and _rial(by_tax.get(name)) != _rial(recorded):
+		if recorded is not None and _differs(by_tax.get(name), recorded, len(items)):
 			raise InvoiceTaxError("Item-wise taxes do not match the invoice tax row")
 	return by_item
 
@@ -87,6 +99,11 @@ def compute_invoice_lines(doc, default_vat_rate=0):
 	if by_row is None and rates is None and doc.get("docstatus") in (1, 2):
 		# Only a draft may use today's default when legacy tax details are unavailable.
 		raise InvoiceTaxError("Missing or invalid item-wise tax details on the posted invoice")
+	if by_row is None and any(
+		_is_fixed_charge(tax) and _flt(tax.get("base_tax_amount_after_discount_amount"))
+		for tax in doc.get("taxes") or []
+	):
+		raise InvoiceTaxError(FIXED_CHARGE)
 	lines = []
 	for row in doc.get("items") or []:
 		qty = abs(_flt(row.get("qty")))
@@ -127,7 +144,7 @@ def compute_invoice_lines(doc, default_vat_rate=0):
 		)
 	recorded_tax = doc.get("base_total_taxes_and_charges")
 	if recorded_tax is not None and (by_row is not None or doc.get("docstatus") in (1, 2)):
-		if sum(line["vat_amount"] for line in lines) != abs(_rial(recorded_tax)):
+		if _differs(sum(line["vat_amount"] for line in lines), abs(_flt(recorded_tax)), len(lines)):
 			raise InvoiceTaxError("Line VAT does not match the invoice tax total")
 	return lines
 

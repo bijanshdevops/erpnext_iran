@@ -9,8 +9,16 @@ fiscal-year handling and validation, then re-cuts the periods on Jalali month bo
 import sys
 
 import frappe
+from frappe.utils import getdate
 
-from erpnext_iran.utils.jalali_periods import jalali_periods, month_label, period_key, range_label, year_label
+from erpnext_iran.utils.jalali_periods import (
+	jalali_periods,
+	month_label,
+	period_key,
+	range_label,
+	split_at,
+	year_label,
+)
 from erpnext_iran.utils.settings import get_settings
 
 FINANCIAL_STATEMENTS = "erpnext.accounts.report.financial_statements"
@@ -57,6 +65,7 @@ def get_period_list(
 	company=None,
 	reset_period_on_fy_change=True,
 	ignore_fiscal_year=False,
+	**kwargs,  # newer ERPNext versions: split_on_fiscal_year, ...
 ):
 	periods = _original(
 		from_fiscal_year,
@@ -69,6 +78,7 @@ def get_period_list(
 		company,
 		reset_period_on_fy_change,
 		ignore_fiscal_year,
+		**kwargs,
 	)
 	if not periods or not get_settings().jalali_report_periods:
 		return periods
@@ -81,15 +91,24 @@ def get_period_list(
 
 	from erpnext.accounts.utils import get_fiscal_year
 
+	cuts = jalali_periods(year_start_date, year_end_date, MONTHS[periodicity])
+	if kwargs.get("split_on_fiscal_year") and not ignore_fiscal_year:
+		cuts = split_at(cuts, lambda date: getdate(get_fiscal_year(date, company=company)[2]))
+
 	result = []
-	for from_date, to_date in jalali_periods(year_start_date, year_end_date, MONTHS[periodicity]):
+	for from_date, to_date in cuts:
 		period = frappe._dict(from_date=from_date, to_date=to_date)
 		if not ignore_fiscal_year:
 			period.to_date_fiscal_year = get_fiscal_year(to_date, company=company)[0]
 			period.from_date_fiscal_year_start_date = get_fiscal_year(from_date, company=company)[1]
 		result.append(period)
 
+	used_keys = set()
 	for period in result:
+		key = period_key(period.to_date)
+		if key in used_keys:  # a fiscal year ending inside a Jalali month splits it in two
+			key = f"{key}_{period.to_date.day}"
+		used_keys.add(key)
 		if periodicity == "Monthly" and not accumulated_values:
 			label = month_label(period.to_date)
 		elif not accumulated_values:
@@ -99,7 +118,7 @@ def get_period_list(
 		else:
 			label = range_label(result[0].from_date, period.to_date)
 		period.update(
-			key=period_key(period.to_date),
+			key=key,
 			label=label,
 			year_start_date=year_start_date,
 			year_end_date=year_end_date,

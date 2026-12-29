@@ -42,7 +42,7 @@
         },
         "پیش‌پرداخت‌ها": {
           "account_number": "1106",
-          "پیش‌پرداخت خرید": {"account_number": "110601"},
+          "پیش‌پرداخت خرید": {"account_number": "110601", "account_type": "Payable"},
           "پیش‌پرداخت هزینه‌ها": {"account_number": "110602"},
           "پیش‌پرداخت مالیات": {"account_number": "110603"}
         }
@@ -106,7 +106,7 @@
         },
         "پیش‌دریافت‌ها": {
           "account_number": "2103",
-          "پیش‌دریافت فروش": {"account_number": "210301"}
+          "پیش‌دریافت فروش": {"account_number": "210301", "account_type": "Receivable"}
         },
         "ذخایر": {
           "account_number": "2104",

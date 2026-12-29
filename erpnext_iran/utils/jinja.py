@@ -18,9 +18,15 @@ def amount_in_words_fa(amount, currency="ریال"):
 
 
 def ir_invoice_lines(doc):
-	from erpnext_iran.moadian.api import get_invoice_lines
+	from frappe import _
 
-	return get_invoice_lines(doc)
+	from erpnext_iran.moadian.api import get_invoice_lines
+	from erpnext_iran.moadian.payload import InvoiceTaxError
+
+	try:
+		return get_invoice_lines(doc)
+	except InvoiceTaxError as exc:
+		raise InvoiceTaxError(_(str(exc))) from exc  # shown to the user, in their language
 
 
 def ir_invoice_totals(lines):
