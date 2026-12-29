@@ -8,6 +8,7 @@ from erpnext_iran.utils.jalali_periods import (
 	period_key,
 	range_label,
 	season_range,
+	split_at,
 	year_label,
 )
 
@@ -75,3 +76,16 @@ class TestSeasonRange(unittest.TestCase):
 		start, end = season_range(1403, 4)
 		self.assertEqual(jalali.to_jalali(end), (1403, 12, 30))
 		self.assertEqual(end, jalali.jalali_year_range(1403)[1])
+
+	def test_split_at_fiscal_year_end(self):
+		def year_end(date):  # fiscal years ending on 30 June and 31 December
+			return D(date.year, 6, 30) if date <= D(date.year, 6, 30) else D(date.year, 12, 31)
+
+		self.assertEqual(
+			split_at([(D(2026, 3, 21), D(2026, 6, 21)), (D(2026, 6, 22), D(2026, 9, 22))], year_end),
+			[
+				(D(2026, 3, 21), D(2026, 6, 21)),
+				(D(2026, 6, 22), D(2026, 6, 30)),
+				(D(2026, 7, 1), D(2026, 9, 22)),
+			],
+		)

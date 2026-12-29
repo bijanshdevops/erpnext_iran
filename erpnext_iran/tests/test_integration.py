@@ -153,6 +153,14 @@ class TestIranLocalization(FrappeTestCase):
 		self.assertEqual(income.get("j1405_07", 0), 0)
 		self.assertAlmostEqual(sum(income[c["fieldname"]] for c in period_columns), income["total"], places=2)
 
+		# the other statements built on the same periods, plain and accumulated
+		for name in ("balance_sheet", "cash_flow", "gross_and_net_profit_report"):
+			report = frappe.get_module(f"erpnext.accounts.report.{name}.{name}")
+			report_periods.apply()
+			for accumulated in (0, 1):
+				columns = report.execute(frappe._dict(filters, accumulated_values=accumulated))[0]
+				self.assertEqual(len([c for c in columns if c["fieldname"].startswith("j1405_")]), 12, name)
+
 		# switched off: ERPNext's own Gregorian months
 		frappe.db.set_single_value("Iran Localization Settings", "jalali_report_periods", 0)
 		frappe.clear_document_cache("Iran Localization Settings", "Iran Localization Settings")
@@ -395,6 +403,28 @@ class TestIranLocalization(FrappeTestCase):
 		si.insert()
 		self.assertEqual(si.total_taxes_and_charges, 200_000)
 		si.submit()
+
+		# Print and Moadian must agree with the posted VAT even when only one line is taxable.
+		invoice = get_moadian_payload(si.name)["payload"]
+		self.assertEqual([(row["vra"], row["vam"]) for row in invoice["body"]], [(10, 200_000), (0, 0)])
+		self.assertEqual(invoice["header"]["tvam"], si.base_total_taxes_and_charges)
+		self.assertEqual(invoice["header"]["tbill"], si.base_grand_total)
+		html = frappe.get_print("Sales Invoice", si.name, print_format="IR Official Invoice")
+		self.assertIn("2,700,000", html)
+		self.assertNotIn("2,750,000", html)
+
+		# amounts and a discount that leave fractions of a rial: still printed and reported
+		odd = frappe.copy_doc(si)
+		odd.items[0].rate, odd.items[1].rate = 1_234_567, 999
+		odd.apply_discount_on, odd.discount_amount = "Net Total", 1001
+		odd.insert()
+		odd.reload()
+		odd.submit()
+		header = get_moadian_payload(odd.name)["payload"]["header"]
+		self.assertAlmostEqual(header["tvam"], odd.base_total_taxes_and_charges, delta=2)
+		self.assertTrue(frappe.get_print("Sales Invoice", odd.name, print_format="IR Official Invoice"))
+		odd.reload()
+		odd.cancel()  # out of the VAT return below
 
 		purchase_template = frappe.db.get_value("Purchase Taxes and Charges Template", {"company": COMPANY}, "name")
 		pi = frappe.get_doc(
@@ -787,6 +817,21 @@ class TestIranLocalization(FrappeTestCase):
 			sender.process_queue()  # checks
 		self.assertEqual(status(missing).ir_moadian_status, "Accepted")
 
+	def test_moadian_incomplete_item_taxes_do_not_block_other_invoices(self):
+		from erpnext_iran.moadian import sender
+
+		server, _key, invoice, status = self.moadian_env()
+		broken, valid = invoice(1_000_000), invoice(2_000_000)
+		filters = {"parenttype": "Sales Invoice", "parent": broken}
+		if frappe.get_meta("Sales Invoice").has_field("item_wise_tax_details"):
+			frappe.db.delete("Item Wise Tax Detail", filters)
+		else:
+			frappe.db.set_value("Sales Taxes and Charges", filters, "item_wise_tax_detail", None)
+		self.assertRaises(frappe.ValidationError, get_moadian_payload, broken)
+		self.assertEqual(sender.send_invoices([broken, valid], session=server), {broken: "Pending", valid: "Sent"})
+		self.assertIn("Not sent", status(broken).ir_moadian_error)
+		self.assertEqual(len(server.invoices), 1)
+
 	def test_moadian_cancel_correct_return(self):
 		from erpnext.accounts.doctype.sales_invoice.sales_invoice import make_sales_return
 
@@ -929,7 +974,7 @@ class TestIranLocalization(FrappeTestCase):
 		self.assertEqual(slip.ir_insurable_wage, insurable)
 		self.assertEqual(amounts["IR_SS"], round(insurable * 0.07))
 		self.assertEqual(slip.ir_employer_insurance, round(insurable * 0.23))
-		taxable = gross - round(amounts["IR_SS"] * 0.285714)
+		taxable = gross - round(amounts["IR_SS"] * 2 / 7)
 		self.assertEqual(slip.ir_taxable_income, taxable)
 		self.assertEqual(amounts["IR_TAX"], round((taxable - 400_000_000) * 0.10))  # first taxed step
 		self.assertEqual(slip.net_pay, gross - amounts["IR_SS"] - amounts["IR_TAX"])

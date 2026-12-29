@@ -266,6 +266,11 @@ Moadian Messages,پیام‌های سامانه مودیان
 Set the {0} in Iran Localization Settings,{0} را در تنظیمات بومی‌سازی ایران مشخص کنید
 Cannot read the {0} at {1}: {2},{0} در مسیر {1} خوانده نشد: {2}
 Not sent: {0},ارسال نشد: {0}
+Missing or invalid item-wise tax details on the posted invoice,جزئیات مالیات اقلام فاکتور ثبت‌شده موجود نیست یا معتبر نیست
+Item-wise tax detail refers to an unknown invoice row,جزئیات مالیات کالا به ردیفی اشاره دارد که در فاکتور وجود ندارد
+"A fixed or per-unit charge cannot be reported as VAT; add it (freight, for example) as an invoice item","مبلغ ثابت یا هزینه به ازای هر واحد را نمی‌توان مالیات بر ارزش افزوده گزارش کرد؛ آن را (مثلاً کرایهٔ حمل) به‌صورت یک ردیف کالا یا خدمت در فاکتور وارد کنید"
+Item-wise taxes do not match the invoice tax row,جمع مالیات اقلام با ردیف مالیات فاکتور مطابقت ندارد
+Line VAT does not match the invoice tax total,جمع مالیات بر ارزش افزوده اقلام با کل مالیات فاکتور مطابقت ندارد
 Moadian sending failed,ارسال به سامانه مودیان ناموفق بود
 Moadian inquiry failed,استعلام از سامانه مودیان ناموفق بود
 Test Moadian Connection,آزمایش اتصال به سامانه مودیان

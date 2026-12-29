@@ -26,8 +26,24 @@ def _rial(value):
 	return int(round(_flt(value)))
 
 
+class InvoiceTaxError(ValueError):
+	"""The recorded taxes cannot be represented safely on the official invoice."""
+
+
+FIXED_CHARGE = "A fixed or per-unit charge cannot be reported as VAT; add it (freight, for example) as an invoice item"
+
+
+def _is_fixed_charge(tax):
+	return tax.get("charge_type") in ("Actual", "On Item Quantity")
+
+
+def _differs(amount, recorded, lines):
+	"""Rounding to whole rials moves a sum by up to half a rial per line; more is a real mismatch."""
+	return abs(_flt(amount) - _flt(recorded)) > max(lines, 1)
+
+
 def item_tax_rates(doc):
-	"""{item_code: total rate} parsed from item_wise_tax_detail, or None when unavailable."""
+	"""ERPNext v15 stores a JSON map by item code on each tax row."""
 	rates = {}
 	for tax in doc.get("taxes") or []:
 		detail = tax.get("item_wise_tax_detail")
@@ -41,14 +57,53 @@ def item_tax_rates(doc):
 		if not isinstance(detail, dict):
 			return None
 		for item_code, value in detail.items():
+			if isinstance(value, (list, tuple)) and not value:
+				return None
 			rate = value[0] if isinstance(value, (list, tuple)) else value
 			rates[item_code] = rates.get(item_code, 0.0) + _flt(rate)
 	return rates
 
 
+def _taxes_by_item_row(doc):
+	"""ERPNext v16 records company-currency amounts per item/tax row, including rounding adjustments."""
+	details = doc.get("item_wise_tax_details")
+	if details is None:
+		return None  # v15
+
+	items = {row.get("name") for row in doc.get("items") or []}
+	taxes = {row.get("name"): row for row in doc.get("taxes") or []}
+	by_item = {}
+	by_tax = {}
+	for detail in details:
+		item, tax = detail.get("item_row"), detail.get("tax_row")
+		if not item or item not in items or not tax or tax not in taxes:
+			raise InvoiceTaxError("Item-wise tax detail refers to an unknown invoice row")
+		amount = _flt(detail.get("amount"))
+		if amount and _is_fixed_charge(taxes[tax]):
+			raise InvoiceTaxError(FIXED_CHARGE)
+		rate, total = by_item.get(item, (0.0, 0.0))
+		by_item[item] = (rate + _flt(detail.get("rate")), total + amount)
+		by_tax[tax] = by_tax.get(tax, 0.0) + amount
+
+	# An exempt line may have no detail. A missing or incomplete taxable breakdown is unsafe.
+	for name, tax in taxes.items():
+		recorded = tax.get("base_tax_amount_after_discount_amount")
+		if recorded is not None and _differs(by_tax.get(name), recorded, len(items)):
+			raise InvoiceTaxError("Item-wise taxes do not match the invoice tax row")
+	return by_item
+
+
 def compute_invoice_lines(doc, default_vat_rate=0):
-	taxes = doc.get("taxes") or []
-	rates = item_tax_rates(doc) if taxes else {}
+	by_row = _taxes_by_item_row(doc)
+	rates = item_tax_rates(doc) if by_row is None else None
+	if by_row is None and rates is None and doc.get("docstatus") in (1, 2):
+		# Only a draft may use today's default when legacy tax details are unavailable.
+		raise InvoiceTaxError("Missing or invalid item-wise tax details on the posted invoice")
+	if by_row is None and any(
+		_is_fixed_charge(tax) and _flt(tax.get("base_tax_amount_after_discount_amount"))
+		for tax in doc.get("taxes") or []
+	):
+		raise InvoiceTaxError(FIXED_CHARGE)
 	lines = []
 	for row in doc.get("items") or []:
 		qty = abs(_flt(row.get("qty")))
@@ -61,13 +116,13 @@ def compute_invoice_lines(doc, default_vat_rate=0):
 			unit_price = after_discount / qty if qty else 0
 		discount = before_discount - after_discount
 
-		if not taxes:
-			vat_rate = 0.0
-		elif rates is None:
-			vat_rate = _flt(default_vat_rate)
+		if by_row is not None:
+			vat_rate, amount = by_row.get(row.get("name"), (0.0, 0.0))
+			vat_amount = abs(_rial(amount))
 		else:
-			vat_rate = rates.get(row.get("item_code") or row.get("item_name"), 0.0)
-		vat_amount = _rial(after_discount * vat_rate / 100)
+			key = row.get("item_code") or row.get("item_name")
+			vat_rate = rates.get(key, 0.0) if rates is not None else _flt(default_vat_rate)
+			vat_amount = _rial(after_discount * vat_rate / 100)
 
 		lines.append(
 			{
@@ -87,6 +142,10 @@ def compute_invoice_lines(doc, default_vat_rate=0):
 				"total": after_discount + vat_amount,
 			}
 		)
+	recorded_tax = doc.get("base_total_taxes_and_charges")
+	if recorded_tax is not None and (by_row is not None or doc.get("docstatus") in (1, 2)):
+		if _differs(sum(line["vat_amount"] for line in lines), abs(_flt(recorded_tax)), len(lines)):
+			raise InvoiceTaxError("Line VAT does not match the invoice tax total")
 	return lines
 
 

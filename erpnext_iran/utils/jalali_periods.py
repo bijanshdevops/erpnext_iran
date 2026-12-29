@@ -31,6 +31,17 @@ def jalali_periods(start, end, months):
 	return periods
 
 
+def split_at(periods, last_day):
+	"""Cut periods where a fiscal year ends inside them; last_day(date) is the end of date's year."""
+	result = []
+	for start, end in periods:
+		while (year_end := last_day(start)) < end:
+			result.append((start, year_end))
+			start = year_end + ONE_DAY
+		result.append((start, end))
+	return result
+
+
 def period_key(to_date):
 	jy, jm, _ = to_jalali(to_date)
 	return f"j{jy}_{jm:02d}"

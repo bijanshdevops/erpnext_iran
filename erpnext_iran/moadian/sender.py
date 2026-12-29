@@ -16,7 +16,7 @@ from frappe.utils import add_to_date, now_datetime
 
 from erpnext_iran.moadian.api import get_memory_id, make_payload
 from erpnext_iran.moadian.client import PRODUCTION_URL, MoadianClient, inquiry_outcome
-from erpnext_iran.moadian.payload import validate_payload
+from erpnext_iran.moadian.payload import InvoiceTaxError, validate_payload
 from erpnext_iran.utils.settings import get_settings
 
 SENDABLE = ("Pending", "Rejected")
@@ -78,7 +78,10 @@ def send_invoices(names, session=None):
 	by_company, statuses = {}, {}
 	for name in names:
 		doc = frappe.get_doc("Sales Invoice", name)
-		kind, payload = _packet(doc)
+		try:
+			kind, payload = _packet(doc)
+		except InvoiceTaxError as exc:
+			kind, payload = None, _("Not sent: {0}").format(_(str(exc)))
 		if not kind:
 			if payload:  # a reason
 				_set(doc.name, error=payload)

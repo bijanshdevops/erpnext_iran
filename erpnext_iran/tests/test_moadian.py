@@ -65,6 +65,111 @@ class TestPayload(unittest.TestCase):
 		unparsed["taxes"][0]["item_wise_tax_detail"] = "not json"
 		self.assertEqual([line["vat_rate"] for line in payload.compute_invoice_lines(unparsed, 10)], [10, 10])
 
+	def test_v15_posted_invoice_never_uses_current_default(self):
+		inv = make_invoice()
+		inv.update(docstatus=1, base_total_taxes_and_charges=180_000)
+		lines = payload.compute_invoice_lines(inv, 12)
+		self.assertEqual([(line["vat_rate"], line["vat_amount"]) for line in lines], [(10, 180_000), (0, 0)])
+		for bad_detail in (None, "not json", {"A": []}):
+			inv["taxes"][0]["item_wise_tax_detail"] = bad_detail
+			with self.assertRaises(payload.InvoiceTaxError):
+				payload.compute_invoice_lines(inv, 12)
+
+	def test_v16_uses_recorded_amounts_by_row_even_with_duplicate_item_codes(self):
+		inv = make_invoice()
+		first, second = inv["items"]
+		first["name"], second["name"] = "item-1", "item-2"
+		second["item_code"] = first["item_code"]
+		inv["taxes"] = [{"name": "vat", "base_tax_amount_after_discount_amount": 180_001}]
+		inv["item_wise_tax_details"] = [
+			{"item_row": "item-2", "tax_row": "vat", "rate": 0, "amount": 0},
+			{"item_row": "item-1", "tax_row": "vat", "rate": 10, "amount": 180_001},
+		]
+		for default in (10, 12):
+			lines = payload.compute_invoice_lines(inv, default)
+			self.assertEqual([(line["vat_rate"], line["vat_amount"]) for line in lines], [(10, 180_001), (0, 0)])
+			self.assertEqual(payload.compute_totals(lines)["total"], 3_480_001)
+
+	def test_v16_return_and_non_applicable_item(self):
+		inv = make_invoice()
+		for index, item in enumerate(inv["items"]):
+			item.update(name=f"row-{index}", qty=-item["qty"], base_net_amount=-item["base_net_amount"])
+		inv["taxes"] = [{"name": "vat", "base_tax_amount_after_discount_amount": -162_000}]
+		inv["item_wise_tax_details"] = [
+			{"item_row": "row-0", "tax_row": "vat", "rate": 9, "amount": -162_000},
+		]
+		lines = payload.compute_invoice_lines(inv, 10)
+		self.assertEqual([(line["vat_rate"], line["vat_amount"]) for line in lines], [(9, 162_000), (0, 0)])
+
+	def test_v16_empty_exempt_breakdown_does_not_use_the_default(self):
+		inv = make_invoice()
+		inv["taxes"] = [{"name": "vat", "base_tax_amount_after_discount_amount": 0}]
+		inv["item_wise_tax_details"] = []
+		self.assertEqual(payload.compute_totals(payload.compute_invoice_lines(inv, 10))["vat_amount"], 0)
+
+	def test_v16_checks_each_tax_row_and_the_invoice_total(self):
+		inv = make_invoice()
+		inv["items"][0]["name"] = "line"
+		inv["taxes"] = [
+			{"name": "tax", "base_tax_amount_after_discount_amount": 126_000},
+			{"name": "levy", "base_tax_amount_after_discount_amount": 54_000},
+		]
+		inv["item_wise_tax_details"] = [
+			{"item_row": "line", "tax_row": "tax", "rate": 7, "amount": 126_000},
+			{"item_row": "line", "tax_row": "levy", "rate": 3, "amount": 54_000},
+		]
+		inv["base_total_taxes_and_charges"] = 180_000
+		first = payload.compute_invoice_lines(inv, 12)[0]
+		self.assertEqual((first["vat_rate"], first["vat_amount"]), (10, 180_000))
+		inv["base_total_taxes_and_charges"] += 3  # more than rounding two lines can explain
+		with self.assertRaisesRegex(payload.InvoiceTaxError, "invoice tax total"):
+			payload.compute_invoice_lines(inv, 12)
+		inv["item_wise_tax_details"].pop()
+		with self.assertRaisesRegex(payload.InvoiceTaxError, "invoice tax row"):
+			payload.compute_invoice_lines(inv, 12)
+
+	def test_rounding_to_whole_rials_is_not_a_mismatch(self):
+		# 10% of 15 is 1.5: three lines round to 6 rials, the invoice's own total is 4 or 5
+		items = [
+			{"idx": i, "name": f"r{i}", "item_code": f"I{i}", "qty": 1, "base_net_amount": 15, "base_rate": 15}
+			for i in range(3)
+		]
+		v15 = {
+			"docstatus": 1,
+			"items": items,
+			"taxes": [{"name": "vat", "item_wise_tax_detail": json.dumps({f"I{i}": [10, 1.5] for i in range(3)})}],
+			"base_total_taxes_and_charges": 4,
+		}
+		v16 = {
+			"docstatus": 1,
+			"items": items,
+			"taxes": [{"name": "vat", "base_tax_amount_after_discount_amount": 4.5}],
+			"item_wise_tax_details": [
+				{"item_row": f"r{i}", "tax_row": "vat", "rate": 10, "amount": 1.5} for i in range(3)
+			],
+			"base_total_taxes_and_charges": 4.5,
+		}
+		for inv in (v15, v16):
+			self.assertEqual([line["vat_amount"] for line in payload.compute_invoice_lines(inv)], [2, 2, 2])
+
+	def test_v15_rejects_fixed_charges(self):
+		inv = make_invoice()
+		inv["taxes"].append(
+			{"charge_type": "Actual", "base_tax_amount_after_discount_amount": 50_000, "item_wise_tax_detail": "{}"}
+		)
+		with self.assertRaisesRegex(payload.InvoiceTaxError, "invoice item"):
+			payload.compute_invoice_lines(inv)
+
+	def test_v16_rejects_unlinked_details_and_fixed_charges(self):
+		inv = make_invoice()
+		inv["taxes"] = [{"name": "freight", "charge_type": "Actual"}]
+		inv["item_wise_tax_details"] = [{"item_row": "line", "tax_row": "freight", "amount": 50_000}]
+		with self.assertRaisesRegex(payload.InvoiceTaxError, "unknown invoice row"):
+			payload.compute_invoice_lines(inv)
+		inv["items"][0]["name"] = "line"
+		with self.assertRaisesRegex(payload.InvoiceTaxError, "per-unit charge"):
+			payload.compute_invoice_lines(inv)
+
 	def test_return_invoice_amounts_are_positive(self):
 		inv = make_invoice()
 		for row in inv["items"]:
