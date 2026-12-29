@@ -13,7 +13,7 @@ except ImportError:
 
 from erpnext.controllers.accounts_controller import get_taxes_and_charges
 from frappe import _
-from frappe.utils import getdate
+from frappe.utils import add_days, getdate
 
 from erpnext_iran.moadian.api import get_moadian_payload
 from erpnext_iran.setup.api import setup_company
@@ -927,6 +927,126 @@ class TestIranLocalization(FrappeTestCase):
 			sender.process_queue()  # sends
 			sender.process_queue()  # checks
 		self.assertEqual(status(late).ir_moadian_status, "Cancelled")
+
+	def test_ai_functions(self):
+		"""The assistant's read-only functions: figures from real documents, and the user's permissions."""
+		from erpnext_iran.ai import api
+		from erpnext_iran.moadian import sender
+
+		calendar = api.jalali_calendar(jalali_year=1405, period="Autumn")
+		self.assertEqual(calendar["today"]["jalali"], format_jalali(getdate()))
+		self.assertEqual(
+			(calendar["requested"]["label"], calendar["requested"]["from_date"], calendar["requested"]["to_date"]),
+			("پاییز 1405", "2026-09-23", "2026-12-21"),
+		)
+		for this, last in (("this_month", "last_month"), ("this_season", "last_season"), ("this_year", "last_year")):
+			day_before = add_days(getdate(calendar[this]["from_date"]), -1)
+			self.assertEqual(getdate(calendar[last]["to_date"]), day_before)
+		self.assertRaises(frappe.ValidationError, api.jalali_calendar, period="13")
+
+		# Moadian: a rejected invoice is listed with the organization's message
+		_server, _key, invoice, _status = self.moadian_env()
+		rejected, waiting = invoice(1_000_000), invoice(2_000_000)
+		sender._set(rejected, status="Rejected", error="کد اقتصادی خریدار نامعتبر است")
+		answer = api.moadian_status(company=COMPANY)
+		self.assertEqual([row["name"] for row in answer["invoices"]], [rejected])
+		self.assertEqual(answer["invoices"][0]["messages"], "کد اقتصادی خریدار نامعتبر است")
+		self.assertEqual(answer["invoices"][0]["jalali_date"], "1405/08/19")
+		self.assertEqual(answer["by_status"]["Rejected"], {"count": 1, "amount": 1_100_000})
+		listed = api.moadian_status(company=COMPANY, status="Pending", from_date="2026-11-10", to_date="2026-11-10")
+		self.assertIn(waiting, [row["name"] for row in listed["invoices"]])
+
+		# cheques: totals cover every cheque, also those past the limit
+		customer = frappe.db.get_value("Customer", {"customer_name": "مشتری مودیان"})
+		before = api.cheques_due(company=COMPANY)["by_type"].get("Received", {"count": 0, "amount": 0})
+		for sayad_id, due_date in (("9999888877776661", "2026-11-05"), ("9999888877776662", "2027-01-15")):
+			frappe.get_doc(
+				{"doctype": "IR Cheque", "cheque_type": "Received", "company": COMPANY, "party_type": "Customer",
+				 "party": customer, "sayad_id": sayad_id, "amount": 3_000_000, "issue_date": "2026-10-25",
+				 "due_date": due_date}
+			).insert().submit()  # fmt: skip
+		answer = api.cheques_due(company=COMPANY, limit=1)
+		self.assertEqual(len(answer["cheques"]), 1)
+		self.assertEqual(answer["by_type"]["Received"]["amount"] - before["amount"], 6_000_000)
+		answer = api.cheques_due(company=COMPANY, from_date="2027-01-15", to_date="2027-01-15", cheque_type="Received")
+		self.assertEqual([(c["amount"], c["jalali_due_date"]) for c in answer["cheques"]], [(3_000_000, "1405/10/25")])
+
+		# VAT: the report's own figures; the two invoices above are in Aban
+		answer = api.vat_summary(jalali_year=1405, season="Autumn", company=COMPANY)
+		lines = {line["line"]: line for line in answer["lines"]}
+		self.assertGreaterEqual(lines[_("Taxable Sales")]["vat"], 300_000)
+		self.assertEqual(answer["ledger_difference"], 0)
+
+		if "hrms" in frappe.get_installed_apps():
+			answer = api.payroll_totals(jalali_year=1405, month=8, company=COMPANY)
+			self.assertEqual(answer["period"]["label"], "آبان 1405")
+			self.assertEqual(answer["total_insurance"], answer["employee_insurance"] + answer["employer_insurance"])
+
+		# permissions: an accounts user gets no payroll; a sales user no cheques and no VAT either
+		email = "ir-ai-sales@example.com"
+		if not frappe.db.exists("User", email):
+			frappe.get_doc(
+				{"doctype": "User", "email": email, "first_name": "فروش", "send_welcome_email": 0,
+				 "roles": [{"role": "Sales User"}, {"role": "Accounts User"}]}
+			).insert()  # fmt: skip
+		self.addCleanup(frappe.set_user, "Administrator")
+		frappe.set_user(email)
+		self.assertEqual(api.cheques_due(company=COMPANY)["currency"], "IRR")
+		if "hrms" in frappe.get_installed_apps():
+			self.assertRaises(frappe.PermissionError, api.payroll_totals, 1405, 8, COMPANY)
+		frappe.set_user("Administrator")
+		user = frappe.get_doc("User", email)
+		user.set("roles", [{"role": "Sales User"}])
+		user.save()
+		frappe.set_user(email)
+		self.assertRaises(frappe.PermissionError, api.cheques_due, company=COMPANY)
+		self.assertRaises(frappe.PermissionError, api.vat_summary, 1405, "Autumn", COMPANY)
+
+		# a user restricted to another company
+		frappe.set_user("Administrator")
+		other = frappe.db.get_value("Company", {"name": ["!=", COMPANY]})
+		if other:
+			user.set("roles", [{"role": "Accounts Manager"}])
+			user.save()
+			frappe.permissions.add_user_permission("Company", other, email)
+			frappe.set_user(email)
+			for function in (api.moadian_status, api.cheques_due, api.vat_summary):
+				self.assertRaises(frappe.PermissionError, function, company=COMPANY)
+
+	def test_flow_runs_the_ai_functions(self):
+		"""Frappe 16.60+: Flow's assistant runs them as reads, and gets the app's skill and tools."""
+		try:
+			from frappe.flow.doctype.flow_skill.flow_skill import sync_skills
+			from frappe.flow.lib.agent import sync_tools
+			from frappe.flow.lib.tool import ToolContext
+			from frappe.flow.tools.builtins import is_read_function
+		except ImportError:
+			self.skipTest("this Frappe has no Flow")
+
+		context = ToolContext(session_id="test", agent="test", user="Administrator")
+		for name, args in (
+			("jalali_calendar", {}),
+			("moadian_status", {"company": COMPANY}),
+			("cheques_due", {"company": COMPANY}),
+			("vat_summary", {"company": COMPANY}),
+			("payroll_totals", {"company": COMPANY}),
+		):
+			if name == "payroll_totals" and "hrms" not in frappe.get_installed_apps():
+				continue
+			path = f"erpnext_iran.ai.api.{name}"
+			self.assertTrue(is_read_function(path), name)
+			# Flow runs a read in a read-only transaction, which a test's own open one rules out
+			writes = frappe.db.transaction_writes
+			self.assertTrue(frappe.call(path, **args), name)
+			self.assertEqual(frappe.db.transaction_writes, writes, name)
+		sync_tools()
+		self.assertEqual(frappe.db.count("Flow Tool", {"name": ["like", "erpnext_iran/%"], "requires_confirmation": 0}), 5)
+		self.assertIn("erpnext_iran/iran-accounting", sync_skills())
+
+		from erpnext_iran.ai import tools
+
+		self.assertIn("today", tools.jalali_calendar(ctx=context))
+		self.assertNotIn("ctx", tools.cheques_due.parameters["properties"])
 
 	def test_payroll(self):
 		if "hrms" not in frappe.get_installed_apps():

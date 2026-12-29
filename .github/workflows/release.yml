@@ -52,6 +52,12 @@ jobs:
       - uses: actions/checkout@v4
       # the "## <tag>" section of CHANGELOG.md, up to the next "## "
       - run: awk -v tag="## ${GITHUB_REF_NAME}" '$0==tag{on=1;next} /^## /{on=0} on' CHANGELOG.md > notes.md
-      - run: gh release create "$GITHUB_REF_NAME" --title "ERPNext Iran $GITHUB_REF_NAME" --notes-file notes.md
+      # a tag made on GitHub's release page comes with its release: only its notes are set then
+      - run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --notes-file notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" --title "ERPNext Iran $GITHUB_REF_NAME" --notes-file notes.md
+          fi
         env:
           GH_TOKEN: ${{ github.token }}

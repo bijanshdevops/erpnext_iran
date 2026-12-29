@@ -101,7 +101,7 @@ Ready to send,آماده ارسال
 Nos,عدد
 Branding,نشان تجاری
 Glass Theme,ظاهر شیشه‌ای
-"Frosted-glass panels over a soft colour background in the desk, in light and dark mode. Users see it after reloading the page.","پنل‌های شیشه‌ای مات روی پس‌زمینهٔ رنگی ملایم در محیط کار، در حالت روشن و تیره. کاربران پس از بارگذاری دوبارهٔ صفحه آن را می‌بینند."
+"Frosted-glass panels over a soft colour background in the desk, in light and dark mode. Users see it after reloading the page.",پنل‌های شیشه‌ای مات روی پس‌زمینهٔ رنگی ملایم در محیط کار، در حالت روشن و تیره. کاربران پس از بارگذاری دوبارهٔ صفحه آن را می‌بینند.
 Show Partner Logo on Loading Screen,نمایش لوگوی همکار در صفحه بارگذاری
 Shown next to the ERPNext logo while the desk loads,هنگام بارگذاری نرم‌افزار کنار لوگوی ERPNext نمایش داده می‌شود
 Partner Logo,لوگوی همکار
@@ -268,7 +268,7 @@ Cannot read the {0} at {1}: {2},{0} در مسیر {1} خوانده نشد: {2}
 Not sent: {0},ارسال نشد: {0}
 Missing or invalid item-wise tax details on the posted invoice,جزئیات مالیات اقلام فاکتور ثبت‌شده موجود نیست یا معتبر نیست
 Item-wise tax detail refers to an unknown invoice row,جزئیات مالیات کالا به ردیفی اشاره دارد که در فاکتور وجود ندارد
-"A fixed or per-unit charge cannot be reported as VAT; add it (freight, for example) as an invoice item","مبلغ ثابت یا هزینه به ازای هر واحد را نمی‌توان مالیات بر ارزش افزوده گزارش کرد؛ آن را (مثلاً کرایهٔ حمل) به‌صورت یک ردیف کالا یا خدمت در فاکتور وارد کنید"
+"A fixed or per-unit charge cannot be reported as VAT; add it (freight, for example) as an invoice item",مبلغ ثابت یا هزینه به ازای هر واحد را نمی‌توان مالیات بر ارزش افزوده گزارش کرد؛ آن را (مثلاً کرایهٔ حمل) به‌صورت یک ردیف کالا یا خدمت در فاکتور وارد کنید
 Item-wise taxes do not match the invoice tax row,جمع مالیات اقلام با ردیف مالیات فاکتور مطابقت ندارد
 Line VAT does not match the invoice tax total,جمع مالیات بر ارزش افزوده اقلام با کل مالیات فاکتور مطابقت ندارد
 Moadian sending failed,ارسال به سامانه مودیان ناموفق بود
@@ -333,12 +333,12 @@ Social Security Job Code,کد شغل تأمین اجتماعی
 Six-digit job code of the social security list,کد شغل شش‌رقمی لیست بیمه
 Social Security Workshop Code,کد کارگاه تأمین اجتماعی
 Workshop Name,نام کارگاه
-"As registered with social security; the company name if empty",به نامی که نزد تأمین اجتماعی ثبت شده؛ اگر خالی باشد نام شرکت
+As registered with social security; the company name if empty,به نامی که نزد تأمین اجتماعی ثبت شده؛ اگر خالی باشد نام شرکت
 Employer Name,نام کارفرما
 The company name if empty,اگر خالی باشد نام شرکت
 Workshop Address,نشانی کارگاه
 Contract Row,ردیف پیمان
-"Contract row number of a contractor's list; empty otherwise",شماره ردیف پیمان در لیست پیمانکار؛ در غیر این صورت خالی
+Contract row number of a contractor's list; empty otherwise,شماره ردیف پیمان در لیست پیمانکار؛ در غیر این صورت خالی
 Insurance List Files,فایل‌های لیست بیمه
 {0} does not fit in field {1} of the insurance list file,{0} در فیلد {1} فایل لیست بیمه جا نمی‌شود
 Set the Social Security Workshop Code on company {0},کد کارگاه تأمین اجتماعی را در شرکت {0} وارد کنید
@@ -1029,6 +1029,9 @@ Let's quickly create a supplier with the minimal details required. You need the 
 % of Lost Quotations,درصد پیش‌فاکتورهای از دست رفته
 'Days Since Last Order' must be greater than zero,«روزهای پس از آخرین سفارش» باید بیشتر از صفر باشد
 'Verification Link Expiry Duration' must be between 15 to 60 minutes.,«مدت اعتبار پیوند تأیید» باید بین ۱۵ تا ۶۰ دقیقه باشد.
+1 hit,۱ نتیجه
+1 record,۱ سابقه
+1 row,۱ ردیف
 "<div class=""well"">
     Edit list of Series in the box. Rules:
     <ul>
@@ -1206,7 +1209,9 @@ Sales Order at the heart of your sales and purchase transactions. Sales Orders a
 سفارش فروش قلب معاملات فروش و خرید شماست و به حواله خروج، فاکتور فروش، درخواست کالا و معاملات نگهداری متصل است. با سفارش فروش می‌توانید انجام کامل معامله با مشتری را پیگیری کنید."
 A draft reverse journal for {0} has been created: {1},سند معکوس پیش‌نویس برای {0} ایجاد شد: {1}
 A folder cannot have a File URL,پوشه نمی‌تواند نشانی فایل داشته باشد
+A helper model handles approvals.,یک مدل کمکی دربارهٔ تأییدها تصمیم می‌گیرد.
 A name by which you will identify this template. You can change this later.,نامی برای شناسایی این الگو؛ بعداً قابل تغییر است.
+A sub-agent's thread opens here.,گفتگوی عامل فرعی اینجا باز می‌شود.
 A verified appointment cannot be moved back to 'Unverified' status.,قرار ملاقات تأییدشده را نمی‌توان به وضعیت «تأییدنشده» برگرداند.
 AMC Expiry Date,تاریخ پایان قرارداد نگهداری
 Absent Days,روزهای غیبت
@@ -1259,17 +1264,20 @@ Add Serial / Batch No,افزودن شماره سریال / بچ
 Add Serial / Batch No (Rejected Qty),افزودن شماره سریال / بچ (تعداد مرجوعی)
 Add Weekly Holidays,افزودن تعطیلات هفتگی
 Add a row to define Depreciation Method and other details. Note that you can leave Finance Book blank to have it's accounting done in the primary books of accounts.,یک ردیف برای تعیین روش استهلاک و سایر جزئیات اضافه کنید. اگر دفتر مالی را خالی بگذارید، حسابداری در دفاتر اصلی انجام می‌شود.
+Add a skill,افزودن مهارت
 Add an Existing Asset,افزودن دارایی موجود
 Add an existing Asset,افزودن دارایی موجود
 Add atleast one voucher to repost.,دست‌کم یک سند برای بازثبت اضافه کنید.
 Add items in the table,کالاها را در جدول اضافه کنید
 Add or Deduct,افزودن یا کسر
+Add people…,افزودن افراد…
 Add to Transit,افزودن به کالای در راه
 Additional Cost,هزینه اضافی
 Additional Costs,هزینه‌های اضافی
 Additional Discount Amount (Company Currency),مبلغ تخفیف اضافی (ارز شرکت)
 Additional Discount has been removed as Pricing Rule {0} is no longer applicable,تخفیف اضافی حذف شد، چون قاعده قیمت‌گذاری {0} دیگر اعمال نمی‌شود
 Additional Discount per Stock Unit,تخفیف اضافی به ازای هر واحد انبار
+Additional Instructions,دستورهای تکمیلی
 Additional Operating Cost,هزینه عملیاتی اضافی
 Address,نشانی
 Address & Contact,نشانی و تماس
@@ -1304,6 +1312,9 @@ Against Voucher Type,در برابر نوع سند
 Age as on,سن بدهی در تاریخ
 Ageing Report based on,گزارش سن بدهی بر اساس
 Ageing Report based on ,گزارش سن بدهی بر اساس 
+Agent,عامل
+Agent: {0},عامل: {0}
+Agents,عامل‌ها
 Aggregate,تجمیع
 Alerts and Notifications,هشدارها و اعلان‌ها
 All Activities HTML,همه فعالیت‌ها (HTML)
@@ -1382,11 +1393,15 @@ Appointment must be scheduled within the available slot timings.,قرار ملا
 Appointments created manually cannot have 'Unverified' status.,قرارهای ملاقاتی که دستی ایجاد می‌شوند نمی‌توانند وضعیت «تأییدنشده» داشته باشند.
 Appraisal KRA,شاخص کلیدی ارزیابی
 Approval,تأیید
+Approval Mode,شیوهٔ تأیید
 Approver,تأییدکننده
 Approvers,تأییدکنندگان
 Are you sure you want to log out?,آیا مطمئنید که می‌خواهید از حساب کاربری خارج شوید؟
 Are you sure you want to relink this communication?,آیا مطمئنید که می‌خواهید این ارتباط را دوباره پیوند دهید؟
 Are you sure you want to resend the invitation?,آیا مطمئنید که می‌خواهید دعوت‌نامه را دوباره بفرستید؟
+Ask for approval,با تأیید من
+Ask {0}…,از {0} بپرسید…
+Asks before changing anything.,پیش از هر تغییری می‌پرسد.
 Asset Capitalization,سرمایه‌ای کردن دارایی
 Asset Category,گروه دارایی
 Asset Depreciation Cost Center,مرکز هزینه استهلاک دارایی
@@ -1419,7 +1434,9 @@ Auto Create Assets on Purchase,ایجاد خودکار دارایی هنگام �
 Auto Create Subcontracting Order,ایجاد خودکار سفارش پیمانکاری
 Auto Email Report,گزارش ایمیلی خودکار
 Auto Leave Encashment,بازخرید خودکار مرخصی
+Auto Sync,همگام‌سازی خودکار
 Auto re-order,سفارش مجدد خودکار
+Auto-approve,تأیید خودکار
 Automatically Add Taxes and Charges from Item Tax Template,افزودن خودکار مالیات و هزینه‌ها از الگوی مالیات کالا
 Automatically Create New Batch,ایجاد خودکار بچ جدید
 Automatically Fetch Payment Terms from Order/Quotation,دریافت خودکار شرایط پرداخت از سفارش / پیش‌فاکتور
@@ -1429,6 +1446,7 @@ Available Qty,تعداد موجود
 Available Qty at Source Warehouse,تعداد موجود در انبار مبدأ
 Available Qty at WIP Warehouse,تعداد موجود در انبار کالای در جریان ساخت
 Available Stock for Packing Items,موجودی در دسترس کالاهای بسته‌بندی
+Available to All Agents,در دسترس همهٔ عامل‌ها
 BOM,فهرست مواد
 BOM Comparison Tool,ابزار مقایسه فهرست مواد
 BOM Creator,سازنده فهرست مواد
@@ -1441,10 +1459,12 @@ BOM Stock Report,گزارش موجودی فهرست مواد
 BOM Update Tool,ابزار به‌روزرسانی فهرست مواد
 BOM Update Tool Log with job status maintained,سابقه ابزار به‌روزرسانی فهرست مواد همراه با وضعیت کار
 BOM {0} must be active and submitted.,فهرست مواد {0} باید فعال و ثبت‌شده باشد.
+Back to chat,بازگشت به گفتگو
 Backflush Raw Materials Based On,کسر خودکار مواد اولیه بر اساس
 Backflush Raw Materials From Work-in-Progress Warehouse,کسر مواد اولیه از انبار کالای در جریان ساخت
 Backflush Raw Materials of Subcontract Based On,کسر خودکار مواد اولیه پیمانکاری بر اساس
 Backup,پشتیبان‌گیری
+Bad response,پاسخ بد
 Balance must be,مانده باید باشد
 Bank A/C No.,شماره حساب بانکی
 Bank Account {} in Bank Transaction {} is not matching with Bank Account {},حساب بانکی {} در تراکنش بانکی {} با حساب بانکی {} مطابقت ندارد
@@ -1505,6 +1525,7 @@ Book Deferred Entries Via Journal Entry,ثبت اقلام معوق با سند �
 Booked Fixed Asset,دارایی ثابت ثبت‌شده
 Books have been closed till the period ending on {0}.,دفاتر تا پایان دوره {0} بسته شده‌اند.
 Branch,شعبه
+Breadcrumb,مسیر صفحه
 Browse Apps,مرور اپ‌ها
 Bundle Items,کالاهای بسته
 "By default, the Customer Name is set as per the Full Name entered. If you want Customers to be named by a <a href=""https://docs.erpnext.com/docs/user/manual/en/setting-up/settings/naming-series"" target=""_blank"">Naming Series</a>. Choose the 'Naming Series' option.","به‌طور پیش‌فرض نام مشتری همان نام کاملی است که وارد می‌کنید. اگر می‌خواهید مشتریان با <a href=""https://docs.erpnext.com/docs/user/manual/en/setting-up/settings/naming-series"" target=""_blank"">سری شماره‌گذاری</a> نام‌گذاری شوند، گزینه «سری شماره‌گذاری» را انتخاب کنید."
@@ -1512,6 +1533,8 @@ Bundle Items,کالاهای بسته
 Bypass Credit Limit Check at Sales Order,نادیده گرفتن کنترل سقف اعتبار در سفارش فروش
 CTC,هزینه کل کارمند
 Calculate Depreciation,محاسبه استهلاک
+Called APIs,API فراخوانی شد
+Calling API,در حال فراخوانی API
 Campaign Efficiency,کارایی کمپین
 Cancel Maintenance Visits {0} before cancelling this Maintenance Visit,پیش از لغو این بازدید نگهداری، بازدیدهای نگهداری {0} را لغو کنید
 Cancel Scheduling,لغو زمان‌بندی
@@ -1554,7 +1577,9 @@ Check this to make the DocType as Custom,برای سفارشی کردن این �
 Check to enable Capital Work in Progress accounting,برای فعال‌سازی حسابداری دارایی در جریان تکمیل انتخاب کنید
 Cheque/Reference Date,تاریخ چک / مرجع
 Cheque/Reference No,شماره چک / مرجع
+Choose an agent,یک عامل انتخاب کنید
 "Choose between FIFO and Moving Average Valuation Methods. Click <a href=""https://docs.erpnext.com/docs/user/manual/en/stock/articles/item-valuation-fifo-and-moving-average"" target=""_blank"">here</a> to know more about them.","روش ارزش‌گذاری FIFO یا میانگین متحرک را انتخاب کنید. برای توضیح بیشتر <a href=""https://docs.erpnext.com/docs/user/manual/en/stock/articles/item-valuation-fifo-and-moving-average"" target=""_blank"">اینجا</a> را ببینید."
+Choose the agent,انتخاب عامل
 Choose which notification types are emailed to you. Unchecked types still show as in-app notifications.,انتخاب کنید کدام نوع اعلان‌ها برایتان ایمیل شود. انواع انتخاب‌نشده همچنان به‌صورت اعلان داخل برنامه نمایش داده می‌شوند.
 City/Town,شهر
 Class / Percentage,رتبه / درصد
@@ -1566,6 +1591,7 @@ Clearance Date,تاریخ تسویه
 Cleared auto-assigned serial numbers and batch numbers for manual picking,شماره سریال‌ها و بچ‌های تخصیص‌یافته خودکار برای برداشت دستی پاک شدند
 Closing Date,تاریخ پایان
 Column in Bank File,ستون در فایل بانک
+"Comes with an app, so greyed-out fields can't be changed.",همراه یک اپ نصب شده است، پس فیلدهای خاکستری تغییر نمی‌کنند.
 Commission Rate,نرخ کمیسیون
 Communication Channels,کانال‌های ارتباطی
 Companies,شرکت‌ها
@@ -1590,6 +1616,7 @@ Configure columns for {0},تنظیم ستون‌های {0}
 Configure the default Price List when creating a new Sales transaction. Item prices will be fetched from this Price List.,فهرست قیمت پیش‌فرض معاملات فروش جدید را تعیین کنید؛ قیمت کالاها از این فهرست خوانده می‌شود.
 Configure what should be the default value of Supplier Group when creating a new Supplier.,گروهی را که هنگام ایجاد تأمین‌کننده جدید به‌طور پیش‌فرض انتخاب می‌شود تعیین کنید.
 Confirmation Date,تاریخ تثبیت
+Connect a provider,اتصال ارائه‌دهندهٔ مدل
 Consider Tax or Charge for,لحاظ مالیات یا هزینه برای
 Considered In Paid Amount,در مبلغ پرداختی لحاظ شده
 Consolidated Financial Statement,صورت‌های مالی تلفیقی
@@ -1601,10 +1628,13 @@ Contact HTML,تماس (HTML)
 Contact Mobile No,موبایل مخاطب
 Contact Name,نام مخاطب
 Contacts,مخاطبان
+Context Window,پنجرهٔ متن
 Contra Entry,سند انتقال بانک و صندوق
 Contract End Date,تاریخ پایان قرارداد
 Contribution to Net Total,سهم از جمع خالص
 Converted,تبدیل‌شده
+Copied,کپی شد
+Copy link,کپی پیوند
 Cost Center,مرکز هزینه
 Cost Center Name,نام مرکز هزینه
 Cost Center and Budgeting,مرکز هزینه و بودجه‌بندی
@@ -1615,6 +1645,9 @@ Costing Amount,مبلغ بهای تمام‌شده
 Costing Rate,نرخ بهای تمام‌شده
 Costing and Billing,بهای تمام‌شده و صورتحساب
 Costing and Billing fields has been updated,فیلدهای بها و صورتحساب به‌روز شدند
+Could not load the page.,صفحه بارگذاری نشد.
+Could not save feedback.,بازخورد ذخیره نشد.
+Couldn't save it. Please try again.,ذخیره نشد. دوباره تلاش کنید.
 Create Blogger,ایجاد نویسنده وبلاگ
 Create Chart Of Accounts Based On,ایجاد سرفصل حساب‌ها بر اساس
 Create Grouped Asset,ایجاد دارایی گروهی
@@ -1648,6 +1681,8 @@ Create your first Bill of Materials,ایجاد اولین فهرست مواد
 Create your first Quotation,ایجاد اولین پیش‌فاکتور
 Create your first Sales Order,ایجاد اولین سفارش فروش
 Create your first Work Order,ایجاد اولین دستور تولید
+Created records,سوابق ایجاد شد
+Creating records,در حال ایجاد سوابق
 Creation Document No,شماره سند ایجادکننده
 Credit Card Entry,سند کارت اعتباری
 Credit Controller,کنترل‌کننده اعتبار
@@ -1775,6 +1810,8 @@ Delete Cancelled Ledger Entries,حذف ثبت‌های لغوشده دفتر ک�
 Delete Gravatar URLs,حذف نشانی‌های Gravatar
 Delete Leads and Addresses,حذف سرنخ‌ها و نشانی‌ها
 Deleted all documents successfully,همه اسناد با موفقیت حذف شدند
+Deleted records,سوابق حذف شد
+Deleting records,در حال حذف سوابق
 Delivered,تحویل‌شده
 Delivered By Supplier,تحویل توسط تأمین‌کننده
 Delivered Items To Be Billed,کالاهای تحویلی صورتحساب‌نشده
@@ -1810,6 +1847,7 @@ Disable auto setting Grand Total to default Payment Mode,غیرفعال کردن
 Disabled Item {0} cannot be used in BOMs.,کالای غیرفعال {0} را نمی‌توان در فهرست مواد به کار برد.
 Disabled Price List,فهرست قیمت غیرفعال
 Disassembled Qty,تعداد دمونتاژشده
+Discard changes?,از تغییرات صرف‌نظر شود؟
 Discount (%) on Price List Rate with Margin,تخفیف (٪) روی نرخ فهرست قیمت با حاشیه سود
 Discount Amount,مبلغ تخفیف
 Discount Removed,تخفیف حذف شد
@@ -1877,6 +1915,7 @@ Email Verified,ایمیل تأیید شده
 Email couldn't be sent.,ایمیل ارسال نشد.
 Email everyone for <b>{0}</b> notifications? This adds it to every user's email preferences. Users can still opt out individually afterwards.,برای اعلان‌های <b>{0}</b> به همه ایمیل زده شود؟ این نوع به ترجیحات ایمیل همه کاربران اضافه می‌شود. کاربران بعداً می‌توانند جداگانه آن را لغو کنند.
 Email me for these notification types,برای این نوع اعلان‌ها به من ایمیل بزن
+Embedding Model,مدل تعبیه (Embedding)
 Enable Automatically Create New Batch when entering Opening Stock for a batched item.,برای ثبت موجودی افتتاحیه کالای بچ‌دار، «ایجاد خودکار بچ جدید» را فعال کنید.
 Enable CWIP Accounting,فعال‌سازی حسابداری دارایی در جریان تکمیل
 Enable Capital Work in Progress Accounting,فعال کردن حسابداری دارایی در جریان تکمیل
@@ -1897,6 +1936,7 @@ Enter a Label for this field,برچسب این فیلد را وارد کنید
 Enter code for Asset Item,کد کالای دارایی را وارد کنید
 Enter code for the Item,کد کالا را وارد کنید
 Enter depreciation which has already been booked for this asset,استهلاکی را که تاکنون برای این دارایی ثبت شده وارد کنید
+"Enter it here, not in the chat",اینجا وارد کنید، نه در گفتگو
 Enter name for Asset Item,نام کالای دارایی را وارد کنید
 Enter name for the Item,نام کالا را وارد کنید
 Enter quantity.,مقدار را وارد کنید.
@@ -1914,6 +1954,7 @@ Equity/Liability Account,حساب حقوق صاحبان سهام / بدهی
 				The `depreciation start` date must be at least {1} periods after the `available for use` date.
 				Please correct the dates accordingly.",خطا: برای این دارایی از قبل {0} دوره استهلاک ثبت شده است. تاریخ «شروع استهلاک» باید دست‌کم {1} دوره بعد از تاریخ «آماده بهره‌برداری» باشد. تاریخ‌ها را اصلاح کنید.
 Event Notifications,اعلان‌های رویداد
+Every Flow user,همهٔ کاربران Flow
 Every day from {0} to {1} is a holiday for Sales Person {2}.,همه روزهای {0} تا {1} برای کارشناس فروش {2} تعطیل است.
 "Every form in ERPNext has a standard set of fields. If you need to capture some information, but there is no standard Field available for it, you can insert Custom Field for it.
 
@@ -1967,6 +2008,8 @@ Finance Book,دفتر مالی
 Finance Books,دفاتر مالی
 Financial Reports,گزارش‌های مالی
 Financial Statements,صورت‌های مالی
+Finding APIs,در حال یافتن APIها
+Finding DocTypes,در حال یافتن نوع سند
 Finished Good,محصول نهایی
 Finished Good Qty,تعداد محصول نهایی
 Finished Good Quantity,مقدار محصول نهایی
@@ -1981,6 +2024,21 @@ Fixed Asset,دارایی ثابت
 Fixed Asset Defaults,پیش‌فرض‌های دارایی ثابت
 Fixed Asset Register,دفتر دارایی‌های ثابت
 Flexible Benefits,مزایای انعطاف‌پذیر
+Flow Agent,عامل Flow
+Flow Agent Memory,حافظهٔ عامل Flow
+Flow Knowledge Base,پایگاه دانش Flow
+Flow Knowledge Settings,تنظیمات دانش Flow
+Flow Knowledge Source,منبع دانش Flow
+Flow Model,مدل Flow
+Flow Provider,ارائه‌دهندهٔ مدل Flow
+Flow Run,اجرای Flow
+Flow Session,گفتگوی Flow
+Flow Settings,تنظیمات Flow
+Flow Skill,مهارت Flow
+Flow Tool,ابزار Flow
+Flow Trigger,محرک Flow
+Flow could not start,Flow شروع نشد
+Flow is in beta and can make mistakes,Flow نسخهٔ آزمایشی است و ممکن است اشتباه کند
 Follow via Email,پیگیری از طریق ایمیل
 For Item {0} cannot be received more than {1} qty against the {2} {3},برای کالای {0} بیش از {1} واحد در برابر {2} {3} قابل دریافت نیست
 "For Links, enter the DocType as range.
@@ -1990,6 +2048,8 @@ For Price List,برای فهرست قیمت
 "For item <b>{0}</b>, only <b>{1}</b> asset have been created or linked to <b>{2}</b>. Please create or link <b>{3}</b> more asset with the respective document.",برای کالای <b>{0}</b> فقط <b>{1}</b> دارایی ایجاد یا به <b>{2}</b> متصل شده است. <b>{3}</b> دارایی دیگر را با سند مربوط ایجاد یا متصل کنید.
 Forecasting,پیش‌بینی
 Fortnightly,دوهفتگی
+Found APIs,APIها پیدا شد
+Found DocTypes,نوع سندها پیدا شد
 Frappe CRM,Frappe CRM
 "Frappe no longer uses Gravatar because it can disclose hashed email addresses to a third-party service. To fully stop this behavior, existing Gravatar image URLs must be deleted.",Frappe دیگر از Gravatar استفاده نمی‌کند، چون ممکن است نشانی ایمیل درهم‌سازی‌شده را برای سرویس شخص ثالث آشکار کند. برای توقف کامل این رفتار، نشانی‌های تصویر Gravatar موجود باید حذف شوند.
 Free Item,کالای رایگان
@@ -2011,7 +2071,9 @@ Full and Final Statement,تسویه‌حساب نهایی
 Fully Depreciated,کاملاً مستهلک‌شده
 Gain/Loss Account on Asset Disposal,حساب سود / زیان فروش دارایی
 Genderqueer,جنسیت‌کوئیر
+General Access,دسترسی عمومی
 General Ledger,دفتر کل
+General access,دسترسی عمومی
 Get Advances Paid,دریافت پیش‌پرداخت‌ها
 Get Advances Received,دریافت پیش‌دریافت‌ها
 Get Current Stock,دریافت موجودی فعلی
@@ -2023,6 +2085,8 @@ Get Outstanding Invoices,دریافت فاکتورهای دارای مانده
 Get Outstanding Orders,دریافت سفارش‌های دارای مانده
 Global Defaults,پیش‌فرض‌های عمومی
 Go to Access Control section,رفتن به بخش کنترل دسترسی
+Go to Desk,رفتن به میز کار
+Good response,پاسخ خوب
 "Google Calendar - Could not find Calendar for {0}, error code {1}.",تقویم گوگل - تقویم {0} پیدا نشد، کد خطا {1}.
 Google Contacts,مخاطبان گوگل
 Google Contacts Id,شناسه مخاطبان گوگل
@@ -2039,6 +2103,8 @@ Gross Year To Date,جمع حقوق از ابتدای سال
 Gross Year To Date(Company Currency),جمع حقوق از ابتدای سال (ارز شرکت)
 Group same items,یکی کردن کالاهای مشابه
 Grouped by {0},گروه‌بندی بر اساس {0}
+Guest Chats,گفتگوی مهمان
+Guest Messages per Hour,پیام مهمان در ساعت
 Guests are not allowed to upload files for {0} Doctype,مهمان‌ها مجاز به بارگذاری فایل برای نوع سند {0} نیستند
 Has Batch No,شماره بچ دارد
 Has Item Scanned,کالا اسکن شده
@@ -2050,9 +2116,11 @@ Health Insurance,بیمه درمانی
 Health Insurance No,شماره بیمه درمانی
 Health Insurance Provider,بیمه‌گر درمانی
 Help,راهنما
+Helper Model,مدل کمکی
 Helps you distribute the Budget/Target across months if you have seasonality in your business.,اگر کسب‌وکار شما فصلی است، بودجه یا هدف را بین ماه‌ها توزیع می‌کند.
 "Here, you can add multiple addresses of the company",در این بخش می‌توانید چند نشانی برای شرکت اضافه کنید
 "Here, you can set default Accounts, which will ease the creation of accounting entries.",در این بخش حساب‌های پیش‌فرض را تعیین کنید تا ثبت اسناد حسابداری ساده‌تر شود.
+Hide code,پنهان کردن کد
 History In Company,سابقه در شرکت
 Hold Invoice,نگه داشتن فاکتور
 Hold Type,نوع توقف
@@ -2093,6 +2161,7 @@ In Words (Company Currency),به حروف (ارز شرکت)
 "In {0}, {1} is required in {2} rows.",در {0}، {1} در {2} ردیف الزامی است.
 Inactive,غیرفعال
 Inactive Customers,مشتریان غیرفعال
+Include Default FB Entries,شامل ثبت‌های دفتر پیش‌فرض
 Include Exploded Items,شامل اجزای تفکیک‌شده
 Include Item In Manufacturing,استفاده از کالا در تولید
 Include Non Stock Items,شامل کالاهای غیرانباری
@@ -2265,15 +2334,20 @@ KRA Evaluation Method,روش ارزیابی شاخص‌های کلیدی
 KRA vs Goals,شاخص‌های کلیدی در برابر اهداف
 KRAs,شاخص‌های کلیدی
 Keep Gravatar URLs,نگه داشتن نشانی‌های Gravatar
+Keep editing,ادامهٔ ویرایش
 Key Reports,گزارش‌های کلیدی
 Key Required,کلید الزامی است
 Key required,کلید الزامی است
+Knowledge,دانش
 Knowledge Base,پایگاه دانش
+Knowledge Bases,پایگاه‌های دانش
 Landed Cost Voucher,سند هزینه‌های جانبی خرید
 Landed Cost Voucher Amount,مبلغ سند هزینه‌های جانبی خرید
+Last Fired At,آخرین اجرا
 Last GL Entry update was done {}. This operation is not allowed while system is actively being used. Please wait for 5 minutes before retrying.,آخرین به‌روزرسانی دفتر کل در {} انجام شد. این عملیات هنگام استفاده فعال از سیستم مجاز نیست؛ ۵ دقیقه صبر کنید و دوباره تلاش کنید.
 Last Purchase Rate,آخرین نرخ خرید
 Last Sync of Checkin,آخرین همگام‌سازی ورود
+Last Synced At,آخرین همگام‌سازی
 Last synced {0},آخرین همگام‌سازی {0}
 Last {0} Amount,مبلغ آخرین {0}
 Last {0} Date,تاریخ آخرین {0}
@@ -2362,6 +2436,9 @@ Let’s walk-through few Buying Settings,مرور چند تنظیم خرید
 Liability,بدهی
 List of Items,فهرست کالاها
 List of items,فهرست کالاها
+Live updates are unavailable for this conversation. Reopen it to refresh.,به‌روزرسانی زندهٔ این گفتگو در دسترس نیست. برای تازه شدن، دوباره بازش کنید.
+Loaded skills,مهارت بارگذاری شد
+Loading skill,در حال بارگذاری مهارت
 Loan Repayment Entry,سند بازپرداخت وام
 Log the selling and buying rate of an Item,ثبت نرخ فروش و خرید کالا
 Login or a request key is required to see web form list view. Enable {0} to see list settings,برای دیدن فهرست فرم وب، ورود یا کلید درخواست لازم است. برای دیدن تنظیمات فهرست، {0} را فعال کنید
@@ -2412,6 +2489,7 @@ Materials Required (Exploded),مواد مورد نیاز (تفکیک‌شده)
 Max Amt,حداکثر مبلغ
 Max Benefit Amount (Yearly),حداکثر مبلغ مزایا (سالانه)
 Max Benefits (Amount),حداکثر مزایا (مبلغ)
+Max Iterations,بیشترین تعداد گام
 Max Qty (As Per Stock UOM),حداکثر تعداد (به واحد انبار)
 Maximum Carry Forwarded Leaves,حداکثر مرخصی منتقل‌شده
 Meaning of Different Permission Types,معنای انواع مجوز
@@ -2422,6 +2500,8 @@ Min Qty (As Per Stock UOM),حداقل تعداد (به واحد انبار)
 Minimum Order Qty,حداقل تعداد سفارش
 Miss,دوشیزه
 Mode of Payment,روش پرداخت
+Model ID,شناسهٔ مدل
+Models,مدل‌ها
 Module Profile,پروفایل ماژول
 Monitor Progress,پایش پیشرفت
 Month To Date,از ابتدای ماه تاکنون
@@ -2451,11 +2531,18 @@ Net Pay Info,اطلاعات خالص پرداختی
 Net Total,جمع خالص
 Net Total (Company Currency),جمع خالص (ارز شرکت)
 New Workplace,محل کار جدید
+New chat,گفتگوی تازه
 Next Depreciation Date,تاریخ استهلاک بعدی
+No agents found,عاملی پیدا نشد
 No availability of slots are found. Please add on Appointment Booking Settings.,هیچ بازه زمانی در دسترسی پیدا نشد. آن را در تنظیمات رزرو قرار ملاقات اضافه کنید.
 No expense accounts found for Purchase Invoice {0},برای فاکتور خرید {0} حساب هزینه‌ای پیدا نشد
+No matches,موردی پیدا نشد
+No matching agents,عاملی با این نام نیست
+No matching skills,مهارتی با این نام نیست
 No of Shares,تعداد سهام
 No records,رکوردی وجود ندارد
+No result,بدون نتیجه
+No skills,مهارتی نیست
 Non Taxable Earnings,مزایای معاف از مالیات
 Noop Source,Noop Source
 Not Used,استفاده‌نشده
@@ -2483,8 +2570,13 @@ Only a Stock Manager or System Manager can repair Stock Ledger Entries,فقط م
 Only a submitted Subcontracting Order can be closed or re-opened.,فقط سفارش پیمانکاری ثبت‌شده را می‌توان بست یا دوباره باز کرد.
 Only payment entries with apply tax withholding unchecked will be considered for checking cumulative threshold breach,برای بررسی عبور از سقف تجمعی، فقط ثبت‌های پرداختی که گزینه اعمال مالیات تکلیفی در آن‌ها خاموش است در نظر گرفته می‌شوند
 Only pending invitations can be resent,فقط دعوت‌نامه‌های در انتظار دوباره ارسال می‌شوند
+Only people you add,فقط افرادی که اضافه می‌کنید
+Only the owner of this chat can send messages.,فقط مالک این گفتگو می‌تواند پیام بفرستد.
+Only {0} can send messages in this chat.,فقط {0} می‌تواند در این گفتگو پیام بفرستد.
 Open Activities HTML,فعالیت‌های باز (HTML)
 Open Projects,پروژه‌های باز
+Open in new tab,باز کردن در زبانهٔ تازه
+Open the Desk,باز کردن میز کار
 Opening Accumulated Depreciation,استهلاک انباشته ابتدای دوره
 Opening Entry,سند افتتاحیه
 Opening Invoice Creation Tool,ابزار ایجاد فاکتورهای افتتاحیه
@@ -2522,6 +2614,7 @@ Over Transfer Allowance (%),حد مجاز انتقال بیش از سفارش (�
 Overdue,سررسید گذشته
 Overdue and Discounted,سررسیدگذشته و تخفیف‌خورده
 Overview,نمای کلی
+Owner (you),مالک (شما)
 PIN,کد پستی
 PO Supplied Item,کالای تأمین‌شده سفارش خرید
 POS Closing Entry,ثبت بستن صندوق
@@ -2684,6 +2777,7 @@ Project {0} is only {1} complete. Complete or cancel its tasks first.,پروژه
 Projected Qty,مقدار پیش‌بینی‌شده
 Projects,پروژه‌ها
 Projects Settings,تنظیمات پروژه‌ها
+Prompt,درخواست
 Prospects Engaged But Not Converted,مشتریان بالقوه درگیر اما تبدیل‌نشده
 Pulled from Google Contacts,دریافت‌شده از مخاطبان گوگل
 Purchase Analytics,تحلیل خرید
@@ -2732,6 +2826,10 @@ Quotation To,پیش‌فاکتور برای
 Quotation Trends,روند پیش‌فاکتور
 Quote Status,وضعیت استعلام قیمت
 Raise Material Request When Stock Reaches Re-order Level,ایجاد درخواست کالا هنگام رسیدن موجودی به نقطه سفارش
+Ran code,کد اجرا شد
+Ran document actions,عملیات سند اجرا شد
+Ran reports,گزارش اجرا شد
+Ran sub-agents,عامل‌های فرعی اجرا شدند
 Rate (Company Currency),نرخ (ارز شرکت)
 Rate With Margin,نرخ با حاشیه سود
 Rate With Margin (Company Currency),نرخ با حاشیه سود (ارز شرکت)
@@ -2746,6 +2844,14 @@ Raw Materials,مواد اولیه
 Re-allocate Leaves,تخصیص مجدد مرخصی
 Re-order Level,نقطه سفارش
 Re-order Qty,تعداد سفارش مجدد
+Read APIs,مشخصات API خوانده شد
+Read DocType meta,ساختار نوع سند خوانده شد
+Read records,سوابق خوانده شد
+Read the screen,صفحهٔ باز خوانده شد
+Reading DocType meta,در حال خواندن ساختار نوع سند
+Reading an API,در حال خواندن مشخصات API
+Reading records,در حال خواندن سوابق
+Reading screen,در حال خواندن صفحهٔ باز
 Reason For Putting On Hold,دلیل توقف
 Reason for Leaving,دلیل ترک کار
 Recalculate Bin Qty,محاسبه دوباره مقدار موجودی انبار
@@ -2784,6 +2890,9 @@ Relation,نسبت
 Relieving Date,تاریخ ترک کار
 Remark,توضیحات
 Remove if Zero Valued,حذف در صورت صفر بودن
+Remove {0}'s access,حذف دسترسی {0}
+Removed from agent memory.,از حافظهٔ عامل پاک شد.
+Renaming,در حال تغییر نام
 Reorder level based on Warehouse,نقطه سفارش بر اساس انبار
 Repack,بسته‌بندی مجدد
 "Replace a particular BOM in all other BOMs where it is used. It will replace the old BOM link, update cost and regenerate ""BOM Explosion Item"" table as per new BOM.
@@ -2797,6 +2906,7 @@ Reposting cannot be started when status is {0}.,وقتی وضعیت {0} است،
 Reposting is still in progress in background.,بازثبت هنوز در پس‌زمینه در حال انجام است.
 Reposting {0} {1},در حال بازثبت {0} {1}
 Request Type,نوع درخواست
+Request failed,درخواست ناموفق بود
 Request for Quotation,درخواست استعلام قیمت
 Request for Quotation Item,کالای درخواست استعلام قیمت
 Requested Items To Be Transferred,کالاهای درخواستی قابل انتقال
@@ -2804,6 +2914,7 @@ Requested Qty,تعداد درخواستی
 Required By,تاریخ نیاز
 Required Items,کالاهای مورد نیاز
 Required Qty,تعداد مورد نیاز
+Requires Confirmation,نیاز به تأیید
 Return Against,برگشت از
 Return Against Delivery Note,برگشت از حواله خروج
 Return Against Purchase Invoice,برگشت از فاکتور خرید
@@ -2874,6 +2985,12 @@ Row {0}: Total Number of Depreciations cannot be less than or equal to Opening N
 Row {0}: {1} {2} visits need an End Date of {3}. Change the End Date or the Number of Visits.,ردیف {0}: {1} {2} بازدید به تاریخ پایان {3} نیاز دارد. تاریخ پایان یا تعداد بازدیدها را تغییر دهید.
 Row {0}: {3} Account {1} does not belong to Company {2},ردیف {0}: حساب {3} {1} متعلق به شرکت {2} نیست
 Rule Applied,قاعده اعمال‌شده
+Run As,اجرا با کاربر
+Run in Background,اجرا در پس‌زمینه
+Running code,در حال اجرای کد
+Running document actions,در حال اجرای عملیات سند
+Running report,در حال اجرای گزارش
+Runs everything without asking.,همه‌چیز را بدون پرسیدن اجرا می‌کند.
 S3 Backup Settings,تنظیمات پشتیبان‌گیری S3
 SCO Supplied Item,کالای تأمین‌شده سفارش پیمانکاری
 SMS Center,مرکز پیامک
@@ -2913,7 +3030,15 @@ Sales Taxes and Charges Template,الگوی مالیات و هزینه‌های 
 Salutation,عنوان
 Salvage Value Percentage,درصد ارزش اسقاط
 Same Item,همان کالا
+Save first,اول ذخیره کنید
 Save the Project before duplicating it,پیش از کپی کردن پروژه، آن را ذخیره کنید
+Saved a password,رمز ذخیره شد
+Saved memory,در حافظه ذخیره شد
+Saved straight into the field. The assistant and this chat never see it.,مستقیم در فیلد ذخیره شد. دستیار و این گفتگو آن را نمی‌بینند.
+Saved to agent memory for everyone.,در حافظهٔ عامل برای همه ذخیره شد.
+Saved to your memory: the assistant uses it in your chats.,در حافظهٔ شما ذخیره شد: دستیار در گفتگوهای شما از آن استفاده می‌کند.
+Saving a password,در حال ذخیرهٔ رمز
+Saving memory,در حال ذخیره در حافظه
 Schedule Conflict,تداخل زمان‌بندی
 Schedule Date,تاریخ برنامه
 Schedule rows {0} do not belong to Maintenance Schedule {1},ردیف‌های برنامه {0} متعلق به برنامه نگهداری {1} نیستند
@@ -2924,6 +3049,16 @@ Scrap Items,کالاهای ضایعاتی
 Scrap Material Cost,هزینه مواد ضایعاتی
 Scrap Material Cost(Company Currency),هزینه مواد ضایعاتی (ارز شرکت)
 Scrapped,اسقاط‌شده
+Search API Key,کلید API جستجو
+Search Provider,ارائه‌دهندهٔ جستجو
+Search agents…,جستجوی عامل‌ها…
+Search skills…,جستجوی مهارت‌ها…
+Searched attachments,پیوست‌ها جستجو شد
+Searched knowledge,پایگاه دانش جستجو شد
+Searched the docs,مستندات جستجو شد
+Searching attachments,در حال جستجوی پیوست‌ها
+Searching knowledge,در حال جستجوی پایگاه دانش
+Searching the docs,در حال جستجوی مستندات
 Select Asset Supplier,تأمین‌کننده دارایی را انتخاب کنید
 Select Billing Address,انتخاب نشانی صورتحساب
 Select Customer,انتخاب مشتری
@@ -2992,6 +3127,7 @@ Service Item,کالای خدماتی
 Service Level Agreement,توافق‌نامه سطح خدمات
 Service Received But Not Billed,خدمات دریافتی صورتحساب‌نشده
 Service Start Date,تاریخ شروع خدمات
+Session Retention Days,روزهای نگهداری گفتگو
 Set Accepted Warehouse,تعیین انبار کالای پذیرفته‌شده
 Set Advances and Allocate (FIFO),تخصیص پیش‌پرداخت‌ها (FIFO)
 Set Available for use date,تاریخ آماده بهره‌برداری را وارد کنید
@@ -3025,7 +3161,9 @@ Share Balance,مانده سهام
 Share Ledger,دفتر سهام
 Share Management,مدیریت سهام
 Share Transfer,انتقال سهام
+Share chat,اشتراک گفتگو
 Shareholder,سهامدار
+"Sharing ""{0}""",اشتراک «{0}»
 Shelf Life In Days,مدت نگهداری به روز
 Shift,شیفت
 Shift Actual End,پایان واقعی شیفت
@@ -3041,14 +3179,19 @@ Shipping Rule,قاعده حمل‌ونقل
 Show Account Balance,نمایش مانده حساب
 Show Completed Orders,نمایش سفارش‌های تکمیل‌شده
 Show More Activity,نمایش فعالیت‌های بیشتر
+Show Opening and Closing Balance,نمایش ماندهٔ اول و پایان دوره
 Show Party Balance,نمایش مانده طرف حساب
+Show code,نمایش کد
 Show totals,نمایش جمع‌ها
 Show {0} List,نمایش فهرست {0}
+Show {0} more ({1} remaining),نمایش {0} مورد دیگر ({1} باقی‌مانده)
 Signee (Company),امضاکننده (شرکت)
 "Similar to the previous option, this unlinks any advance payments made against Purchase/Sales Orders.",مانند گزینه قبل، پیش‌پرداخت‌های ثبت‌شده برای سفارش‌های خرید و فروش را جدا می‌کند.
 "Simple Python Expression, Example: Status in (""Closed"", ""Cancelled"")","عبارت ساده پایتون، مثال: Status in (""Closed"", ""Cancelled"")"
 Single,مجرد
 Single DocTypes cannot be renamed,انواع سند تک‌رکوردی قابل تغییر نام نیستند
+Skill,مهارت
+Skills,مهارت‌ها
 Skip,رد شدن
 Skip Material Transfer to WIP Warehouse,رد شدن از انتقال مواد به انبار کالای در جریان ساخت
 Slack,Slack
@@ -3103,6 +3246,8 @@ Stock Value,ارزش موجودی
 Stop,توقف
 Sub Assembly,قطعه نیمه‌ساخته
 Sub Total,جمع جزء
+Sub-agent,عامل فرعی
+Sub-agents,عامل‌های فرعی
 Subcontracted Item,کالای پیمانکاری فرعی
 Subcontracted Item To Be Received,کالای پیمانکاری قابل دریافت
 Subcontracted Quantity,مقدار پیمانکاری فرعی
@@ -3158,6 +3303,7 @@ Sync Serial No Status,همگام‌سازی وضعیت شماره سریال
 Sync Timeout (Seconds),مهلت همگام‌سازی (ثانیه)
 Sync with Google Contacts,همگام‌سازی با مخاطبان گوگل
 Synced,همگام‌شده
+System Generated,ساختهٔ سیستم
 TCS Amount,مبلغ TCS
 TCS Rate %,نرخ TCS ٪
 TDS Amount,مبلغ TDS
@@ -3221,6 +3367,7 @@ The Selling Module is all set up!,ماژول فروش آماده است!
 The Stock Module is all set up!,ماژول انبار آماده است!
 The Supplier Scorecard standing of {0} is now {1}.,رتبه کارنامه تأمین‌کننده {0} اکنون {1} است.
 The account type of {0} cannot be changed from {1} because stock ledger entries exist against it.,نوع حساب {0} را نمی‌توان از {1} تغییر داد، چون ثبت‌های دفتر انبار روی آن وجود دارد.
+The agent is fixed once the conversation starts.,پس از شروع گفتگو، عامل آن عوض نمی‌شود.
 The cash or non-trade discount cannot be combined with discounts carried from other documents.,تخفیف نقدی یا غیرتجاری را نمی‌توان با تخفیف‌های آمده از اسناد دیگر ترکیب کرد.
 The cash or non-trade discount cannot be combined with the discount of {0}.,تخفیف نقدی یا غیرتجاری را نمی‌توان با تخفیف {0} ترکیب کرد.
 "The criteria formula fails when every variable is {0}. Check its syntax and guard divisions by a variable, for example: {1}",فرمول معیار وقتی همه متغیرها {0} هستند خطا می‌دهد. نگارش آن را بررسی کنید و از تقسیم بر متغیر محافظت کنید، مثلاً: {1}
@@ -3264,7 +3411,11 @@ To Time must be after From Time,«تا زمان» باید بعد از «از ز
 "To use Slack Channel, add a <a href=""#List/Slack%20Webhook%20URL/List"">Slack Webhook URL</a>.","برای استفاده از کانال Slack، یک <a href=""#List/Slack%20Webhook%20URL/List"">نشانی Webhook برای Slack</a> اضافه کنید."
 ToDo,کارها
 Toggle Section: {0},باز و بسته کردن بخش: {0}
+Token Budget,سقف توکن
+Too large to show here,برای نمایش در اینجا خیلی بزرگ است
 Too many requests. Please try again later.,تعداد درخواست‌ها زیاد است. بعداً دوباره تلاش کنید.
+Tool,ابزار
+Tools,ابزارها
 Total (Company Currency),جمع (ارز شرکت)
 Total Active Items,تعداد کالاهای فعال
 Total Additional Costs,جمع هزینه‌های اضافی
@@ -3341,6 +3492,7 @@ Unallocated Amount,مبلغ تخصیص‌نیافته
 Uncancelled Serial and Batch Bundle,بسته سریال و بچ لغونشده
 Under AMC,تحت قرارداد نگهداری
 Under Graduate,کاردانی و پایین‌تر
+Undo rating,برداشتن امتیاز
 Unit of Measure (UOM),واحد اندازه‌گیری (UOM)
 Unpaid and Discounted,پرداخت‌نشده و تخفیف‌خورده
 Unrealized Exchange Gain/Loss Account,حساب سود / زیان تحقق‌نیافته تسعیر ارز
@@ -3355,7 +3507,9 @@ Update Rate and Availability,به‌روزرسانی نرخ و موجودی
 Update Stock,به‌روزرسانی موجودی انبار
 Update Stock Opening Balance,ثبت موجودی افتتاحیه
 Update frequency of Project,تناوب به‌روزرسانی پروژه
+Updated records,سوابق به‌روز شد
 Updating Opening Balances,ثبت مانده‌های افتتاحیه
+Updating records,در حال به‌روزرسانی سوابق
 Upgrade plan,ارتقای طرح
 Upgrade your support experience with Frappe Helpdesk,با Frappe Helpdesk تجربه پشتیبانی خود را ارتقا دهید
 Use Batch-wise Valuation,ارزش‌گذاری جداگانه هر بچ
@@ -3367,6 +3521,7 @@ Use Prices from Default Price List as Fallback,استفاده از قیمت‌ه
 Use Serial No / Batch Fields,استفاده از فیلدهای شماره سریال / بچ
 Use Transaction Date Exchange Rate,استفاده از نرخ ارز تاریخ تراکنش
 User ID of a Blogger,شناسه کاربری نویسنده وبلاگ
+User Invocable,قابل اجرا توسط کاربر
 User Remark,توضیح کاربر
 User {0} has no read or select permission on {1},کاربر {0} مجوز خواندن یا انتخاب {1} را ندارد
 Users with this Role are allowed to set frozen accounts and create/modify accounting entries against frozen accounts.,کاربران این نقش می‌توانند حساب‌ها را مسدود کنند و روی حساب‌های مسدود سند ثبت یا ویرایش کنند.
@@ -3387,6 +3542,7 @@ Vehicle Number,شماره خودرو
 Via Landed Cost Voucher,از طریق سند هزینه‌های جانبی خرید
 View Cost Center Tree,نمایش درخت مراکز هزینه
 View Warehouses,مشاهده انبارها
+View only,فقط مشاهده
 Views,نماها
 Voucher Detail No,شماره جزئیات سند
 Voucher Name,نام سند
@@ -3408,6 +3564,7 @@ Web Form Request,درخواست فرم وب
 Web Form Request key is required,کلید درخواست فرم وب الزامی است
 Web Form Request link copied,پیوند درخواست فرم وب کپی شد
 Web Form Values,مقادیر فرم وب
+Web Search,جستجوی وب
 Webhook,Webhook
 Website Description,توضیحات وب‌سایت
 Website Item Group,گروه کالای وب‌سایت
@@ -3421,6 +3578,9 @@ Wednesday,چهارشنبه
 Weekly Off,تعطیل هفتگی
 Weight UOM,واحد وزن
 What the recipient receives by email when this notification fires. Mirrors Title/Description by default; set these to make the email differ from the in-app text.,متنی که گیرنده هنگام این اعلان با ایمیل دریافت می‌کند. به‌طور پیش‌فرض همان عنوان و شرح است؛ برای تفاوت ایمیل با متن داخل برنامه این‌ها را تعیین کنید.
+What went wrong?,چه مشکلی داشت؟
+What went wrong? How should it respond instead?,چه مشکلی داشت؟ پاسخ درست چه بود؟
+What would you like to do?,چه کاری می‌خواهید انجام دهید؟
 "When a Supplier is saved, system generates a unique identity or name for that Supplier which can be used to refer the Supplier in various Buying transactions.",با ذخیره تأمین‌کننده، سیستم یک شناسه یا نام یکتا برای او می‌سازد که در معاملات خرید به آن ارجاع داده می‌شود.
 "When creating an Item, entering a value for this field will automatically create an Item Price at the backend. Entering a value after the Item has been saved will not work. In this case, the Item Price is created from any transactions with the Item.",اگر هنگام ایجاد کالا این فیلد را پر کنید، قیمت کالا خودکار ساخته می‌شود. پر کردن آن پس از ذخیره کالا اثری ندارد؛ در آن حالت قیمت از تراکنش‌های کالا ساخته می‌شود.
 "While making a Purchase Receipt or Purchase Invoice from a Purchase Order, use the exchange rate on its posting date rather than inheriting it from the Purchase Order.",هنگام ایجاد رسید یا فاکتور خرید از روی سفارش خرید، نرخ ارز تاریخ همان سند به کار رود نه نرخ سفارش خرید.
@@ -3477,13 +3637,17 @@ You don't have permission to create report for {0},شما مجوز ایجاد گ
 You don't have permission to read/attach the file {0}.,شما مجوز خواندن یا پیوست فایل {0} را ندارید.
 You must login to use this form,برای استفاده از این فرم باید وارد شوید
 You're ready to start your journey with ERPNext,آماده‌اید که کار با ERPNext را شروع کنید
+Your changes to this {0} are not saved.,تغییرات شما در این {0} ذخیره نشده است.
 Your email has been verified and your appointment has been confirmed for {0},ایمیل شما تأیید شد و قرار ملاقات شما برای {0} قطعی شد
+"Your free AI credits are used up. Grove is coming soon. Until then, connect another provider.",اعتبار رایگان هوش مصنوعی شما تمام شده است. Grove به‌زودی می‌آید؛ تا آن زمان ارائه‌دهندهٔ دیگری وصل کنید.
+"Your free AI credits have expired. Grove is coming soon. Until then, connect another provider.",مهلت اعتبار رایگان هوش مصنوعی شما گذشته است. Grove به‌زودی می‌آید؛ تا آن زمان ارائه‌دهندهٔ دیگری وصل کنید.
 `doctype` and `fieldname` are required for deleting property setters.,برای حذف تنظیمات ویژگی، `doctype` و `fieldname` الزامی است.
 added {0} row(s) to {1},{0} ردیف به {1} اضافه کرد
 changed {0},{0} را تغییر داد
 cleared {0},{0} را پاک کرد
 query-report,query-report
 removed {0} row(s) from {1},{0} ردیف از {1} حذف کرد
+renamed,تغییر نام یافت
 set {0} to,{0} را قرار داد روی
 set {0} to {1} in row #{2},{0} را در ردیف #{2} روی {1} قرار داد
 up to,تا
@@ -3498,13 +3662,23 @@ wkhtmltopdf 0.12.x (with patched qt).,wkhtmltopdf 0.12.x (با qt وصله‌ش�
 {0} cannot be reconciled against a Bank Transaction,{0} را نمی‌توان با تراکنش بانکی تطبیق داد
 {0} cannot be unreconciled,تطبیق {0} قابل لغو نیست
 {0} contains invalid field(s): {1},{0} شامل فیلدهای نامعتبر است: {1}
+{0} created,{0} ایجاد شد
+{0} deleted,{0} حذف شد
 {0} does not carry a serial and batch bundle,{0} بسته سریال و بچ ندارد
 {0} does not exist,{0} وجود ندارد
+{0} done,{0} انجام شد
+{0} hits,{0} نتیجه
 {0} is a built-in Notification Type and cannot be deleted. Disable it instead.,{0} نوع اعلان داخلی سیستم است و قابل حذف نیست. به جای آن غیرفعالش کنید.
 {0} is not a valid reference field for {1},{0} فیلد مرجع معتبری برای {1} نیست
 {0} is not running. Cannot trigger events for this Document,{0} در حال اجرا نیست. نمی‌توان برای این سند رویداد اجرا کرد
 {0} must be the same as in Purchase Order {1}.,{0} باید مانند سفارش خرید {1} باشد.
 "{0} never sends email, so it cannot be enabled for users.",{0} هرگز ایمیل نمی‌فرستد، پس نمی‌توان آن را برای کاربران فعال کرد.
+{0} of 1 record,{0} از ۱ سابقه
+{0} of 1 row,{0} از ۱ ردیف
+{0} of {1} records,{0} از {1} سابقه
+{0} of {1} rows,{0} از {1} ردیف
+{0} records,{0} سابقه
+{0} rows,{0} ردیف
 {0} units of Item {1} is not available in any of the warehouses. Other Pick Lists exist for this item.,{0} واحد از کالای {1} در هیچ انباری موجود نیست. فهرست‌های برداشت دیگری برای این کالا وجود دارد.
 {0} was moved after the task it depends on. {1},{0} به بعد از وظیفه‌ای که به آن وابسته است منتقل شد. {1}
 {0} {1} is not linked to Supplier {2},{0} {1} به تأمین‌کننده {2} متصل نیست

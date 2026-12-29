@@ -37,6 +37,8 @@ CORRECTIONS = {
 	"Receivables": "حساب‌های دریافتنی",
 	"Accounts Payable": "حساب‌های پرداختنی",
 	"Accounts Receivable": "حساب‌های دریافتنی",
+	"Include Default FB Entries": "شامل ثبت‌های دفتر پیش‌فرض",
+	"Show Opening and Closing Balance": "نمایش ماندهٔ اول و پایان دوره",
 	"Financial Reports": "گزارش‌های مالی",
 	"Financial Statements": "صورت‌های مالی",
 	"Warehouse wise Stock Value": "ارزش موجودی به تفکیک انبار",

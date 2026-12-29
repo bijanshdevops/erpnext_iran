@@ -78,3 +78,12 @@ jinja = {
 		"erpnext_iran.utils.jinja.persian_digits",
 	],
 }
+
+# Frappe 16.60 and later: tools for agents made in Flow. Older versions ignore this hook.
+flow_tools = [
+	"erpnext_iran.ai.tools.jalali_calendar",
+	"erpnext_iran.ai.tools.moadian_status",
+	"erpnext_iran.ai.tools.cheques_due",
+	"erpnext_iran.ai.tools.vat_summary",
+	"erpnext_iran.ai.tools.payroll_totals",
+]
