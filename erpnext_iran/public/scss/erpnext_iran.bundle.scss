@@ -1,14 +1,4 @@
-// ---- Vazirmatn for Persian text (fonts/vazirmatn, SIL OFL 1.1 - see OFL.txt there) ----
-// Limited to Arabic-script characters (and ZWNJ/ZWJ), so Latin text keeps Frappe's Inter.
-@font-face {
-	font-family: "Vazirmatn";
-	src: url("/assets/erpnext_iran/fonts/vazirmatn/Vazirmatn-wght.woff2") format("woff2");
-	font-weight: 100 900;
-	font-style: normal;
-	font-display: swap;
-	unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF,
-		U+200C-200F;
-}
+@import "./fonts";
 
 :root {
 	--font-stack: "Vazirmatn", "InterVariable", "Inter", "-apple-system", "BlinkMacSystemFont",
@@ -19,21 +9,6 @@
 // Persian digits everywhere (setting "Persian Digits Everywhere", class set in desk.js): the
 // Farsi-Digits edition of Vazirmatn draws 0-9 as ۰-۹. Only the glyphs change; the text stays
 // ASCII digits, so stored values, copy/paste and calculations are unaffected.
-@font-face {
-	font-family: "Vazirmatn Digits";
-	src: url("/assets/erpnext_iran/fonts/vazirmatn/Vazirmatn-FD-Regular.woff2") format("woff2");
-	font-weight: 100 500;
-	font-display: swap;
-	unicode-range: U+0030-0039;
-}
-
-@font-face {
-	font-family: "Vazirmatn Digits";
-	src: url("/assets/erpnext_iran/fonts/vazirmatn/Vazirmatn-FD-Bold.woff2") format("woff2");
-	font-weight: 600 900;
-	font-display: swap;
-	unicode-range: U+0030-0039;
-}
 
 html.ir-fa-digits {
 	--font-stack: "Vazirmatn Digits", "Vazirmatn", "InterVariable", "Inter", "-apple-system",
