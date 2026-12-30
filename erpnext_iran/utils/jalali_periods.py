@@ -10,6 +10,7 @@ import datetime
 from erpnext_iran.utils.jalali import MONTH_NAMES, to_gregorian, to_jalali
 
 ONE_DAY = datetime.timedelta(days=1)
+SEASON_NAMES = ["بهار", "تابستان", "پاییز", "زمستان"]
 
 
 def add_jalali_months(jy, jm, months):
@@ -50,6 +51,24 @@ def period_key(to_date):
 def month_label(date):
 	jy, jm, _ = to_jalali(date)
 	return f"{MONTH_NAMES[jm - 1]} {jy}"
+
+
+def day_label(date):
+	jy, jm, jd = to_jalali(date)
+	return f"{jd} {MONTH_NAMES[jm - 1]} {jy}"
+
+
+def season_label(date):
+	jy, jm, _ = to_jalali(date)
+	return f"{SEASON_NAMES[(jm - 1) // 3]} {jy}"
+
+
+def period_around(date, months):
+	"""First and last day of the Jalali month (months=1), season (3) or year (12) date is in."""
+	jy, jm, _ = to_jalali(date)
+	first_month = (jm - 1) // months * months + 1
+	next_year, next_month = add_jalali_months(jy, first_month, months)
+	return to_gregorian(jy, first_month, 1), to_gregorian(next_year, next_month, 1) - ONE_DAY
 
 
 def range_label(from_date, to_date):

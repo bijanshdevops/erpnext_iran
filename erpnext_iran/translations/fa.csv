@@ -116,7 +116,7 @@ Warehouses: {0},انبارها: {0}
 Persian Digits Everywhere,اعداد فارسی در همه جا
 "Digits 0-9 are drawn as ۰-۹ in the desk, prints and PDFs. Display only: stored values, calculations, exports and typing stay as they are.",ارقام ۰ تا ۹ در محیط نرم‌افزار، چاپ و PDF به شکل فارسی نمایش داده می‌شوند. فقط نمایش تغییر می‌کند و مقادیر ذخیره‌شده، محاسبات، خروجی‌ها و تایپ همان‌طور می‌مانند.
 Jalali Periods in Reports,دوره‌های شمسی در گزارش‌ها
-"Monthly, quarterly and half-yearly columns of Profit and Loss, Balance Sheet, Cash Flow and other financial reports follow Jalali months (Farvardin, Ordibehesht, ...) instead of Gregorian months",ستون‌های ماهانه، فصلی و شش‌ماهه سود و زیان، ترازنامه، جریان وجوه نقد و سایر گزارش‌های مالی بر اساس ماه‌های شمسی (فروردین، اردیبهشت، ...) به جای ماه‌های میلادی تنظیم می‌شوند
+"Monthly, quarterly and half-yearly columns of Profit and Loss, Balance Sheet, Cash Flow and other financial reports follow Jalali months (Farvardin, Ordibehesht, ...) instead of Gregorian months, and so do dashboard charts over time",ستون‌های ماهانه، فصلی و شش‌ماهه سود و زیان، ترازنامه، جریان وجوه نقد و سایر گزارش‌های مالی بر اساس ماه‌های شمسی (فروردین، اردیبهشت، ...) به جای ماه‌های میلادی تنظیم می‌شوند؛ نمودارهای زمانی داشبورد هم همین‌طور
 IR VAT Return,گزارش فصلی مالیات بر ارزش افزوده
 Season,فصل
 Spring,بهار
@@ -1360,6 +1360,7 @@ A verified appointment cannot be moved back to 'Unverified' status.,قرار م�
 AMC Expiry Date,تاریخ پایان قرارداد نگهداری
 About me,درباره من
 Absent Days,روزهای غیبت
+Accepted Job Applicants,متقاضیان پذیرفته‌شده
 Accepted Qty,تعداد پذیرفته‌شده
 Accepted Qty in Stock UOM,تعداد پذیرفته‌شده به واحد انبار
 Accepted Warehouse,انبار کالای پذیرفته‌شده
@@ -1389,6 +1390,8 @@ Across {0} leave types,در {0} نوع مرخصی
 Action If Same Rate is Not Maintained,اقدام در صورت حفظ نشدن نرخ یکسان
 Action for Expired Unverified Appointments,اقدام برای قرارهای ملاقات تأییدنشده منقضی‌شده
 Action if Same Rate is Not Maintained Throughout  Internal Transaction,اقدام در صورت حفظ نشدن نرخ یکسان در کل تراکنش داخلی
+Active RQ Worker,پردازشگرهای فعال
+Active Subcontracted Items,کالاهای فعال پیمانکاری
 Activities can only be planned while the onboarding is a draft,فعالیت‌ها را فقط تا وقتی آشناسازی پیش‌نویس است می‌توان برنامه‌ریزی کرد
 Actual Batch Quantity,مقدار واقعی بچ
 Actual End Date,تاریخ پایان واقعی
@@ -1562,6 +1565,7 @@ App {} is not installed,اپ {} نصب نشده است
 Appearance,ظاهر
 Applicable For,قابل اعمال برای
 Applicable for Countries,قابل اعمال برای کشورها
+Applicant-to-Hire Percentage,درصد تبدیل متقاضی به استخدام
 Application Web Form Route,نشانی فرم وب درخواست
 Apply Additional Discount On,اعمال تخفیف اضافی روی
 Apply Discount On,اعمال تخفیف روی
@@ -1680,6 +1684,8 @@ Available Qty at WIP Warehouse,تعداد موجود در انبار کالای 
 Available Stock for Packing Items,موجودی در دسترس کالاهای بسته‌بندی
 Available to All Agents,در دسترس همهٔ عامل‌ها
 Available to all users,در دسترس همه کاربران
+Average Order Values,میانگین ارزش سفارش‌ها
+Average Sales Order Value,میانگین ارزش سفارش فروش
 Avg net pay {0} a month,میانگین خالص پرداختی {0} در ماه
 BOM,فهرست مواد
 BOM Comparison Tool,ابزار مقایسه فهرست مواد
@@ -1701,6 +1707,7 @@ Backflush Raw Materials Based On,کسر خودکار مواد اولیه بر ا
 Backflush Raw Materials From Work-in-Progress Warehouse,کسر مواد اولیه از انبار کالای در جریان ساخت
 Backflush Raw Materials of Subcontract Based On,کسر خودکار مواد اولیه پیمانکاری بر اساس
 Background,پس‌زمینه
+Background Job Activity,فعالیت کارهای پس‌زمینه
 Background Tasks,کارهای پس‌زمینه
 Backup,پشتیبان‌گیری
 Bad response,پاسخ بد
@@ -2317,6 +2324,7 @@ Each Transaction,با هر تراکنش
 Each employee's attendance for every day of the month.,حضور و غیاب هر کارمند در تک‌تک روزهای ماه.
 "Each employee's goal, feedback and self appraisal scores in a cycle.",امتیاز اهداف، بازخورد و خودارزیابی هر کارمند در یک چرخه.
 Early Exit,خروج زودهنگام
+Early Exit (This Month),خروج زودهنگام (این ماه)
 Earning,مزایا
 Earnings,مزایا
 Earnings & Deductions,مزایا و کسورات
@@ -2336,6 +2344,7 @@ Education,تحصیلات
 Educational Qualification,مدرک تحصیلی
 Email / Notifications,ایمیل / اعلان‌ها
 Email Account,حساب ایمیل
+Email Activity,فعالیت ایمیل
 Email Appointment Letter,ارسال حکم انتصاب با ایمیل
 Email Offer Letter,ارسال نامه پیشنهاد کار با ایمیل
 Email Promotion Letter,ارسال حکم ارتقا با ایمیل
@@ -2363,6 +2372,7 @@ Employee Email,ایمیل کارمند
 Employee Exit,خروج کارمند
 Employee Exits (This Year),خروج کارکنان (امسال)
 Employee Hours Utilization,بهره‌وری ساعت کارکنان
+Employee Lifecycle,چرخهٔ کار کارمند
 Employee Onboarding: {0} already exists for Job Offer: {1},آشناسازی کارکنان {0} از قبل برای پیشنهاد کار {1} وجود دارد
 Employee Profile Section,بخش نمایه کارمند
 Employee Promotion {0} already has Salary Structure Assignment {1},ارتقای کارمند {0} از قبل تخصیص ساختار حقوق {1} را دارد
@@ -2475,6 +2485,7 @@ Export Data,خروجی داده‌ها
 Export as image,خروجی به‌صورت تصویر
 External Work History,سابقه کار بیرون از شرکت
 FG Qty from Transferred Raw Materials,مقدار کالای ساخته‌شده از مواد اولیه انتقال‌یافته
+Failed Scheduled Jobs,کارهای زمان‌بندی‌شدهٔ ناموفق
 Failed to delete {0} documents: {1},حذف {0} سند ناموفق بود: {1}
 Failed to download PDF,دانلود PDF انجام نشد
 Failed to load settings,تنظیمات بارگذاری نشد
@@ -2694,6 +2705,7 @@ How many employees do you have?,چند کارمند دارید؟
 How much of each leave type every employee has left.,مانده هر نوع مرخصی برای همه کارکنان.
 How often should Project be updated of Total Purchase Cost ?,بهای کل خرید پروژه هر چند وقت یک‌بار به‌روز شود؟
 How to Navigate in ERPNext,جابه‌جایی در ERPNext
+Human Resource,منابع انسانی
 ID is mandatory to update records.,برای به‌روزرسانی رکوردها شناسه اجباری است.
 ID {0} appears in rows {1}. Only the last one will apply.,شناسه {0} در ردیف‌های {1} آمده است. فقط آخرین ردیف اعمال می‌شود.
 Ideas for your profile,پیشنهادهایی برای نمایه شما
@@ -2908,6 +2920,7 @@ Job Application Frequency,تعداد درخواست‌های کار در طول 
 Job Application Status,وضعیت درخواست کار
 Job Card Item,ردیف کارت کار
 Job Card Summary,خلاصه کارت‌های کار
+Job Offer Acceptance Rate,نرخ پذیرش پیشنهاد کار
 Job Offer Component,جزء پیشنهاد کار
 Job Offer Status,وضعیت پیشنهاد کار
 Job Offer Status Not Updated,وضعیت پیشنهاد کار به‌روز نشد
@@ -3079,6 +3092,7 @@ Manages,مدیر
 Mandatory fields required in {0},فیلدهای اجباری در {0} لازم است
 Manual,دستی
 Manufacture,تولید
+Manufactured Items Value,ارزش کالاهای تولیدشده
 Manufactured Qty,تعداد تولیدشده
 Manufacturer Part Number,شماره قطعه سازنده
 Manufacturing,تولید
@@ -3134,6 +3148,8 @@ Month To Date,از ابتدای ماه تاکنون
 Month To Date(Company Currency),از ابتدای ماه تاکنون (ارز شرکت)
 Month(s) after the end of the invoice month,ماه پس از پایان ماه فاکتور
 Monthly Pay,حقوق ماهانه
+Monthly Quality Inspection,بازرسی کیفیت ماهانه
+Monthly Total Work Order,کل دستورهای کار ماهانه
 More Options,گزینه‌های بیشتر
 More for {0},بیشتر برای {0}
 Move down,پایین بردن
@@ -3170,6 +3186,7 @@ Net Total,جمع خالص
 Net Total (Company Currency),جمع خالص (ارز شرکت)
 New Bank Details,مشخصات بانکی تازه
 New Hires (This Year),استخدام‌های تازه (امسال)
+New Opportunity (Last 1 Month),فرصت‌های تازه (ماه گذشته)
 New Workplace,محل کار جدید
 New account,حساب تازه
 New bank,بانک تازه
@@ -3241,6 +3258,7 @@ Notice period,مهلت اعلام ترک کار
 Notification Type,نوع اعلان
 Notification Type Preference,ترجیح نوع اعلان
 Notification categories,دسته‌های اعلان
+Notifications By Type,اعلان‌ها بر اساس نوع
 Notifications are turned off for you,اعلان‌های شما خاموش است
 Notifications you have read collect here.,اعلان‌هایی که خوانده‌اید اینجا جمع می‌شوند.
 Notify by Email on Creation of Automatic Material Request,اطلاع با ایمیل هنگام ایجاد خودکار درخواست کالا
@@ -3262,9 +3280,11 @@ On leave,در مرخصی
 "On submission, attendance will be marked under this shift.",پس از ثبت، حضور و غیاب با این شیفت ثبت می‌شود.
 Onboard a new hire,آشناسازی نیروی تازه
 Onboarding Activities Pending,فعالیت‌های باقی‌مانده آشناسازی
+Onboardings (This Month),آشناسازی‌ها (این ماه)
 One employee's ratings for a cycle. The cycle can create these for everyone in it. See [Appraisal](https://docs.frappe.io/hr/appraisal).,امتیازهای یک کارمند در یک چرخه. چرخه می‌تواند این را برای همه افرادش بسازد. [راهنما](https://docs.frappe.io/hr/appraisal)
 "One line about you, at the top of your profile",یک خط درباره شما، بالای نمایه‌تان
 Ongoing Appraisal Cycles,چرخه‌های ارزیابی جاری
+Ongoing Job Card,کارت‌های کار در جریان
 Only HR can approve or reject a Bank Details Change Request,فقط منابع انسانی می‌تواند درخواست تغییر مشخصات بانکی را تأیید یا رد کند
 Only HR can approve or reject an Asset Request,فقط منابع انسانی می‌تواند درخواست دارایی را تأیید یا رد کند
 Only Include Allocated Payments,فقط پرداخت‌های تخصیص‌یافته
@@ -3596,6 +3616,7 @@ Purchase Order Item Supplied,کالای تأمین‌شده سفارش خرید
 Purchase Order Pricing Rule,قاعده قیمت‌گذاری سفارش خرید
 Purchase Order Required,سفارش خرید الزامی است
 Purchase Order Trends,روند سفارش خرید
+Purchase Orders Count,تعداد سفارش‌های خرید
 "Purchase Orders {0} have different currencies, taxes or discounts, so they cannot share one Purchase Receipt. Make one Subcontracting Receipt for each Purchase Order.",سفارش‌های خرید {0} ارز، مالیات یا تخفیف متفاوت دارند و نمی‌توانند یک رسید خرید مشترک داشته باشند. برای هر سفارش خرید یک رسید پیمانکاری جداگانه بسازید.
 Purchase Receipt Item Supplied,کالای تأمین‌شده رسید خرید
 Purchase Receipt No,شماره رسید خرید
@@ -3693,6 +3714,7 @@ Regional,منطقه‌ای
 Registration Details,جزئیات ثبت
 Reject this change?,این تغییر رد شود؟
 Rejected Claims (This Month),مطالبه‌های ردشده (این ماه)
+Rejected Job Applicants,متقاضیان ردشده
 Rejected Qty,تعداد مرجوعی
 Rejected Quantity,مقدار مرجوعی
 Rejected Serial No,شماره سریال مرجوعی
@@ -3899,6 +3921,7 @@ Sales Order Item,ردیف سفارش فروش
 Sales Order Item {0} does not belong to {1},ردیف سفارش فروش {0} متعلق به {1} نیست
 Sales Order Required for Sales Invoice & Delivery Note Creation,الزام سفارش فروش برای ایجاد فاکتور فروش و حواله خروج
 Sales Order Trends,روند سفارش فروش
+Sales Orders Count,تعداد سفارش‌های فروش
 Sales Partner Item,ردیف شریک فروش
 Sales Partner Target Variance Based On Item Group,انحراف از هدف شریک فروش بر اساس گروه کالا
 Sales Partners Commission,کمیسیون شرکای فروش
@@ -3934,6 +3957,7 @@ Schedule an interview,زمان‌بندی یک مصاحبه
 Schedule rows {0} do not belong to Maintenance Schedule {1},ردیف‌های برنامه {0} متعلق به برنامه نگهداری {1} نیستند
 Schedule sending,زمان‌بندی ارسال
 Schedule sending at a later time,زمان‌بندی ارسال برای بعد
+Scheduled Jobs,کارهای زمان‌بندی‌شده
 Scrap & Process Loss,ضایعات
 Scrap Items,کالاهای ضایعاتی
 Scrap Material Cost,هزینه مواد ضایعاتی
@@ -4018,6 +4042,7 @@ Send me a copy of outgoing emails,یک نسخه از ایمیل‌های ارس�
 Send notifications for email threads,اعلان برای گفتگوهای ایمیلی
 Send to HR,ارسال به منابع انسانی
 Sendgrid,Sendgrid
+Separations (This Month),جدایی‌ها (این ماه)
 Serial / Batch Bundle,بسته سریال / بچ
 Serial No / Batch,شماره سریال / بچ
 Serial No Not Reserved,شماره سریال رزرو نشده
@@ -4226,6 +4251,8 @@ Subcontracted Item,کالای پیمانکاری فرعی
 Subcontracted Item To Be Received,کالای پیمانکاری قابل دریافت
 Subcontracted Quantity,مقدار پیمانکاری فرعی
 Subcontracted Raw Materials To Be Transferred,مواد اولیه پیمانکاری قابل انتقال
+Subcontracting Inward Order Count,تعداد سفارش‌های پیمانکاری ورودی
+Subcontracting Outward Order Count,تعداد سفارش‌های پیمانکاری خروجی
 Subcontracting Settings,تنظیمات پیمانکاری
 Submit Journal Entries,ثبت نهایی اسناد حسابداری
 Submit Subcontracting Receipt {0} before making a Purchase Receipt,پیش از ایجاد رسید خرید، رسید پیمانکاری {0} را ثبت کنید
@@ -4502,6 +4529,7 @@ Total Sales Amount (via Sales Order),جمع مبلغ فروش (از سفارش �
 Total Taxes and Charges,جمع مالیات و هزینه‌ها
 Total Taxes and Charges (Company Currency),جمع مالیات و هزینه‌ها (ارز شرکت)
 Total Value Difference (Incoming - Outgoing),مغایرت ارزش (ورودی - خروجی)
+Total Website Users,کل کاربران وب‌سایت
 Total Weight,وزن کل
 Total Working Days must be greater than zero. Please review Salary Slip {0}.,کل روزهای کاری باید بیشتر از صفر باشد. فیش حقوق {0} را بررسی کنید.
 Total completed quantity: {0},کل مقدار تکمیل‌شده: {0}
@@ -4517,9 +4545,11 @@ Tracks the exit tasks when an employee leaves. Submit it once they are done. See
 Tracks the joining tasks for one new employee. Submit it once they are done. See [Employee Onboarding](https://docs.frappe.io/hr/employee-onboarding).,کارهای ورود یک کارمند تازه را پیگیری می‌کند. پس از انجام همه، آن را ثبت کنید. [راهنما](https://docs.frappe.io/hr/employee-onboarding)
 Training Result {0} already exists for Training Event {1},نتیجه آموزش {0} از قبل برای رویداد آموزشی {1} وجود دارد
 Training Type,نوع آموزش
+Trainings (This Month),آموزش‌ها (این ماه)
 Transaction,تراکنش
 Transaction Deletion Record Item,ردیف سابقه حذف تراکنش
 Transferred Qty,تعداد منتقل‌شده
+Transfers (This Month),انتقال‌ها (این ماه)
 Transit,در راه
 Transport Receipt Date,تاریخ بارنامه
 Transport Receipt No,شماره بارنامه
@@ -4651,6 +4681,7 @@ Web Form Request link copied,پیوند درخواست فرم وب کپی شد
 Web Form Values,مقادیر فرم وب
 Web Search,جستجوی وب
 Webhook,Webhook
+Webpage Views,بازدید صفحه‌های وب
 Website Description,توضیحات وب‌سایت
 Website Item Group,گروه کالای وب‌سایت
 Website Route Meta,متادیتای مسیر وب‌سایت

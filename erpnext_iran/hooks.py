@@ -37,9 +37,9 @@ before_uninstall = "erpnext_iran.install.before_uninstall"
 boot_session = "erpnext_iran.boot.boot_session"
 update_website_context = "erpnext_iran.boot.update_website_context"
 
-# Jalali-month periods in financial statements (see overrides/report_periods.py)
-before_request = ["erpnext_iran.overrides.report_periods.apply"]
-before_job = ["erpnext_iran.overrides.report_periods.apply"]
+# Jalali-month periods in financial statements and in dashboard charts (see overrides/)
+before_request = ["erpnext_iran.overrides.report_periods.apply", "erpnext_iran.overrides.chart_periods.apply"]
+before_job = ["erpnext_iran.overrides.report_periods.apply", "erpnext_iran.overrides.chart_periods.apply"]
 
 # send pending invoices to Moadian and follow their status (when automatic sending is on)
 scheduler_events = {"cron": {"*/5 * * * *": ["erpnext_iran.moadian.sender.process_queue"]}}

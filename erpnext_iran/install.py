@@ -3,6 +3,7 @@ import json
 import frappe
 from frappe.custom.doctype.property_setter.property_setter import make_property_setter
 
+from erpnext_iran.overrides.chart_periods import clear_chart_cache
 from erpnext_iran.payroll.setup import ensure_payroll_years
 from erpnext_iran.setup.custom_fields import delete_custom_fields, setup_custom_fields
 
@@ -50,6 +51,7 @@ def after_migrate():
 	setup_currency_names()
 	ensure_payroll_years()
 	keep_translations_last()
+	clear_chart_cache()
 
 
 def after_app_install(app):
