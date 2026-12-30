@@ -51,7 +51,7 @@ jobs:
           curl -s -H "Accept-Language: en-US" "$URL/login" > /tmp/login.html
           grep -q '<html lang="fa"' /tmp/login.html
           grep -q 'class="ir-side"' /tmp/login.html
-          test "$(code "$(grep -o '/assets/erpnext_iran/dist/css/login_page[^"]*' /tmp/login.html)")" = 200
+          test "$(code "$(grep -o '/assets/erpnext_iran/dist/css/login_page[^"]*' /tmp/login.html | head -1)")" = 200
           curl -sf -c "$jar" -o /dev/null --data-urlencode usr=demo@greenlanco.ir --data-urlencode pwd=demo1405 "$URL/api/method/login"
           for path in /app/home /api/resource/Sales%20Invoice /api/resource/IR%20Cheque \
             /api/method/frappe.apps.get_apps '/socket.io/?EIO=4&transport=polling'; do
