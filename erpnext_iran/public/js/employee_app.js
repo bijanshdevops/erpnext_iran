@@ -126,10 +126,12 @@
 		[/ - Ongoing$/, " تاکنون"],
 		[/^(\s*(?:نوع ثبت: )?)IN(\s*)$/, "$1ورود$2"],
 		[/^(\s*(?:نوع ثبت: )?)OUT(\s*)$/, "$1خروج$2"],
+		// the app writes money in the browser's language: "IRR 1,000" in an English one
+		[/\bIRR[\s\u00a0]+(?=-?\d)/g, "ریال "],
 		[/^(\s*)Amount \(/, "$1مبلغ ("],
 		[/^(\s*)Sanctioned Amount \(/, "$1مبلغ تأییدشده ("],
 	];
-	const HAS_WORDS = / yesterday| on | - Ongoing|(?:IN|OUT)\s*$|Amount \(/;
+	const HAS_WORDS = / yesterday| on | - Ongoing|(?:IN|OUT)\s*$|Amount \(|IRR/;
 
 	function fixText(node) {
 		const text = node.data;

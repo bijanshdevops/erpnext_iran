@@ -21,6 +21,7 @@ DEFAULTS = {
 	"moadian_auto_send": 0,
 	"glass_theme": 0,
 	"employee_app_look": 1,
+	"login_page_look": 1,
 	"show_partner_logo": 1,
 	"partner_logo": "",
 }
