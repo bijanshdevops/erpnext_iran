@@ -97,6 +97,8 @@ services:
       UPSTREAM_REAL_IP_ADDRESS: 172.16.0.0/12
       UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
       UPSTREAM_REAL_IP_RECURSIVE: "off"
+      # the website's nginx says the visitor came over HTTPS; realtime is refused (403) without it
+      TRUST_UPSTREAM_FORWARDED_PROTO: "on"
       CLIENT_MAX_BODY_SIZE: 10m
     volumes:
       - sites:/home/frappe/frappe-bench/sites
