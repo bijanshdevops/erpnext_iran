@@ -1,0 +1,66 @@
+name: Demo
+
+# Builds the image and starts the public demo (demo/) with it, as on the server: the site is made
+# with its sample data, the demo user signs in, and the desk, its files and realtime answer.
+on:
+  pull_request:
+    paths: ["demo/**", "docker/**", "erpnext_iran/demo_site.py", ".github/workflows/demo.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    name: Demo (ERPNext ${{ matrix.erpnext }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        erpnext: [15, 16]
+    env:
+      IMAGE_TAG: test
+      COMPOSE: docker compose -p erpnext-demo -f demo/compose.demo.yml --env-file demo/demo.env
+      URL: http://127.0.0.1:3400
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: |
+          docker build -f docker/Dockerfile --build-arg ERPNEXT_VERSION=version-${{ matrix.erpnext }} \
+            -t ghcr.io/bijanshdevops/erpnext_iran:test .
+      - name: Start the demo
+        run: |
+          sed "s/^DB_ROOT_PASSWORD=.*/DB_ROOT_PASSWORD=$(openssl rand -hex 12)/; s/^ADMIN_PASSWORD=.*/ADMIN_PASSWORD=$(openssl rand -hex 12)/" \
+            demo/demo.env.example > demo/demo.env
+          docker network create greenlanco_internal
+          $COMPOSE up -d
+          for _ in $(seq 120); do
+            $COMPOSE logs demo-reset | grep -q "caches warmed" && exit 0
+            sleep 10
+          done
+          exit 1
+      - name: Check the demo
+        run: |
+          $COMPOSE ps
+          jar=$(mktemp)
+          code() { curl -sL -b "$jar" -o /tmp/page.html -w '%{http_code}' "$URL$1"; }
+          test "$(code /login)" = 200
+          grep -q "demo@greenlanco.ir" /tmp/page.html
+          curl -sf -c "$jar" -o /dev/null --data-urlencode usr=demo@greenlanco.ir --data-urlencode pwd=demo1405 "$URL/api/method/login"
+          for path in /app/home /api/resource/Sales%20Invoice /api/resource/IR%20Cheque \
+            /api/method/frappe.apps.get_apps '/socket.io/?EIO=4&transport=polling'; do
+            echo "$(code "$path") $path"
+            test "$(code "$path")" = 200
+          done
+          code /api/method/frappe.apps.get_apps > /dev/null
+          grep -q erpnext_iran /tmp/page.html
+          css=$(code /app/home > /dev/null; grep -o '/assets/erpnext_iran/dist/css-rtl/[^"]*' /tmp/page.html | head -1)
+          test "$(code "$css")" = 200
+          # nobody can lock the others out
+          curl -s -b "$jar" -X PUT -H "Content-Type: application/json" -d '{"enabled": 0}' -o /dev/null "$URL/api/resource/User/demo@greenlanco.ir"
+          curl -sf -o /dev/null --data-urlencode usr=demo@greenlanco.ir --data-urlencode pwd=demo1405 "$URL/api/method/login"
+          test -z "$($COMPOSE ps -a --status restarting -q)"
+      - name: Logs
+        if: failure()
+        run: $COMPOSE logs --tail 80

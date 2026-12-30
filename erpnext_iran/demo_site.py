@@ -24,11 +24,18 @@ def demo_user():
 	return frappe.conf.get("erpnext_iran_demo_user")
 
 
+# what could keep the next visitor from signing in
+LOGIN_FIELDS = ("enabled", "email", "username", "mobile_no", "restrict_ip", "login_before", "login_after",
+				"simultaneous_sessions", "bypass_restrict_ip_check_if_2fa_enabled")  # fmt: skip
+
+
 def protect_demo_user(doc, method=None):
-	"""User.validate: the demo user's password, roles and status stay as the demo set them."""
+	"""User.before_validate: the demo user's password and login settings stay as the demo set them.
+	Not validate: by then User has moved the new password out of the document."""
 	if not demo_user() or doc.name != demo_user() or frappe.session.user == "Administrator":
 		return
-	if doc.get("new_password") or not doc.enabled or doc.is_new():
+	changed = any(doc.has_value_changed(field) for field in LOGIN_FIELDS if doc.meta.has_field(field))
+	if doc.get("new_password") or changed or doc.is_new():
 		frappe.throw(_("The demo user cannot be changed in the demo"))
 
 
@@ -91,6 +98,8 @@ def _site_settings(user, password, reset_hours):
 	settings.moadian_enabled = 0
 	settings.glass_theme = 1
 	settings.save()
+	if frappe.get_meta("System Settings").has_field("enable_mcp"):  # Frappe 16, where it is on by default
+		frappe.db.set_single_value("System Settings", "enable_mcp", 0)  # the demo's login is public
 	frappe.get_doc({
 		"doctype": "Note", "title": "به دموی ERPNext Iran خوش آمدید", "public": 1, "notify_on_login": 1,
 		"notify_on_every_login": 1,

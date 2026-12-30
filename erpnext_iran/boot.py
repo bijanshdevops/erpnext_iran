@@ -1,3 +1,5 @@
+import frappe
+
 from erpnext_iran.utils.settings import get_settings
 
 DEFAULT_PARTNER_LOGO = "/assets/erpnext_iran/images/greenlanco-logo.png"
@@ -20,3 +22,11 @@ def update_website_context(context):
 	if settings.show_partner_logo:
 		context["ir_partner_logo"] = settings.partner_logo or DEFAULT_PARTNER_LOGO
 		context["ir_partner_name"] = DEFAULT_PARTNER_NAME if not settings.partner_logo else ""
+
+
+def check_app_permission():
+	"""Whether the apps screen shows this app: only to desk users who can open its first page."""
+	return bool(
+		frappe.get_cached_value("User", frappe.session.user, "user_type") == "System User"
+		and frappe.has_permission("IR Cheque", "read")
+	)

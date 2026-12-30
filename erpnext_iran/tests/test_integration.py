@@ -1047,6 +1047,36 @@ class TestIranLocalization(FrappeTestCase):
 		self.assertIn("today", tools.jalali_calendar(ctx=context))
 		self.assertNotIn("ctx", tools.cheques_due.parameters["properties"])
 
+	def test_demo_user_cannot_lock_others_out(self):
+		email, password = "ir-demo-guest@example.com", "Dz7!qkmv21Rt"
+		from frappe.utils.password import check_password, update_password
+
+		if not frappe.db.exists("User", email):
+			frappe.get_doc(
+				{"doctype": "User", "email": email, "first_name": "مهمان", "send_welcome_email": 0,
+				 "roles": [{"role": "Accounts User"}]}
+			).insert()  # fmt: skip
+		update_password(email, password)
+
+		def save(**values):
+			user = frappe.get_doc("User", email)
+			user.update(values)
+			user.save()
+
+		self.addCleanup(frappe.conf.pop, "erpnext_iran_demo_user", None)
+		self.addCleanup(frappe.set_user, "Administrator")
+		frappe.conf.erpnext_iran_demo_user = email
+		frappe.set_user(email)
+		self.assertRaises(frappe.ValidationError, save, new_password="Another9!pwXq")
+		self.assertRaises(frappe.ValidationError, save, enabled=0)
+		save(language="fa")  # harmless settings stay free
+		check_password(email, password)
+
+		# any other site: people change their own password
+		del frappe.conf["erpnext_iran_demo_user"]
+		save(new_password="Another9!pwXq")
+		check_password(email, "Another9!pwXq")
+
 	def test_payroll(self):
 		if "hrms" not in frappe.get_installed_apps():
 			self.skipTest("Frappe HR (hrms) is not installed")

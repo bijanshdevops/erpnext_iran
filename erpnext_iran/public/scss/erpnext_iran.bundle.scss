@@ -52,6 +52,13 @@ html.ir-fa-digits {
 	}
 }
 
+// Frappe 16's charts measure text in a hidden element at left: -9999px. In a right-to-left page
+// that side can be scrolled to, so the desk became about 10,000px wider than the screen.
+// (inset-inline-end is left here; a plain left would be flipped in the right-to-left stylesheet.)
+html[dir="rtl"] body > [style*="left: -9999px"] {
+	inset-inline-end: 0 !important;
+}
+
 .ir-jalali-hint {
 	margin-top: 4px;
 	display: flex;
