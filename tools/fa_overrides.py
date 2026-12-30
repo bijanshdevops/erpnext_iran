@@ -431,6 +431,7 @@ CORRECTIONS = {
 	"No expenses added": "هزینه‌ای اضافه نشده است",
 	"Leave Balance": "مانده مرخصی",
 	"Forgot Password?": "گذرواژه را فراموش کرده‌اید؟",
+	"Add Account": "افزودن حساب",
 	# the sign-in page
 	"Forgot password?": "گذرواژه را فراموش کرده‌اید؟",
 	"Continue": "ادامه",

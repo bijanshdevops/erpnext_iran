@@ -1104,6 +1104,21 @@ class TestIranLocalization(FrappeTestCase):
 			frappe.clear_document_cache("Iran Localization Settings", "Iran Localization Settings")
 			self.assertEqual("ir-look" in page("/hrms"), bool(on))
 
+	def test_desk_look_switch(self):
+		from erpnext_iran.boot import boot_session
+		from erpnext_iran.patches.enable_desk_look import execute
+
+		def look():
+			frappe.clear_document_cache("Iran Localization Settings", "Iran Localization Settings")
+			bootinfo = frappe._dict()
+			boot_session(bootinfo)
+			return bootinfo.erpnext_iran["desk_look"]
+
+		frappe.db.set_single_value("Iran Localization Settings", "desk_look", 0)
+		self.assertFalse(look())
+		execute()  # a site that updates gets the new look
+		self.assertTrue(look())
+
 	def test_sign_in_page_look_and_language(self):
 		from types import SimpleNamespace
 		from unittest.mock import patch

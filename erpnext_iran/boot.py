@@ -13,6 +13,7 @@ def boot_session(bootinfo):
 		"persian_digits": settings.get("persian_digits") or 0,
 		"persian_digits_everywhere": settings.get("persian_digits_everywhere") or 0,
 		"glass_theme": settings.get("glass_theme") or 0,
+		"desk_look": settings.get("desk_look") or 0,
 	}
 
 

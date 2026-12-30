@@ -231,6 +231,17 @@ html[dir="rtl"] body > [style*="left: -9999px"] {
 	font-size: 0.85em;
 }
 
+// a phone's list has no room for the second date: it pushed the amounts off the screen
+@media (max-width: 767.98px) {
+	.list-row .ir-gregorian {
+		display: none;
+	}
+	// Frappe lays the list out as a table, which grows past the screen
+	.layout-main-section-wrapper .frappe-list .result-container .result {
+		display: block !important;
+	}
+}
+
 // Naming series such as "MAT-MR-.YYYY.-" are code, not text: in the right-to-left desk the
 // browser moves their edge punctuation ("-.MAT-MR-.YYYY"). Lay them out left-to-right,
 // still aligned to the right like the other fields. The rtl:ignore markers keep Frappe's
@@ -247,3 +258,4 @@ html[dir="rtl"] body > [style*="left: -9999px"] {
 }
 
 @import "./glass";
+@import "./desk_look";
