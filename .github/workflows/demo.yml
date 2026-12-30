@@ -59,6 +59,7 @@ jobs:
           test "$(code "$css")" = 200
           # Frappe HR's employee app opens for the demo user, with our script and style
           test "$(code /hrms/home)" = 200
+          grep -q '"ir-look"' /tmp/page.html
           for file in $(grep -o '/assets/erpnext_iran/dist/[^"]*employee_app[^"]*' /tmp/page.html); do
             test "$(code "$file")" = 200 && echo "200 $file" >> /tmp/app.txt
           done

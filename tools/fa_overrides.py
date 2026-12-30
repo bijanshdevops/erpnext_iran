@@ -423,6 +423,14 @@ CORRECTIONS = {
 	"Payment Period Based On Invoice Date": "دوره وصول بر اساس تاریخ فاکتور",
 	"Sales Payment Summary": "خلاصه دریافت‌های فروش",
 	"Address And Contacts": "نشانی و مخاطبان",
+	# the employee app
+	"Quick Links": "دسترسی سریع",
+	"Recent Expenses": "هزینه‌های اخیر",
+	"Upcoming Shifts": "شیفت‌های آینده",
+	"You have no upcoming shifts": "شیفتی در پیش ندارید",
+	"No expenses added": "هزینه‌ای اضافه نشده است",
+	"Leave Balance": "مانده مرخصی",
+	"Forgot Password?": "گذرواژه را فراموش کرده‌اید؟",
 }
 
 FORM_TOURS = {

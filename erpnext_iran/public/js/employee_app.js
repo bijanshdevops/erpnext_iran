@@ -272,6 +272,8 @@
 		if (node.nodeType !== 1 || node === sheet) return;
 		if (node.matches('input[type="date"]')) takeOver(node);
 		node.querySelectorAll('input[type="date"]').forEach(takeOver);
+		// written in frappe-ui without a translation
+		node.querySelectorAll('input[placeholder="Search"]').forEach((el) => (el.placeholder = "جستجو"));
 		const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
 		while (walker.nextNode()) fixText(walker.currentNode);
 	}

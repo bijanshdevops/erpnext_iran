@@ -101,6 +101,8 @@ Ready to send,آماده ارسال
 Nos,عدد
 Branding,نشان تجاری
 Glass Theme,ظاهر شیشه‌ای
+New Look for the Employee App,ظاهر تازهٔ اپ کارمندان
+"Frappe HR's mobile app (/hrms): green field, large type, icon menu. Off shows Frappe HR's own look.",اپ موبایل Frappe HR ‏(/hrms) با زمینهٔ سبز، نوشته‌های درشت و منوی آیکونی. اگر خاموش باشد ظاهر خود Frappe HR دیده می‌شود.
 "Frosted-glass panels over a soft colour background in the desk, in light and dark mode. Users see it after reloading the page.",پنل‌های شیشه‌ای مات روی پس‌زمینهٔ رنگی ملایم در محیط کار، در حالت روشن و تیره. کاربران پس از بارگذاری دوبارهٔ صفحه آن را می‌بینند.
 Show Partner Logo on Loading Screen,نمایش لوگوی همکار در صفحه بارگذاری
 Shown next to the ERPNext logo while the desk loads,هنگام بارگذاری نرم‌افزار کنار لوگوی ERPNext نمایش داده می‌شود
@@ -2561,6 +2563,7 @@ For Select, enter list of Options, each on a new line.","برای پیوندها
 For Price List,برای فهرست قیمت
 "For item <b>{0}</b>, only <b>{1}</b> asset have been created or linked to <b>{2}</b>. Please create or link <b>{3}</b> more asset with the respective document.",برای کالای <b>{0}</b> فقط <b>{1}</b> دارایی ایجاد یا به <b>{2}</b> متصل شده است. <b>{3}</b> دارایی دیگر را با سند مربوط ایجاد یا متصل کنید.
 Forecasting,پیش‌بینی
+Forgot Password?,گذرواژه را فراموش کرده‌اید؟
 Forms,فرم‌ها
 Formula/Amount,فرمول/مبلغ
 Fortnightly,دوهفتگی
@@ -3010,6 +3013,7 @@ Leave Approval Notification Template,الگوی اعلان تأیید مرخصی
 Leave Approver Mandatory In Leave Application,اجباری بودن تأییدکننده در درخواست مرخصی
 Leave Approver Name,نام تأییدکننده مرخصی
 Leave Approver is mandatory,تأییدکننده مرخصی اجباری است
+Leave Balance,مانده مرخصی
 Leave Balance Before Application,مانده مرخصی پیش از درخواست
 Leave Balance Summary,خلاصه مانده مرخصی
 Leave Block List,فهرست روزهای ممنوع مرخصی
@@ -3220,6 +3224,7 @@ No department,بدون دپارتمان
 No documents yet,هنوز سندی نیست
 No emergency contact yet,هنوز تماس اضطراری ثبت نشده است
 No expense accounts found for Purchase Invoice {0},برای فاکتور خرید {0} حساب هزینه‌ای پیدا نشد
+No expenses added,هزینه‌ای اضافه نشده است
 No files are waiting for review.,فایلی در انتظار بررسی نیست.
 No filters applied,فیلتری اعمال نشده است
 No hidden field matches,فیلد پنهانی پیدا نشد
@@ -3651,6 +3656,7 @@ Quality Action,اقدام کیفی
 Quality Inspection Template,الگوی بازرسی کیفیت
 Quantity & Stock,مقدار و موجودی
 Quantity and Amount,مقدار و مبلغ
+Quick Links,دسترسی سریع
 Quick Stock Balance,موجودی سریع انبار
 Quotation,پیش‌فاکتور
 Quotation Item,کالای پیش‌فاکتور
@@ -3702,6 +3708,7 @@ Received Items To Be Billed,کالاهای دریافتی صورتحساب‌ن�
 Received Qty,مقدار دریافت‌شده
 Received Qty in Stock UOM,تعداد دریافتی به واحد انبار
 Received and Accepted,دریافت و پذیرفته‌شده
+Recent Expenses,هزینه‌های اخیر
 Recipient & Status,گیرنده و وضعیت
 Reconcile All Serial Nos / Batches,تطبیق همه شماره سریال‌ها / بچ‌ها
 Reconcile Effect On,تاریخ اثر تطبیق
@@ -4595,6 +4602,7 @@ Unpin,برداشتن سنجاق
 Unrealized Exchange Gain/Loss Account,حساب سود / زیان تحقق‌نیافته تسعیر ارز
 Unrealized Profit / Loss Account,حساب سود / زیان تحقق‌نیافته
 Unreconcile Payment Entries,لغو تطبیق ثبت‌های پرداخت
+Upcoming Shifts,شیفت‌های آینده
 Upcoming events,رویدادهای پیش رو
 Update Auto Repeat Reference,به‌روزرسانی مرجع تکرار خودکار
 Update Billed Amount in Delivery Note,به‌روزرسانی مبلغ صورتحساب در حواله خروج
@@ -4799,6 +4807,7 @@ You don't have permission to create report for {0},شما مجوز ایجاد گ
 You don't have permission to read/attach the file {0}.,شما مجوز خواندن یا پیوست فایل {0} را ندارید.
 You have already applied for this position.,قبلاً برای این موقعیت درخواست داده‌اید.
 You have no new notifications,اعلان تازه‌ای ندارید
+You have no upcoming shifts,شیفتی در پیش ندارید
 You must login to use this form,برای استفاده از این فرم باید وارد شوید
 You're all set.,همه‌چیز آماده است.
 You're caught up,همه را دیده‌اید

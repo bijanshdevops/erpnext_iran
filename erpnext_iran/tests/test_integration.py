@@ -1099,6 +1099,11 @@ class TestIranLocalization(FrappeTestCase):
 		self.assertNotIn("employee_app", page("/hrms", status=404))
 		self.assertNotIn("employee_app", page("/hrms", mimetype="application/json"))
 
+		for on in (0, 1):
+			frappe.db.set_single_value("Iran Localization Settings", "employee_app_look", on)
+			frappe.clear_document_cache("Iran Localization Settings", "Iran Localization Settings")
+			self.assertEqual("ir-look" in page("/hrms"), bool(on))
+
 	def test_demo_user_cannot_lock_others_out(self):
 		email, password = "ir-demo-guest@example.com", "Dz7!qkmv21Rt"
 		from frappe.utils.password import check_password, update_password
