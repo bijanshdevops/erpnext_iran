@@ -68,6 +68,7 @@ def setup(user, password, reset_hours=6):
 	_master_data()
 	_documents()
 	_payroll()
+	_persian_names()
 	_user(user, password)
 	frappe.db.commit()
 
@@ -305,6 +306,52 @@ def _payroll():
 			"end_date": end, "payroll_frequency": "Monthly",
 		}).insert()  # fmt: skip
 		slip.submit()
+
+
+# Frappe HR and ERPNext make these records in English when they are installed (that is before a site
+# has a language), and a record's name is data: no translation reaches it. Names are Persian here.
+NAMED_RECORDS = {
+	"Leave Type": {
+		"Casual Leave": "مرخصی موردی", "Compensatory Off": "مرخصی جبرانی", "Sick Leave": "مرخصی استعلاجی",
+		"Privilege Leave": "مرخصی استحقاقی", "Leave Without Pay": "مرخصی بدون حقوق",
+	},
+	"Employment Type": {
+		"Full-time": "تمام‌وقت", "Part-time": "پاره‌وقت", "Probation": "آزمایشی", "Contract": "قراردادی",
+		"Commission": "پورسانتی", "Piecework": "کارمزدی", "Intern": "کارآموز", "Apprentice": "شاگرد",
+	},
+	"Expense Claim Type": {
+		"Calls": "تلفن", "Food": "غذا", "Medical": "درمان", "Others": "سایر", "Travel": "سفر",
+	},
+	"Job Applicant Source": {
+		"Website Listing": "آگهی وب‌سایت", "Walk In": "مراجعه حضوری", "Employee Referral": "معرفی کارکنان",
+		"Campaign": "کمپین",
+	},
+	"Offer Term": {
+		"Date of Joining": "تاریخ شروع به کار", "Annual Salary": "حقوق سالانه", "Probationary Period": "دوره آزمایشی",
+		"Employee Benefits": "مزایای کارکنان", "Working Hours": "ساعت کار", "Stock Options": "سهام تشویقی",
+		"Department": "دپارتمان", "Job Description": "شرح شغل", "Responsibilities": "مسئولیت‌ها",
+		"Leaves per Year": "مرخصی سالانه", "Notice Period": "مهلت اعلام ترک کار", "Incentives": "پاداش‌ها",
+	},
+	"Department": {  # not All Departments: the department tree looks that name up
+		"Accounts": "حسابداری", "Marketing": "بازاریابی", "Sales": "فروش",
+		"Purchase": "خرید", "Operations": "عملیات", "Production": "تولید", "Dispatch": "ارسال کالا",
+		"Customer Service": "خدمات مشتریان", "Human Resources": "منابع انسانی", "Management": "مدیریت",
+		"Quality Management": "مدیریت کیفیت", "Research & Development": "تحقیق و توسعه", "Legal": "حقوقی",
+	},
+}  # fmt: skip
+
+
+def _persian_names():
+	for doctype, names in NAMED_RECORDS.items():
+		for english, persian in names.items():
+			if doctype == "Department":
+				for name, company in frappe.get_all(
+					"Department", {"department_name": english}, ["name", "company"], as_list=1
+				):
+					frappe.db.set_value("Department", name, "department_name", persian)
+					frappe.rename_doc("Department", name, f"{persian} - {ABBR}" if company else persian, force=True)
+			elif frappe.db.exists(doctype, english):
+				frappe.rename_doc(doctype, english, persian, force=True)
 
 
 def _user(user, password):

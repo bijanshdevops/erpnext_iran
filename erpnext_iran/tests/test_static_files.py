@@ -94,14 +94,16 @@ class TestShippedFiles(unittest.TestCase):
 		import sys
 
 		sys.path.insert(0, str(APP.parent / "tools"))
+		from fa_desk import DESK
 		from fa_flow import FLOW
+		from fa_hr import HR
 		from fa_labels import FORM_LABELS
 		from fa_missing import MISSING
 		from fa_overrides import CORRECTIONS, FORM_TOURS
 
 		placeholder = re.compile(r"\{\{.*?\}\}|\{[^{}]*\}|%s|%\(\w+\)s")
 		tag = re.compile(r"</?[a-zA-Z][^>]*>")
-		for table in (MISSING, FLOW, FORM_LABELS, CORRECTIONS, FORM_TOURS):
+		for table in (MISSING, FLOW, DESK, HR, FORM_LABELS, CORRECTIONS, FORM_TOURS):
 			for key, persian in table.items():
 				source = key[0] if isinstance(key, tuple) else key
 				self.assertEqual(sorted(placeholder.findall(source)), sorted(placeholder.findall(persian)), source)
