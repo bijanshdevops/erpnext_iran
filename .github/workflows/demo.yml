@@ -64,7 +64,7 @@ jobs:
           done
           test "$(wc -l < /tmp/app.txt)" = 2
           code "/api/method/hrms.api.get_current_employee_info" > /dev/null
-          grep -q "رضا" /tmp/page.html
+          test "$(jq -r .message.first_name /tmp/page.html)" = "رضا" # (ERPNext 15 sends it as \uXXXX)
           # realtime as a browser behind the website's HTTPS opens it: handshake, then signing in
           io() {
             curl -s -H "Host: erp.greenlanco.ir" -H "Origin: https://erp.greenlanco.ir" -H "X-Forwarded-Proto: https" \
