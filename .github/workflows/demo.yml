@@ -57,6 +57,19 @@ jobs:
           grep -q erpnext_iran /tmp/page.html
           css=$(code /app/home > /dev/null; grep -o '/assets/erpnext_iran/dist/css-rtl/[^"]*' /tmp/page.html | head -1)
           test "$(code "$css")" = 200
+          # realtime as a browser behind the website's HTTPS opens it: handshake, then signing in
+          io() {
+            curl -s -H "Host: erp.greenlanco.ir" -H "Origin: https://erp.greenlanco.ir" -H "X-Forwarded-Proto: https" \
+              -H "Cookie: sid=$(awk '$6=="sid"{print $7}' "$jar")" "$@"
+          }
+          poll="$URL/socket.io/?EIO=4&transport=polling"
+          sid=$(io "$poll" | sed 's/^0//' | jq -r .sid)
+          test "$(io -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: text/plain' -d '40/erp.greenlanco.ir,' "$poll&sid=$sid")" = 200
+          # (ERPNext 15 asks the public address who the visitor is, which is not this server here)
+          if [ "${{ matrix.erpnext }}" != 15 ]; then
+            io -m 20 "$poll&sid=$sid" | tee /tmp/realtime.txt
+            grep -q '^40/erp.greenlanco.ir,{"sid"' /tmp/realtime.txt
+          fi
           # nobody can lock the others out
           curl -s -b "$jar" -X PUT -H "Content-Type: application/json" -d '{"enabled": 0}' -o /dev/null "$URL/api/resource/User/demo@greenlanco.ir"
           curl -sf -o /dev/null --data-urlencode usr=demo@greenlanco.ir --data-urlencode pwd=demo1405 "$URL/api/method/login"
