@@ -71,9 +71,10 @@ def _setup_wizard(jalali_year):
 	from frappe.desk.page.setup_wizard.setup_wizard import setup_complete
 
 	start, end = jalali_year_range(jalali_year)
+	# not admin@example.com: that is Administrator's own address, and Frappe 16 wants it unique
 	setup_complete({
 		"language": "English", "country": "Iran", "timezone": "Asia/Tehran", "currency": "IRR",
-		"full_name": "مدیر سیستم", "email": "admin@example.com", "company_name": COMPANY,
+		"full_name": "مدیر سیستم", "email": "manager@example.com", "company_name": COMPANY,
 		"company_abbr": ABBR, "chart_of_accounts": "Standard", "fy_start_date": str(start), "fy_end_date": str(end),
 	})  # fmt: skip
 	frappe.db.commit()
