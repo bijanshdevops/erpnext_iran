@@ -27,6 +27,11 @@ html.ir-look {
 
 	ion-content {
 		--background: var(--ir-ground);
+
+		// Windows draws a wide bar in a narrow column, across the green field
+		&::part(scroll) {
+			scrollbar-width: none;
+		}
 	}
 
 	// :where, so that these stay weaker than the rules of the parts below

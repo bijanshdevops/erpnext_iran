@@ -10,6 +10,7 @@ from frappe import _
 from frappe.utils import add_days, getdate, nowdate
 
 from erpnext_iran.utils.jalali import jalali_year_range, to_jalali
+from erpnext_iran.utils.persian import to_persian_digits
 from erpnext_iran.utils.validators import is_valid_legal_national_id, is_valid_national_code
 
 COMPANY = "شرکت نمونه فانوس"
@@ -127,11 +128,12 @@ def clear_assets_cache():
 def set_login_notice(user, password, reset_hours=6):
 	"""The demo login under the login box (also run on its own to update a running demo)."""
 	frappe.db.set_single_value("Website Settings", "head_html", LOGIN_NOTICE.format(
-		user=user, password=password, hours=reset_hours))  # fmt: skip
+		user=user, password=password, hours=to_persian_digits(reset_hours)))  # fmt: skip
 	frappe.db.commit()
 
 
-LOGIN_NOTICE = """<script>
+LOGIN_NOTICE = """<style>:where(.ir-demo-note) {{ margin-top: 16px; line-height: 1.9; text-align: right; }}</style>
+<script>
 document.addEventListener("DOMContentLoaded", function () {{
 	// the login form, wherever Frappe shows it: /login, and / for a visitor who is not signed in
 	var form = document.querySelector("form.form-login");
@@ -140,10 +142,10 @@ document.addEventListener("DOMContentLoaded", function () {{
 	// under the login box, as wide as it
 	var box = document.createElement("div");
 	box.setAttribute("dir", "rtl");
-	box.className = "page-card";
-	box.style.cssText = "border:1px solid #2e7d32;padding:12px 16px;margin:16px auto 0;line-height:1.9;text-align:right";
-	box.innerHTML = "<b>دموی ERPNext Iran</b><br>نام کاربری: <code>{user}</code><br>رمز: <code>{password}</code>"
-		+ "<br><small>داده‌ها فرضی‌اند و هر {hours} ساعت بازنشانی می‌شوند.</small>";
+	box.className = "page-card ir-demo-note";
+	box.innerHTML = "<b>این یک دموست.</b> همه‌چیز پر شده است؛ فقط «ورود» را بزنید."
+		+ "<br>نام کاربری: <code>{user}</code><br>رمز: <code>{password}</code>"
+		+ "<br>داده‌ها فرضی‌اند و هر {hours} ساعت به حالت اول برمی‌گردند.";
 	card.parentNode.insertBefore(box, card.nextSibling);
 	var email = document.getElementById("login_email"), pass = document.getElementById("login_password");
 	if (email && !email.value) email.value = "{user}";

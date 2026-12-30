@@ -1,0 +1,337 @@
+// The sign-in page, with overrides/login_page.py: a green side with today's date, as the employee app
+// opens on it, and the form beside it (above it on a phone).
+@import "./fonts";
+
+html.ir-login {
+	--ir-green: #0b5a48;
+	--ir-green-deep: #084638;
+	--ir-amber: #ffc233;
+	--ir-ground: #eff3f1;
+	--ir-field-line: #b4c3bc;
+	--ir-ink: #10231d;
+	--ir-soft: #53645d;
+
+	body {
+		display: grid;
+		grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+		grid-template-rows: auto 1fr;
+		min-height: 100vh;
+		min-height: 100svh;
+		margin: 0;
+		background: var(--ir-ground);
+		color: var(--ir-ink);
+	}
+
+	body,
+	input,
+	button {
+		font-family: "Vazirmatn", "InterVar", "Inter", "Segoe UI", sans-serif;
+	}
+	&.ir-fa-digits body {
+		font-family: "Vazirmatn Digits", "Vazirmatn", "InterVar", "Inter", "Segoe UI", sans-serif;
+	}
+
+	body > * {
+		grid-column: 2;
+		min-width: 0;
+	}
+
+	.web-footer {
+		display: none;
+	}
+
+	// ---------------------------------------------------------------- today
+	.ir-side {
+		grid-column: 1;
+		grid-row: 1 / -1;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 48px 56px;
+		border-end-end-radius: 120px;
+		background: var(--ir-green);
+		color: #fff;
+
+		p {
+			margin: 0;
+		}
+	}
+	.ir-app-name {
+		font-size: 22px;
+		font-weight: 700;
+	}
+	.ir-today {
+		display: flex;
+		align-items: center;
+		gap: 28px;
+		margin-top: auto;
+	}
+	.ir-day {
+		font-size: clamp(150px, 17vw, 270px);
+		font-weight: 800;
+		line-height: 1.1;
+		color: var(--ir-amber);
+	}
+	.ir-day-name {
+		font-size: clamp(28px, 2.9vw, 46px);
+		font-weight: 700;
+		line-height: 1.5;
+	}
+	.ir-side .ir-gregorian {
+		margin-top: 8px;
+		font-size: 17px;
+		color: #cfe3da;
+	}
+
+	// ---------------------------------------------------------------- the form
+	body > [id^="page-"] {
+		display: grid;
+		grid-row: 2;
+		align-items: center;
+	}
+	body .page-content-wrapper {
+		min-height: 0;
+		padding: 32px 24px;
+	}
+	.page-content-wrapper > .container {
+		max-width: none;
+		padding: 0;
+	}
+	.page-breadcrumbs,
+	.page-header-wrapper,
+	.page-footer {
+		display: none;
+	}
+
+	section .page-card {
+		max-width: 416px;
+		min-height: 0;
+		margin: 0 auto;
+		padding: 0;
+		border: 0;
+		box-shadow: none;
+		background: transparent;
+	}
+	section .page-card-head {
+		width: 100%;
+		max-width: 416px;
+		margin-inline: auto;
+		padding: 0;
+		text-align: start;
+
+		h4 {
+			margin: 0;
+			font-size: 34px;
+			font-weight: 800;
+			line-height: 1.4;
+			color: var(--ir-ink);
+		}
+		p {
+			font-size: 16px;
+			line-height: 1.8;
+			color: var(--ir-soft);
+		}
+		// Frappe's own logo says nothing to who signs in; a company's logo stays
+		.app-logo[src*="/assets/frappe/"],
+		.app-logo[src*="/assets/erpnext/"] {
+			display: none;
+		}
+		.app-logo {
+			max-height: 56px;
+		}
+	}
+
+	section .form-group label {
+		font-size: 15px;
+		font-weight: 600;
+		color: var(--ir-ink);
+	}
+
+	section .page-card .page-card-body input:is([type="text"], [type="email"], [type="password"]),
+	#reset-password input.form-control {
+		width: 100%;
+		height: 54px;
+		padding: 0 16px;
+		border: 1px solid var(--ir-field-line);
+		border-radius: 14px;
+		background: #fff;
+		color: var(--ir-ink);
+		font-size: 17px;
+		box-shadow: none;
+
+		&:focus {
+			border-color: var(--ir-green);
+			box-shadow: 0 0 0 1px var(--ir-green);
+			outline: 0;
+		}
+		&::placeholder {
+			color: #6a7a73;
+		}
+	}
+	section .page-card .invalid input.form-control:not(:focus) {
+		border-color: #b3321f;
+	}
+	.field-error {
+		color: #9b2c1b;
+		font-size: 14px;
+	}
+
+	// addresses and passwords run from left to right; in Persian they start at the right all the same
+	&[dir="rtl"] .page-card-body input {
+		direction: ltr;
+		text-align: right;
+	}
+
+	section .page-card .password-field {
+		input[type] {
+			padding-inline: 16px;
+		}
+		.toggle-password {
+			box-sizing: content-box;
+			width: 20px;
+			height: 20px;
+			padding: 12px;
+			right: 4px;
+			stroke: var(--ir-soft);
+			color: var(--ir-soft);
+		}
+		// version 15 writes the word
+		span.toggle-password {
+			width: auto;
+			line-height: 20px;
+		}
+	}
+	&:not([dir="rtl"]) section .password-field input[type] {
+		padding-right: 52px;
+	}
+	&[dir="rtl"] section .password-field {
+		input[type] {
+			padding-left: 52px;
+		}
+		.toggle-password {
+			right: auto;
+			left: 4px;
+		}
+	}
+	.field-icon {
+		display: none;
+	}
+
+	section a:not(.es-button, .btn) {
+		color: var(--ir-green);
+		font-size: 15px;
+		font-weight: 600;
+	}
+	&[dir="rtl"] .text-right {
+		text-align: left !important;
+	}
+
+	section button.es-button[data-variant="solid"],
+	section a.es-button[data-variant="solid"],
+	section .btn-primary {
+		height: 56px;
+		border: 0;
+		border-radius: 16px;
+		background: var(--ir-green);
+		color: #fff;
+		font-size: 18px;
+		font-weight: 700;
+
+		&:hover,
+		&:active {
+			background: var(--ir-green-deep);
+		}
+		&:disabled {
+			background: #6f8a80;
+			opacity: 1;
+		}
+	}
+	section .btn-login-option {
+		height: 52px;
+		border: 1.5px solid var(--ir-green);
+		border-radius: 16px;
+		background: transparent;
+		color: var(--ir-green);
+		font-size: 16px;
+		font-weight: 600;
+	}
+	a:focus-visible,
+	button:focus-visible {
+		outline: 2px solid var(--ir-green);
+		outline-offset: 3px;
+	}
+
+	.es-alert {
+		padding: 12px 16px;
+		border-radius: 14px;
+		font-size: 15px;
+
+		&[data-theme="red"] {
+			background: #fde3de;
+			color: #7d2114;
+		}
+		&[data-theme="green"] {
+			background: #dcece5;
+			color: var(--ir-green-deep);
+		}
+		.es-alert__title {
+			color: inherit;
+		}
+	}
+
+	// ---------------------------------------------------------------- the demo's own note
+	section .page-card.ir-demo-note {
+		margin-top: 36px;
+		padding-top: 20px;
+		border-top: 1px solid #cdd9d3;
+		border-radius: 0;
+		color: var(--ir-soft);
+		font-size: 15px;
+		line-height: 2;
+
+		b {
+			color: var(--ir-ink);
+		}
+		code {
+			padding: 0;
+			background: none;
+			color: var(--ir-ink);
+			font-family: "Inter", "Segoe UI", sans-serif;
+			font-size: 15px;
+		}
+	}
+
+	// ---------------------------------------------------------------- a phone: today above, smaller
+	@media (max-width: 820px) {
+		body {
+			display: block;
+		}
+		.ir-side {
+			display: block;
+			padding: 20px 24px 24px;
+			border-end-end-radius: 56px;
+		}
+		.ir-app-name {
+			font-size: 18px;
+		}
+		.ir-today {
+			gap: 18px;
+			margin-top: 4px;
+		}
+		.ir-day {
+			font-size: clamp(80px, 26vw, 120px);
+		}
+		.ir-day-name {
+			font-size: clamp(20px, 6.2vw, 30px);
+		}
+		.ir-side .ir-gregorian {
+			display: none;
+		}
+		body .page-content-wrapper {
+			padding: 28px 24px 40px;
+		}
+		section .page-card-head h4 {
+			font-size: 28px;
+		}
+	}
+}

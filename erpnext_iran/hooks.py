@@ -38,11 +38,18 @@ boot_session = "erpnext_iran.boot.boot_session"
 update_website_context = "erpnext_iran.boot.update_website_context"
 
 # Jalali-month periods in financial statements and in dashboard charts (see overrides/)
-before_request = ["erpnext_iran.overrides.report_periods.apply", "erpnext_iran.overrides.chart_periods.apply"]
+before_request = [
+	"erpnext_iran.overrides.report_periods.apply",
+	"erpnext_iran.overrides.chart_periods.apply",
+	"erpnext_iran.overrides.login_page.use_site_language",
+]
 before_job = ["erpnext_iran.overrides.report_periods.apply", "erpnext_iran.overrides.chart_periods.apply"]
 
-# Jalali dates and Vazirmatn in Frappe HR's employee app, a page outside the desk
-after_request = ["erpnext_iran.overrides.employee_app.add_assets"]
+# Two pages outside the desk: Frappe HR's employee app, and the sign-in page
+after_request = [
+	"erpnext_iran.overrides.employee_app.add_assets",
+	"erpnext_iran.overrides.login_page.add_look",
+]
 
 # send pending invoices to Moadian and follow their status (when automatic sending is on)
 scheduler_events = {"cron": {"*/5 * * * *": ["erpnext_iran.moadian.sender.process_queue"]}}

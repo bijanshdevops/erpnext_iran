@@ -31,6 +31,7 @@
   "branding_section",
   "glass_theme",
   "employee_app_look",
+  "login_page_look",
   "show_partner_logo",
   "partner_logo"
  ],
@@ -207,6 +208,13 @@
   },
   {
    "default": "1",
+   "description": "Today's date on a green side, large fields, and the site's own language instead of the browser's when that is Persian. Off shows Frappe's own page.",
+   "fieldname": "login_page_look",
+   "fieldtype": "Check",
+   "label": "New Look for the Sign-in Page"
+  },
+  {
+   "default": "1",
    "description": "Shown next to the ERPNext logo while the desk loads",
    "fieldname": "show_partner_logo",
    "fieldtype": "Check",
@@ -222,7 +230,7 @@
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-30 12:00:00.000000",
+ "modified": "2026-12-30 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "ERPNext Iran",
  "name": "Iran Localization Settings",

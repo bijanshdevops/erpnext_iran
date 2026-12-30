@@ -103,6 +103,8 @@ Branding,نشان تجاری
 Glass Theme,ظاهر شیشه‌ای
 New Look for the Employee App,ظاهر تازهٔ اپ کارمندان
 "Frappe HR's mobile app (/hrms): green field, large type, icon menu. Off shows Frappe HR's own look.",اپ موبایل Frappe HR ‏(/hrms) با زمینهٔ سبز، نوشته‌های درشت و منوی آیکونی. اگر خاموش باشد ظاهر خود Frappe HR دیده می‌شود.
+New Look for the Sign-in Page,ظاهر تازهٔ صفحهٔ ورود
+"Today's date on a green side, large fields, and the site's own language instead of the browser's when that is Persian. Off shows Frappe's own page.",تاریخ امروز در کنار صفحه با زمینهٔ سبز و فیلدهای بزرگ. اگر زبان سایت فارسی باشد صفحهٔ ورود هم فارسی است، حتی اگر زبان مرورگر انگلیسی باشد. اگر خاموش باشد صفحهٔ خود Frappe دیده می‌شود.
 "Frosted-glass panels over a soft colour background in the desk, in light and dark mode. Users see it after reloading the page.",پنل‌های شیشه‌ای مات روی پس‌زمینهٔ رنگی ملایم در محیط کار، در حالت روشن و تیره. کاربران پس از بارگذاری دوبارهٔ صفحه آن را می‌بینند.
 Show Partner Logo on Loading Screen,نمایش لوگوی همکار در صفحه بارگذاری
 Shown next to the ERPNext logo while the desk loads,هنگام بارگذاری نرم‌افزار کنار لوگوی ERPNext نمایش داده می‌شود
@@ -1705,6 +1707,7 @@ BOM {0} must be active and submitted.,فهرست مواد {0} باید فعال 
 Back to Login,بازگشت به ورود
 Back to Profile,بازگشت به نمایه
 Back to chat,بازگشت به گفتگو
+Back to sign in,بازگشت به صفحهٔ ورود
 Back {0},بازگشت {0}
 Backflush Raw Materials Based On,کسر خودکار مواد اولیه بر اساس
 Backflush Raw Materials From Work-in-Progress Warehouse,کسر مواد اولیه از انبار کالای در جریان ساخت
@@ -1789,6 +1792,7 @@ Book Asset Depreciation Entry Automatically,ثبت خودکار سند استه�
 Book Deferred Entries Via Journal Entry,ثبت اقلام معوق با سند حسابداری
 Booked Fixed Asset,دارایی ثابت ثبت‌شده
 Books have been closed till the period ending on {0}.,دفاتر تا پایان دوره {0} بسته شده‌اند.
+Both login and password required,ایمیل و گذرواژه هر دو لازم‌اند
 Branch,شعبه
 Breadcrumb,مسیر صفحه
 Browse Apps,مرور اپ‌ها
@@ -1982,6 +1986,7 @@ Contact and emergency,تماس و موارد اضطراری
 Contact and login,تماس و ورود
 Contacts,مخاطبان
 Context Window,پنجرهٔ متن
+Continue,ادامه
 Contra Entry,سند انتقال بانک و صندوق
 Contract End Date,تاریخ پایان قرارداد
 Contribution to Net Total,سهم از جمع خالص
@@ -2016,6 +2021,7 @@ Could not save feedback.,بازخورد ذخیره نشد.
 "Couldn't automatically pick a Bank/Cash Account for this return. Please set one in the Accounting Entries below, or set a Default Cash Account in the {0} to avoid this next time.",حساب بانک/صندوق این بازگشت به‌طور خودکار پیدا نشد. آن را در ثبت‌های حسابداری زیر انتخاب کنید، یا برای دفعه‌های بعد «حساب صندوق پیش‌فرض» را در {0} تنظیم کنید.
 Couldn't save it. Please try again.,ذخیره نشد. دوباره تلاش کنید.
 Cover,تصویر زمینه
+Create Account,ساخت حساب
 Create Appointment Letter,ساخت حکم انتصاب
 Create Appraisal,ساخت ارزیابی
 Create Appraisal Cycle,ساخت چرخه ارزیابی
@@ -2245,6 +2251,7 @@ Designation Wise Salary(Last Month),حقوق هر نقش سازمانی (ماه 
 Details must be a set of fields,جزئیات باید مجموعه‌ای از فیلدها باشد
 Determine Address Tax Category From,تعیین دسته مالیاتی نشانی از
 Determine Check-in and Check-out,تعیین ورود و خروج
+Didn't receive the link?,لینک به دستتان نرسید؟
 Difference (Dr - Cr),مغایرت (بد - بس)
 Difference Account,حساب مغایرت
 "Difference Account must be a Asset/Liability type account (Temporary Opening), since this Stock Entry is an Opening Entry",چون این سند انبار سند افتتاحیه است، حساب تفاوت باید از نوع دارایی یا بدهی (افتتاحیه موقت) باشد
@@ -2358,6 +2365,7 @@ Email Verified,ایمیل تأیید شده
 Email copied,ایمیل کپی شد
 Email couldn't be sent.,ایمیل ارسال نشد.
 Email everyone for <b>{0}</b> notifications? This adds it to every user's email preferences. Users can still opt out individually afterwards.,برای اعلان‌های <b>{0}</b> به همه ایمیل زده شود؟ این نوع به ترجیحات ایمیل همه کاربران اضافه می‌شود. کاربران بعداً می‌توانند جداگانه آن را لغو کنند.
+Email is required.,ایمیل را وارد کنید.
 Email me for these notification types,برای این نوع اعلان‌ها به من ایمیل بزن
 Email {0},ایمیل به {0}
 Embedding Model,مدل تعبیه (Embedding)
@@ -2564,6 +2572,7 @@ For Price List,برای فهرست قیمت
 "For item <b>{0}</b>, only <b>{1}</b> asset have been created or linked to <b>{2}</b>. Please create or link <b>{3}</b> more asset with the respective document.",برای کالای <b>{0}</b> فقط <b>{1}</b> دارایی ایجاد یا به <b>{2}</b> متصل شده است. <b>{3}</b> دارایی دیگر را با سند مربوط ایجاد یا متصل کنید.
 Forecasting,پیش‌بینی
 Forgot Password?,گذرواژه را فراموش کرده‌اید؟
+Forgot password?,گذرواژه را فراموش کرده‌اید؟
 Forms,فرم‌ها
 Formula/Amount,فرمول/مبلغ
 Fortnightly,دوهفتگی
@@ -2592,6 +2601,7 @@ From the first payroll after HR approves,از اولین حقوق پس از تأ
 From the first payroll after {0},از اولین حقوق پس از {0}
 Frozen,مسدود
 Full and Final Statement,تسویه‌حساب نهایی
+Full name is required.,نام و نام خانوادگی را وارد کنید.
 Fully Depreciated,کاملاً مستهلک‌شده
 Gain/Loss Account on Asset Disposal,حساب سود / زیان فروش دارایی
 Gender Diversity Ratio,نسبت تنوع جنسیتی
@@ -2625,6 +2635,7 @@ Global Layouts,چیدمان‌های عمومی
 Go to Access Control section,رفتن به بخش کنترل دسترسی
 Go to Desk,رفتن به میز کار
 Goals In Progress,اهداف در حال انجام
+Good,خوب
 Good afternoon,بعدازظهر به‌خیر
 "Good afternoon, {0}",بعدازظهر به‌خیر، {0}
 Good evening,عصر به‌خیر
@@ -2642,6 +2653,7 @@ Grant Commission,تعلق کمیسیون
 Gratuity Applicable Component,جزء مشمول پاداش پایان خدمت
 Gravatar URL deletion has been queued.,حذف نشانی‌های Gravatar در صف قرار گرفت.
 Gravatar URLs will not be deleted.,نشانی‌های Gravatar حذف نمی‌شوند.
+Great,عالی
 Gross Pay (Company Currency),جمع حقوق و مزایا (ارز شرکت)
 Gross Purchase Amount Too Low: {0} cannot be depreciated over {1} cycles with a frequency of {2} depreciations.,مبلغ ناخالص خرید بسیار کم است: {0} را نمی‌توان در {1} دوره با تناوب {2} استهلاک کرد.
 Gross Year To Date,جمع حقوق از ابتدای سال
@@ -2788,6 +2800,7 @@ Introduction to Assets,آشنایی با دارایی‌ها
 Introduction to Selling,آشنایی با فروش
 Introduction to Stock Entry,آشنایی با سند انبار
 Invalid Company,شرکت نامعتبر
+Invalid Email.,این ایمیل درست نیست.
 Invalid Employee Promotion,ارتقای کارمند نامعتبر است
 Invalid Filter,فیلتر نامعتبر
 Invalid JSON,JSON نامعتبر
@@ -2801,6 +2814,7 @@ Invalid Web Form Request,درخواست فرم وب نامعتبر
 Invalid Website Theme Name,نام پوسته وب‌سایت نامعتبر
 Invalid action,اقدام نامعتبر
 Invalid aggregate function: {0},تابع تجمیعی نامعتبر: {0}
+"Invalid credentials, try again.",ایمیل یا گذرواژه درست نیست. دوباره امتحان کنید.
 Invalid employee filter: {0},فیلتر کارمند نامعتبر است: {0}
 Invalid field for grouping,فیلد نامعتبر برای گروه‌بندی
 Invalid include path,مسیر include نامعتبر
@@ -3050,6 +3064,7 @@ Left,چپ,alignment
 Left to right,چپ به راست
 Let's name your first Letter Head with your company's name,نام اولین سربرگ را همان نام شرکت بگذارید
 Let's review your Company,شرکت خود را بررسی کنیم
+Let's setup your account.,حساب کاربری‌تان را بسازید.
 Letter Body,متن نامه
 Letter Date,تاریخ نامه
 Letter Details,جزئیات نامه
@@ -3076,7 +3091,10 @@ Locale,زبان و منطقه
 Log Type: {0},نوع ثبت: {0}
 Log the selling and buying rate of an Item,ثبت نرخ فروش و خرید کالا
 Login or a request key is required to see web form list view. Enable {0} to see list settings,برای دیدن فهرست فرم وب، ورود یا کلید درخواست لازم است. برای دیدن تنظیمات فهرست، {0} را فعال کنید
+Login with Email Link,ورود با لینک ایمیل
 Login with Frappe Cloud,ورود با Frappe Cloud
+Login with LDAP,ورود با LDAP
+Login with password,ورود با گذرواژه
 Look at your workforce,نگاهی به نیروی کار
 Lost Quotation,پیش‌فاکتور از دست رفته
 Lost Reasons,دلایل از دست رفتن
@@ -3143,6 +3161,7 @@ Min Amt,حداقل مبلغ
 Min Order Qty,حداقل مقدار سفارش
 Min Qty (As Per Stock UOM),حداقل تعداد (به واحد انبار)
 Minimize,کوچک کردن
+"Minimum 8 characters, including at least one number or special character.",دست‌کم ۸ نویسه، با یک رقم یا نشانه.
 Minimum Order Qty,حداقل تعداد سفارش
 Minimum calendar days required since Date of Joining to apply for this leave,حداقل روزهای تقویمی از تاریخ استخدام برای درخواست این مرخصی
 Minutes,دقیقه
@@ -3211,6 +3230,7 @@ Next Depreciation Date,تاریخ استهلاک بعدی
 No Holiday List was found for Employee {0} or their company {1} for date {2}. Please assign through {3},برای کارمند {0} یا شرکت او {1} در تاریخ {2} لیست تعطیلاتی پیدا نشد. از طریق {3} تخصیص دهید
 No New Notifications,اعلان تازه‌ای نیست
 No active employees in {0},کارمند فعالی در {0} نیست
+No active user found with email address {0},کاربر فعالی با ایمیل {0} پیدا نشد
 No agents found,عاملی پیدا نشد
 No assets assigned,دارایی تخصیص داده نشده است
 No attendance marked in this period,در این دوره حضور و غیابی ثبت نشده است
@@ -3447,6 +3467,7 @@ Party Specific Item,کالای خاص طرف حساب
 Party User,کاربر طرف حساب
 Pass every activity of this onboarding once to reorder them,برای تغییر ترتیب، همه فعالیت‌های این آشناسازی را یک بار بفرستید
 Passive,غیرفعال
+Password is required.,گذرواژه را وارد کنید.
 Password reset link has been sent to your email.,پیوند بازنشانی رمز عبور به ایمیل شما فرستاده شد.
 Pay Against Benefit Claim,پرداخت در برابر مطالبه مزایا
 Pay Details,جزئیات پرداخت
@@ -3521,6 +3542,7 @@ Please add a valid Holiday List on Appointment Booking Settings.,در تنظیم
 Please contact your system manager to install correct version.,برای نصب نسخه درست با مدیر سیستم تماس بگیرید.
 Please enter a valid email address,ایمیل معتبر وارد کنید
 Please enter your email address,ایمیل خود را وارد کنید
+"Please enter your email, we'll send you password reset link",ایمیل‌تان را وارد کنید تا لینک بازنشانی گذرواژه را بفرستیم.
 Please fill all fields,همه فیلدها را پر کنید
 Please fill up the Availability of Slots table to enable Appointment Scheduling.,برای فعال‌سازی زمان‌بندی قرار ملاقات، جدول بازه‌های در دسترس را پر کنید.
 "Please find attached your letter of appointment with {0}, which sets out the terms and conditions of your employment.",حکم انتصاب شما در {0} که شرایط و ضوابط استخدام را مشخص می‌کند پیوست است.
@@ -3794,6 +3816,7 @@ Required Qty,تعداد مورد نیاز
 Required from Every Employee,لازم برای همه کارکنان
 Requires Confirmation,نیاز به تأیید
 Resend Offer Letter,ارسال دوباره نامه پیشنهاد کار
+Reset link emailed,لینک بازنشانی ایمیل شد
 Reset sorting,بازنشانی مرتب‌سازی
 Reset to 100%,بازنشانی به ۱۰۰٪
 Reset width,بازنشانی پهنا
@@ -4050,6 +4073,7 @@ Selected employee advance is not of employee {0},پیش‌پرداخت انتخ�
 Selected employee advance is not of employee {},پیش‌پرداخت انتخاب‌شده مربوط به کارمند {} نیست
 Selling Settings,تنظیمات فروش
 Send Document Print,ارسال چاپ سند
+Send Link,ارسال لینک
 Send Reset Link,ارسال پیوند بازنشانی
 Send an appointment letter,ارسال حکم انتصاب
 Send me a copy of outgoing emails,یک نسخه از ایمیل‌های ارسالی برای من فرستاده شود
@@ -4713,6 +4737,7 @@ Wednesday,چهارشنبه
 Weekly Off,تعطیل هفتگی
 Weight UOM,واحد وزن
 Welcome and see off employees,استقبال و بدرقه کارکنان
+Welcome! Please sign in to continue.,برای ادامه، ایمیل و گذرواژه‌تان را وارد کنید.
 What do you use for HR today?,اکنون برای منابع انسانی از چه ابزاری استفاده می‌کنید؟
 What is wrong with it?,ایراد آن چیست؟
 What the recipient receives by email when this notification fires. Mirrors Title/Description by default; set these to make the email differ from the in-app text.,متنی که گیرنده هنگام این اعلان با ایمیل دریافت می‌کند. به‌طور پیش‌فرض همان عنوان و شرح است؛ برای تفاوت ایمیل با متن داخل برنامه این‌ها را تعیین کنید.

@@ -1104,6 +1104,51 @@ class TestIranLocalization(FrappeTestCase):
 			frappe.clear_document_cache("Iran Localization Settings", "Iran Localization Settings")
 			self.assertEqual("ir-look" in page("/hrms"), bool(on))
 
+	def test_sign_in_page_look_and_language(self):
+		from types import SimpleNamespace
+		from unittest.mock import patch
+
+		from werkzeug.wrappers import Response
+
+		from erpnext_iran.overrides.login_page import add_look, use_site_language
+
+		def switch(on):
+			frappe.db.set_single_value("Iran Localization Settings", "login_page_look", on)
+			frappe.clear_document_cache("Iran Localization Settings", "Iran Localization Settings")
+
+		def page(html, path="/login"):
+			response = Response(html, mimetype="text/html")
+			add_look(response=response, request=SimpleNamespace(path=path, method="GET"))
+			return response.get_data(as_text=True)
+
+		def language(path, **cookies):
+			frappe.local.lang = "en"
+			frappe.local.request = SimpleNamespace(path=path, method="GET", cookies=cookies)
+			use_site_language()
+			return frappe.local.lang
+
+		old_lang, old_request = frappe.local.lang, getattr(frappe.local, "request", None)
+		form = '<head></head><body class="x"><form class="form-signin form-login"></form></body>'
+		try:
+			frappe.set_user("Guest")
+			with patch.object(frappe, "get_system_settings", {"language": "fa"}.get):
+				for on in (0, 1):
+					switch(on)
+					self.assertEqual("login_page.bundle" in page(form), bool(on))
+					self.assertEqual(language("/login"), "fa" if on else "en")
+				self.assertIn('<body class="x">\n<aside class="ir-side">', page(form))
+				self.assertNotIn("ir-side", page("<head></head><body>a web page</body>"))
+				self.assertEqual(language("/login", preferred_language="en"), "en")
+				self.assertEqual(language("/about"), "en")
+			with patch.object(frappe, "get_system_settings", {"language": "en"}.get):
+				self.assertEqual(language("/login"), "en")
+		finally:
+			frappe.set_user("Administrator")
+			frappe.local.lang = old_lang
+			frappe.local.request = old_request
+			if old_request is None:
+				del frappe.local.request  # Frappe asks whether there is one
+
 	def test_demo_user_cannot_lock_others_out(self):
 		email, password = "ir-demo-guest@example.com", "Dz7!qkmv21Rt"
 		from frappe.utils.password import check_password, update_password
