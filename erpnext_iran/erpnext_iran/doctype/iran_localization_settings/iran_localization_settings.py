@@ -4,6 +4,8 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
+from erpnext_iran.overrides.chart_periods import clear_chart_cache
+
 
 class IranLocalizationSettings(Document):
 	def validate(self):
@@ -22,3 +24,4 @@ class IranLocalizationSettings(Document):
 	def on_update(self):
 		# boot info carries the display mode
 		frappe.clear_cache()
+		clear_chart_cache()

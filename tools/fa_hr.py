@@ -4,6 +4,17 @@ and messages. Merged into fa.csv by update_translations.py; keys are the exact s
 """
 
 HR = {
+	"Human Resource": "منابع انسانی",
+	"Employee Lifecycle": "چرخهٔ کار کارمند",
+	"Job Offer Acceptance Rate": "نرخ پذیرش پیشنهاد کار",
+	"Applicant-to-Hire Percentage": "درصد تبدیل متقاضی به استخدام",
+	"Early Exit (This Month)": "خروج زودهنگام (این ماه)",
+	"Trainings (This Month)": "آموزش‌ها (این ماه)",
+	"Transfers (This Month)": "انتقال‌ها (این ماه)",
+	"Separations (This Month)": "جدایی‌ها (این ماه)",
+	"Onboardings (This Month)": "آشناسازی‌ها (این ماه)",
+	"Rejected Job Applicants": "متقاضیان ردشده",
+	"Accepted Job Applicants": "متقاضیان پذیرفته‌شده",
 	"Expand all": "باز کردن همه",
 	"Collapse all": "بستن همه",
 	"'employee_fieldname' must be one of {0}.": "'employee_fieldname' باید یکی از {0} باشد.",

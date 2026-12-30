@@ -1047,6 +1047,37 @@ class TestIranLocalization(FrappeTestCase):
 		self.assertIn("today", tools.jalali_calendar(ctx=context))
 		self.assertNotIn("ctx", tools.cheques_due.parameters["properties"])
 
+	def test_dashboard_chart_groups_by_jalali_month(self):
+		from frappe.desk.doctype.dashboard_chart import dashboard_chart
+
+		from erpnext_iran.overrides import chart_periods
+
+		chart_periods.apply()
+		marker = frappe.generate_hash(length=10)
+		# 1 Dey, 30 Dey | 1 Bahman, 30 Bahman | 1 Esfand 1404: Gregorian months would mix them, and
+		# stepping by a Gregorian month from 30 Dey (20 January) would jump over Bahman
+		for date in ("2025-12-22", "2026-01-20", "2026-01-21", "2026-02-19", "2026-02-20"):
+			frappe.get_doc({"doctype": "ToDo", "description": marker, "date": date}).insert()
+		chart = frappe._dict(name="ir", document_type="ToDo", based_on="date", chart_type="Count")
+
+		def config(timegrain, end="2026-03-20"):
+			filters = [["ToDo", "description", "like", f"%{marker}%"]]
+			result = dashboard_chart.get_chart_config(
+				chart, filters, None, timegrain, frappe.utils.get_datetime("2025-12-22"), end
+			)
+			return result, dict(zip(result["labels"], result["datasets"][0]["values"], strict=True))
+
+		result, months = config("Monthly")
+		self.assertEqual(months, {"دی 1404": 2, "بهمن 1404": 2, "اسفند 1404": 1})
+		self.assertNotIn("dates", result)
+		self.assertEqual(config("Quarterly")[1], {"زمستان 1404": 5})
+		self.assertEqual(config("Yearly", "2026-03-25")[1], {"1404": 5, "1405": 0})
+		self.assertEqual(config("Daily", "2025-12-23")[1], {"1 دی 1404": 1, "2 دی 1404": 0})
+
+		frappe.db.set_single_value("Iran Localization Settings", "jalali_report_periods", 0)
+		self.addCleanup(frappe.db.set_single_value, "Iran Localization Settings", "jalali_report_periods", 1)
+		self.assertEqual(list(config("Monthly")[1].values()), [1, 2, 2, 0])  # December to March
+
 	def test_demo_user_cannot_lock_others_out(self):
 		email, password = "ir-demo-guest@example.com", "Dz7!qkmv21Rt"
 		from frappe.utils.password import check_password, update_password

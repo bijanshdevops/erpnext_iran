@@ -4,9 +4,12 @@ import unittest
 from erpnext_iran.utils import jalali
 from erpnext_iran.utils.jalali_periods import (
 	add_jalali_months,
+	day_label,
 	jalali_periods,
+	period_around,
 	period_key,
 	range_label,
+	season_label,
 	season_range,
 	split_at,
 	year_label,
@@ -16,6 +19,14 @@ D = datetime.date
 
 
 class TestJalaliPeriods(unittest.TestCase):
+	def test_period_around(self):
+		self.assertEqual(period_around(D(2026, 1, 25), 1), (D(2026, 1, 21), D(2026, 2, 19)))  # Bahman 1404
+		self.assertEqual(period_around(D(2026, 12, 30), 3), (D(2026, 12, 22), D(2027, 3, 20)))  # winter 1405
+		self.assertEqual(period_around(D(2026, 12, 30), 12), (D(2026, 3, 21), D(2027, 3, 20)))
+		self.assertEqual(period_around(D(2025, 3, 20), 1), (D(2025, 2, 19), D(2025, 3, 20)))  # leap Esfand
+		self.assertEqual(day_label(D(2026, 12, 30)), "9 دی 1405")
+		self.assertEqual(season_label(D(2026, 12, 30)), "زمستان 1405")
+
 	def test_add_months(self):
 		self.assertEqual(add_jalali_months(1405, 1, 1), (1405, 2))
 		self.assertEqual(add_jalali_months(1405, 12, 1), (1406, 1))
