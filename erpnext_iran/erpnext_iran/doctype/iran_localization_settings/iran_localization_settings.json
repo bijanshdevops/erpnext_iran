@@ -29,6 +29,7 @@
   "column_break_conn",
   "moadian_auto_send",
   "branding_section",
+  "desk_look",
   "glass_theme",
   "employee_app_look",
   "login_page_look",
@@ -193,11 +194,20 @@
    "label": "Branding"
   },
   {
+   "default": "1",
+   "depends_on": "eval:parseInt(frappe.boot.versions.frappe) >= 16",
+   "description": "Green menus, white pages and large titles in the desk, in light and dark mode. Users see it after reloading the page. Off shows ERPNext's own look.",
+   "fieldname": "desk_look",
+   "fieldtype": "Check",
+   "label": "New Look for the Desk"
+  },
+  {
    "default": "0",
    "description": "Frosted-glass panels over a soft colour background in the desk, in light and dark mode. Users see it after reloading the page.",
    "fieldname": "glass_theme",
    "fieldtype": "Check",
-   "label": "Glass Theme"
+   "label": "Glass Theme",
+   "depends_on": "eval:parseInt(frappe.boot.versions.frappe) < 16"
   },
   {
    "default": "1",
@@ -230,7 +240,7 @@
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-30 18:00:00.000000",
+ "modified": "2026-12-30 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "ERPNext Iran",
  "name": "Iran Localization Settings",

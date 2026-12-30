@@ -1,0 +1,533 @@
+// The look of ERPNext 16's desk (setting "New Look for the Desk"; desk_look.js puts html.ir-desk),
+// the same as the employee app and the sign-in page: navigation on green, work on white over a pale
+// ground, no shadows between them, and amber only for today.
+//
+// Most of it is Frappe's own colour variables with other values, so every page follows. Version 15
+// has other variables and another sidebar: it keeps its own look (or the glass theme).
+
+html.ir-desk {
+	--ir-green: #0b5a48;
+	--ir-green-deep: #084638;
+	--ir-green-tint: #dcece5;
+	--ir-on-green: #cfe3da;
+	--ir-amber: #ffc233;
+	--ir-ground: #eff3f1;
+	--ir-line: #dbe4df;
+	--ir-field-line: #c3d0ca;
+	--ir-accent: var(--ir-green);
+
+	// Frappe's greys, with a little of the green in them
+	--gray-50: #f6f9f7;
+	--gray-100: #edf2ef;
+	--gray-200: #e1e9e5;
+	--gray-300: #d2ddd7;
+	--gray-400: #b3c2bb;
+	--gray-500: #87978f;
+	--gray-600: #61726a;
+	--gray-700: #42504a;
+	--gray-800: #283630;
+	--gray-900: #10231d;
+	--gray-950: #0a1813;
+
+	--ink-gray-4: var(--gray-600);
+	--ink-gray-5: var(--gray-600);
+	--ink-gray-3: var(--gray-500);
+
+	--bg-color: var(--ir-ground);
+	--fg-color: #fff;
+	--card-bg: #fff;
+	--modal-bg: #fff;
+	--popover-bg: #fff;
+	--control-bg: #fff;
+	--border-color: var(--ir-line);
+	--table-border-color: var(--ir-line);
+	--dark-border-color: var(--ir-field-line);
+
+	--btn-primary: var(--ir-green);
+	--primary: var(--ir-green);
+	--primary-color: var(--ir-green);
+	--checkbox-color: var(--ir-green);
+	--date-active-bg: var(--ir-green);
+	--progress-bar-bg: var(--ir-green);
+	--brand-color: var(--ir-green);
+	--list-row-height: 38px;
+	--page-head-height: 56px;
+
+	&[data-theme="dark"] {
+		--ir-green: #17775d;
+		--ir-green-deep: #0f5f49;
+		--ir-green-tint: #1c3a30;
+		--ir-ground: #0f1815;
+		--ir-line: #24332d;
+		--ir-field-line: #35473f;
+		--ir-accent: #6fc7a8;
+
+		// here the numbers run the other way
+		--gray-50: #f3f7f5;
+		--gray-100: #dbe5e0;
+		--gray-200: #b7c7c0;
+		--gray-300: #9db1a8;
+		--gray-400: #7f968c;
+		--gray-450: #50685d;
+		--gray-500: #3a5046;
+		--gray-600: #2b3d35;
+		--gray-700: #1f2f28;
+		--gray-800: #1a2822;
+		--gray-900: #16211d;
+		--gray-950: #0f1815;
+
+		--ink-gray-3: var(--gray-400);
+		--ink-gray-4: var(--gray-400);
+		--ink-gray-5: var(--gray-300);
+
+		--fg-color: #16211d;
+		--card-bg: #16211d;
+		--modal-bg: #1a2822;
+		--popover-bg: #1a2822;
+		--control-bg: #101a17;
+	}
+
+	// ---------------------------------------------------------------- navigation
+	.dock,
+	.body-sidebar {
+		--desk-sidebar-bg: var(--ir-panel);
+		--dock-bg: var(--ir-panel);
+		--dock-ink: var(--ir-on-green);
+		--dock-ink-hover: #fff;
+		--dock-ink-active: #fff;
+		--ink-gray-3: var(--ir-on-green);
+		--ink-gray-4: var(--ir-on-green);
+		--ink-gray-5: var(--ir-on-green);
+		--ink-gray-6: var(--ir-on-green);
+		--ink-gray-7: #fff;
+		--ink-gray-8: #fff;
+		--ink-gray-9: #fff;
+		--text-color: #fff;
+		--text-muted: var(--ir-on-green);
+		--heading-color: #fff;
+		--surface-gray-1: rgba(255, 255, 255, 0.06);
+		--surface-gray-2: rgba(255, 255, 255, 0.1);
+		--surface-gray-3: rgba(255, 255, 255, 0.14);
+		--outline-gray-1: rgba(255, 255, 255, 0.14);
+		--outline-gray-2: rgba(255, 255, 255, 0.18);
+		color: #fff;
+	}
+	.body-sidebar {
+		--ir-panel: #0b5a48;
+		border-inline-end: 0;
+		border-end-end-radius: 56px;
+	}
+	.dock {
+		--ir-panel: #084638;
+		border-inline-end: 0;
+	}
+	&[data-theme="dark"] .body-sidebar {
+		--ir-panel: #0b3a2f;
+	}
+	&[data-theme="dark"] .dock {
+		--ir-panel: #082a22;
+	}
+
+	.dock-item.active {
+		background: var(--ir-panel-open, #17705a);
+		box-shadow: none;
+		color: #fff;
+	}
+	&[data-theme="dark"] .dock {
+		--ir-panel-open: #17775d;
+	}
+	.dock .dock-item[aria-expanded="true"] {
+		background: rgba(255, 255, 255, 0.18);
+		box-shadow: none;
+	}
+	.dock-item .dock-item-dot {
+		background: var(--ir-amber);
+	}
+
+	// Frappe writes the grey of the page's text into these arrows
+	.body-sidebar .drop-icon svg,
+	.body-sidebar .drop-icon use {
+		stroke: var(--ir-on-green) !important;
+	}
+	.body-sidebar .sidebar-user-button {
+		gap: 8px;
+	}
+	.body-sidebar .header-title {
+		font-size: 16px;
+		font-weight: 700;
+	}
+	.body-sidebar .standard-sidebar-item {
+		.item-anchor {
+			height: 34px;
+			border-radius: 10px;
+		}
+		.sidebar-item-label,
+		.section-break .sidebar-item-label {
+			font-size: 14px;
+			line-height: 1.5;
+			letter-spacing: 0;
+		}
+		&:not(.active-sidebar):has(a:not(.section-break)):hover {
+			border-radius: 10px;
+		}
+		// the page you are on
+		&.active-sidebar {
+			border-radius: 10px;
+			background: #fff;
+			box-shadow: none;
+
+			.item-anchor,
+			.sidebar-item-label {
+				color: #0b5a48;
+				font-weight: 700;
+			}
+		}
+	}
+
+	// ---------------------------------------------------------------- the head of a page
+	.page-head {
+		border-bottom: 0;
+	}
+	.es-breadcrumbs__label {
+		font-size: 19px;
+		font-weight: 700;
+		line-height: 1.5;
+	}
+	.es-breadcrumbs li:not(:last-child) .es-breadcrumbs__label {
+		font-size: 15px;
+		font-weight: 400;
+	}
+
+	// ---------------------------------------------------------------- buttons and fields
+	.es-button {
+		--bt-solid-bg: var(--ir-green);
+		--bt-solid-bg-hover: var(--ir-green-deep);
+		--bt-solid-bg-active: var(--ir-green-deep);
+		--bt-solid-fg: #fff;
+		letter-spacing: 0;
+	}
+	.es-button[data-variant="solid"],
+	.btn.btn-primary {
+		font-weight: 600;
+	}
+	.btn.btn-primary {
+		background: var(--ir-green);
+		border-color: transparent;
+		color: #fff;
+
+		&:hover,
+		&:active,
+		&:focus {
+			background: var(--ir-green-deep) !important;
+			color: #fff;
+		}
+	}
+	.page-head,
+	.page-form,
+	.widget {
+		.es-button:not([data-variant]),
+		.es-button[data-variant="subtle"],
+		.btn-default {
+			background: var(--fg-color);
+			border: 1px solid var(--ir-line);
+		}
+	}
+
+	.form-control,
+	.awesomplete input,
+	.frappe-control select.form-control,
+	.frappe-control .control-value {
+		border: 1px solid var(--ir-field-line);
+		border-radius: 9px;
+	}
+	.frappe-control .control-value,
+	.form-control:disabled,
+	.form-control[readonly] {
+		border-color: transparent;
+		background: var(--gray-100);
+	}
+	&[data-theme="dark"] {
+		.frappe-control .control-value,
+		.form-control:disabled,
+		.form-control[readonly] {
+			background: var(--gray-700);
+		}
+	}
+	.form-control:focus {
+		border-color: var(--ir-accent);
+		box-shadow: 0 0 0 1px var(--ir-accent);
+	}
+	.control-label {
+		color: var(--text-color);
+		font-weight: 500;
+	}
+	input[type="checkbox"]:checked {
+		background-color: var(--ir-green);
+	}
+	&[data-theme="dark"] input[type="checkbox"]:checked {
+		--checkbox-gradient: linear-gradient(#17775d, #17775d);
+		border-color: #17775d;
+		filter: none;
+	}
+	.form-control::placeholder,
+	.awesomplete input::placeholder {
+		color: var(--ink-gray-4);
+		opacity: 0.85;
+	}
+	.awesomplete > [role="listbox"] {
+		background: var(--popover-bg);
+
+		> [role="option"]:hover,
+		> [role="option"][aria-selected="true"] {
+			background: var(--ir-green-tint);
+		}
+	}
+
+	// ---------------------------------------------------------------- lists
+	.page-form {
+		background: transparent;
+	}
+	.frappe-list .result {
+		--highlight-color: var(--ir-green-tint);
+	}
+	.frappe-list .result-container {
+		overflow: hidden;
+		border: 1px solid var(--ir-line);
+		border-radius: 16px;
+		background: var(--card-bg);
+	}
+	.frappe-list .list-row,
+	.frappe-list .list-row-container {
+		border-radius: 0;
+		--bg-color: var(--card-bg);
+	}
+	.frappe-list .list-row-head {
+		border-radius: 0;
+		--subtle-fg: var(--gray-50);
+		border-bottom: 1px solid var(--ir-line);
+	}
+	&[data-theme="dark"] .frappe-list .list-row-head {
+		--subtle-fg: var(--gray-700);
+	}
+	.list-paging-area {
+		border-top: 0;
+	}
+	.tree.with-skeleton,
+	.layout-main-section > .tree,
+	.tree-wrapper {
+		padding: 16px;
+		border: 1px solid var(--ir-line);
+		border-radius: 16px;
+		background: var(--card-bg);
+	}
+
+	// ---------------------------------------------------------------- forms
+	.std-form-layout > .form-layout {
+		padding: 0 16px 24px;
+	}
+	.std-form-layout > .form-layout > .form-page {
+		border: 1px solid var(--ir-line);
+		border-radius: 16px;
+	}
+	.modal .std-form-layout > .form-layout {
+		padding: 0;
+	}
+	.form-section .section-head,
+	.form-dashboard-section .section-head {
+		font-size: 16px;
+		font-weight: 700;
+	}
+	.form-tabs-list {
+		background: transparent;
+		border-bottom: 1px solid var(--ir-line);
+	}
+	.form-tabs .nav-item .nav-link {
+		background: transparent;
+		font-size: 14px;
+
+		&.active {
+			color: var(--ir-accent);
+			font-weight: 700;
+			border-bottom: 3px solid var(--ir-accent);
+		}
+	}
+	.layout-side-section {
+		border-inline-start: 0;
+	}
+
+	.form-grid,
+	.form-grid-container {
+		border-radius: 12px;
+	}
+	.grid-heading-row {
+		background: var(--gray-50);
+	}
+	&[data-theme="dark"] .grid-heading-row {
+		background: var(--gray-700);
+	}
+
+	// ---------------------------------------------------------------- workspaces and dashboards
+	#page-Workspaces .layout-main-section {
+		background: transparent;
+	}
+	.widget {
+		border: 1px solid var(--ir-line);
+		border-radius: 16px;
+		box-shadow: none;
+		background: var(--card-bg);
+
+		&.widget-shadow:hover {
+			border-color: var(--ir-field-line);
+			box-shadow: none;
+		}
+		.widget-head .widget-label .widget-title {
+			font-size: 15px;
+			font-weight: 700;
+			line-height: 1.7;
+		}
+	}
+	.number-widget-box {
+		.widget-head .widget-label .widget-title {
+			font-size: 14px;
+			font-weight: 400;
+			color: var(--text-muted);
+		}
+		.widget-body .number {
+			font-size: 24px;
+			font-weight: 700;
+			letter-spacing: 0;
+		}
+	}
+
+	// ---------------------------------------------------------------- reports
+	#page-query-report {
+		.report-summary,
+		.chart-wrapper {
+			margin: 0 16px 16px;
+			border: 1px solid var(--ir-line);
+			border-radius: 16px;
+			background: var(--card-bg);
+		}
+		.report-wrapper {
+			margin-inline: 16px;
+		}
+	}
+	.report-wrapper {
+		border: 1px solid var(--ir-line);
+		border-radius: 16px;
+		overflow: hidden;
+		background: var(--card-bg);
+	}
+	.datatable .dt-header .dt-cell,
+	.dt-header {
+		background: var(--gray-50);
+	}
+	&[data-theme="dark"] {
+		.datatable .dt-header .dt-cell,
+		.dt-header {
+			background: var(--gray-700);
+		}
+	}
+
+	// ---------------------------------------------------------------- over the page
+	.modal-content {
+		border: 0;
+		border-radius: 20px;
+		overflow: hidden;
+	}
+	.modal-header .modal-title {
+		font-size: 17px;
+		font-weight: 700;
+	}
+	.dropdown-menu,
+	.popover,
+	.awesomplete > ul,
+	.ir-jpicker {
+		border: 1px solid var(--ir-line);
+		border-radius: 14px;
+	}
+	.ir-jp-today {
+		box-shadow: inset 0 0 0 2px var(--ir-amber);
+	}
+
+	// ---------------------------------------------------------------- the first page: today
+	&[data-theme="dark"] .modal-backdrop {
+		background: #000;
+	}
+	// no empty strip for a scrollbar beside the green
+	.desktop-page .main-section {
+		overflow-y: auto;
+		scrollbar-gutter: auto;
+	}
+	#page-desktop {
+		.desktop-navbar {
+			background: #0b5a48;
+			border-bottom: 0;
+			color: #fff;
+
+			.nav-link,
+			.icon,
+			.desktop-navbar-title {
+				color: #fff;
+			}
+			.search-widget-button {
+				border-color: transparent;
+				background: #084638;
+
+				&,
+				* {
+					color: #cfe3da;
+					--icon-stroke: #cfe3da;
+				}
+			}
+		}
+		.icons-container {
+			margin-top: 40px;
+		}
+		// six columns that are mostly empty: the few apps there are, in the middle
+		.icons {
+			display: flex !important;
+			flex-wrap: wrap;
+			justify-content: center;
+		}
+		.icon-title {
+			overflow: visible;
+			font-size: 15px;
+			font-weight: 600;
+		}
+	}
+	&[data-theme="dark"] #page-desktop {
+		.desktop-navbar,
+		.ir-today {
+			background: #0b3a2f;
+		}
+	}
+	.ir-today {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 28px;
+		padding: 20px 24px 40px;
+		border-end-end-radius: 96px;
+		background: #0b5a48;
+		color: #fff;
+
+		.ir-day {
+			font-size: clamp(96px, 13vw, 176px);
+			font-weight: 800;
+			line-height: 1.15;
+			color: var(--ir-amber);
+		}
+		.ir-day-name {
+			font-size: clamp(22px, 2.6vw, 36px);
+			font-weight: 700;
+			line-height: 1.5;
+		}
+		.ir-gregorian {
+			display: block;
+			font-size: 15px;
+			font-weight: 400;
+			color: #cfe3da;
+		}
+	}
+}

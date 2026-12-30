@@ -100,6 +100,10 @@ Moadian Payload,داده صورتحساب مودیان
 Ready to send,آماده ارسال
 Nos,عدد
 Branding,نشان تجاری
+"Customer, Supplier and Company: national code (10 digits) / legal national ID (11 digits) and economic code",مشتری، تأمین‌کننده و شرکت: کد ملی (۱۰ رقم)، شناسه ملی (۱۱ رقم) و کد اقتصادی
+Replace Arabic ي and ك with Persian ی and ک in names,در نام‌ها ي و ك عربی با ی و ک فارسی جایگزین می‌شود
+New Look for the Desk,ظاهر تازهٔ میز کار
+"Green menus, white pages and large titles in the desk, in light and dark mode. Users see it after reloading the page. Off shows ERPNext's own look.",منوهای سبز، صفحه‌های سفید و عنوان‌های درشت در میز کار، در حالت روشن و تیره. کاربران پس از بارگذاری دوبارهٔ صفحه آن را می‌بینند. اگر خاموش باشد ظاهر خود ERPNext دیده می‌شود.
 Glass Theme,ظاهر شیشه‌ای
 New Look for the Employee App,ظاهر تازهٔ اپ کارمندان
 "Frappe HR's mobile app (/hrms): green field, large type, icon menu. Off shows Frappe HR's own look.",اپ موبایل Frappe HR ‏(/hrms) با زمینهٔ سبز، نوشته‌های درشت و منوی آیکونی. اگر خاموش باشد ظاهر خود Frappe HR دیده می‌شود.
@@ -1410,6 +1414,7 @@ Actual Start Date (via Timesheet),تاریخ شروع واقعی (از برگه 
 Actual Start Time,زمان شروع واقعی
 Actual Time and Cost,زمان و هزینه واقعی
 Actual Time in Hours (via Timesheet),زمان واقعی به ساعت (از برگه زمان کارکرد)
+Add Account,افزودن حساب
 Add Aggregate,افزودن تجمیع
 Add Checkin,افزودن تردد
 Add Checkin for Another Employee,افزودن تردد برای کارمند دیگر

@@ -99,7 +99,7 @@ def _site_settings(user, password, reset_hours):
 	set_login_notice(user, password, reset_hours)
 	settings = frappe.get_doc("Iran Localization Settings")
 	settings.moadian_enabled = 0
-	settings.glass_theme = 1
+	settings.glass_theme = frappe.__version__.startswith("15.")  # version 16 has its own look
 	settings.save()
 	if frappe.get_meta("System Settings").has_field("enable_mcp"):  # Frappe 16, where it is on by default
 		frappe.db.set_single_value("System Settings", "enable_mcp", 0)  # the demo's login is public
