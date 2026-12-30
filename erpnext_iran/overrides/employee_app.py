@@ -1,8 +1,10 @@
 """Frappe HR's employee app (/hrms) in Persian: Jalali dates and Vazirmatn.
 
 The app is a page of its own, outside the desk, and takes no other app's files. after_request adds
-ours to its HTML (public/js/employee_app.js, public/scss/employee_app.bundle.scss).
+ours to its HTML (public/js/employee_app.bundle.js, public/scss/employee_app.bundle.scss).
 """
+
+import json
 
 import frappe
 from frappe.utils.jinja_globals import bundled_asset
@@ -33,6 +35,12 @@ def add_assets(response=None, request=None):
 		f'<link rel="stylesheet" href="{bundled_asset("employee_app.bundle.css", rtl=False)}">',
 		f'<script src="{bundled_asset("employee_app.bundle.js")}"></script>',
 	]
+	classes = []
 	if settings.persian_digits_everywhere:
-		tags.append('<script>document.documentElement.classList.add("ir-fa-digits")</script>')
+		classes.append("ir-fa-digits")
+	if settings.employee_app_look:
+		classes.append("ir-look")
+	if classes:
+		# before the stylesheet's first use, so the page does not change its look while loading
+		tags.insert(0, f"<script>document.documentElement.classList.add(...{json.dumps(classes)})</script>")
 	response.set_data(html.replace("</head>", "\n".join(tags) + "\n</head>", 1))

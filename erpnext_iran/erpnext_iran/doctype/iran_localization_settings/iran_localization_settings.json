@@ -30,6 +30,7 @@
   "moadian_auto_send",
   "branding_section",
   "glass_theme",
+  "employee_app_look",
   "show_partner_logo",
   "partner_logo"
  ],
@@ -199,6 +200,13 @@
   },
   {
    "default": "1",
+   "description": "Frappe HR's mobile app (/hrms): green field, large type, icon menu. Off shows Frappe HR's own look.",
+   "fieldname": "employee_app_look",
+   "fieldtype": "Check",
+   "label": "New Look for the Employee App"
+  },
+  {
+   "default": "1",
    "description": "Shown next to the ERPNext logo while the desk loads",
    "fieldname": "show_partner_logo",
    "fieldtype": "Check",
@@ -214,7 +222,7 @@
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-30 00:00:00.000000",
+ "modified": "2026-12-30 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "ERPNext Iran",
  "name": "Iran Localization Settings",
