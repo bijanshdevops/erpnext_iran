@@ -70,6 +70,7 @@ def setup(user, password, reset_hours=6):
 	_payroll()
 	_persian_names()
 	_user(user, password)
+	_employee_app(user, jalali_year)
 	frappe.db.commit()
 
 
@@ -366,6 +367,40 @@ def _user(user, password):
 	update_password(user, password)
 	frappe.defaults.set_user_default("Company", COMPANY, user)
 	tune_user(user)
+
+
+def _employee_app(user, jalali_year):
+	"""Make the demo user one of the employees, so Frappe HR's employee app (/hrms) opens for them,
+	with some leave to take and this month's attendance."""
+	name = frappe.db.get_value("Employee", {"company": COMPANY, "first_name": "رضا"})
+	if not name:
+		return
+	employee = frappe.get_doc("Employee", name)
+	employee.user_id = user
+	employee.create_user_permission = 0  # it would hide the other employees from this user
+	employee.save()
+	frappe.get_doc("User", user).add_roles("Employee")
+
+	start, end = jalali_year_range(jalali_year)
+	if not frappe.db.exists("Payroll Period", {"company": COMPANY}):  # the app lists salary slips by it
+		period = frappe.get_doc({"doctype": "Payroll Period", "company": COMPANY, "start_date": start, "end_date": end})
+		period.insert(set_name=f"سال {jalali_year}")
+	for leave_type, days in (("مرخصی استحقاقی", 26), ("مرخصی استعلاجی", 3)):
+		if frappe.db.exists("Leave Type", leave_type):
+			frappe.get_doc({
+				"doctype": "Leave Allocation", "employee": name, "leave_type": leave_type,
+				"from_date": start, "to_date": end, "new_leaves_allocated": days,
+			}).insert().submit()  # fmt: skip
+
+	today = getdate(nowdate())
+	for days_ago in range(25, 0, -1):
+		date = getdate(add_days(today, -days_ago))
+		if date.weekday() in (3, 4):  # Thursday and Friday
+			continue
+		status = {4: "Absent", 11: "Half Day"}.get(days_ago, "Present")
+		frappe.get_doc({
+			"doctype": "Attendance", "employee": name, "company": COMPANY, "attendance_date": date, "status": status,
+		}).insert().submit()  # fmt: skip
 
 
 # workspaces of modules this demo has no sample data for

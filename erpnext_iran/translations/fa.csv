@@ -1659,6 +1659,7 @@ Assignment must start between {0} and {1},تخصیص باید بین {0} و {1} 
 Assignment start date cannot be outside holiday list dates,تاریخ شروع تخصیص نمی‌تواند بیرون از بازه لیست تعطیلات باشد
 "At row #{0}: the Difference Account must not be a Stock type account, please change the Account Type for the account {1} or select a different account",در ردیف #{0}: حساب تفاوت نباید از نوع موجودی باشد؛ نوع حساب {1} را تغییر دهید یا حساب دیگری انتخاب کنید
 Attendance Date,تاریخ حضور
+Attendance Dates,تاریخ‌های حضور و غیاب
 Attendance has been marked as per employee check-ins.,حضور و غیاب بر اساس ترددهای کارکنان ثبت شد.
 Attendance marked successfully.,حضور و غیاب ثبت شد.
 Attendance marking has been queued. It may take a few minutes. You can monitor the job status {0},ثبت حضور و غیاب در صف قرار گرفت و شاید چند دقیقه طول بکشد. وضعیت کار را اینجا ببینید: {0}
@@ -2293,10 +2294,12 @@ Doctype,نوع سند
 Doctype To Sync,نوع سند برای همگام‌سازی
 Document Number,شماره سند
 Document submission required,ارائه سند لازم است
+Document {0} successfully!,سند با موفقیت {0}!
 Documents for Review,سندهای در انتظار بررسی
 Don't Enforce Free Item Qty,اجباری نبودن تعداد کالای رایگان
 Done: {0},انجام شد: {0}
 Double Declining Balance,نزولی دوبرابر
+Download Failed,دانلود انجام نشد
 Download Required Materials,دانلود مواد مورد نیاز
 Downtime Analysis,تحلیل توقف تولید
 Downtime Entry,ثبت توقف تولید
@@ -2365,6 +2368,7 @@ Employee Advance {0} is in currency {1} and can only be claimed in an Expense Cl
 "Employee Advance {0} is linked to account {1}, which is not of type Receivable. {2}",پیش‌پرداخت کارمند {0} به حساب {1} وصل است که از نوع دریافتنی نیست. {2}
 Employee Advance {0}'s payment does not match its Receivable account. This can happen if the account's type was changed after the payment was made. {1},پرداخت پیش‌پرداخت کارمند {0} با حساب دریافتنی آن نمی‌خواند. شاید نوع حساب پس از پرداخت عوض شده باشد. {1}
 Employee CTC Break-up,تفکیک هزینه کل کارمند
+Employee Checkin,تردد کارمند
 Employee Company,شرکت کارمند
 Employee Document,سند کارمند
 Employee Document Type,نوع سند کارمند
@@ -2431,6 +2435,7 @@ Enter the code based on the Print Format Type you selected above,کد را مت�
 Enter the quantity,مقدار را وارد کنید
 Enter the required quantity for the material.,مقدار مورد نیاز را وارد کنید.
 Enter your email address and we'll send you a link to reset your password.,ایمیل خود را وارد کنید تا پیوند بازنشانی رمز عبور را بفرستیم.
+Enter {0},{0} را وارد کنید
 Entry Type,نوع سند
 Equity,حقوق صاحبان سهام
 Equity/Liability Account,حساب حقوق صاحبان سهام / بدهی
@@ -2967,6 +2972,7 @@ Last Synced At,آخرین همگام‌سازی
 Last synced {0},آخرین همگام‌سازی {0}
 Last {0} Amount,مبلغ آخرین {0}
 Last {0} Date,تاریخ آخرین {0}
+Last {0} was at {1},آخرین {0}: {1}
 Late Entry,ورود با تأخیر
 Late Entry (This Month),تأخیر در ورود (این ماه)
 Layout <b>{0}</b> created,چیدمان <b>{0}</b> ساخته شد
@@ -3013,6 +3019,7 @@ Leave Block List Date,تاریخ فهرست روزهای ممنوع مرخصی
 Leave Block List Dates,تاریخ‌های فهرست روزهای ممنوع مرخصی
 Leave Block List Name,نام فهرست روزهای ممنوع مرخصی
 Leave Control Panel,پنل کنترل مرخصی
+Leave Dates,تاریخ‌های مرخصی
 Leave Encashed?,مرخصی بازخرید شده؟
 Leave Encashment,بازخرید مرخصی
 Leave Encashment Amount Per Day,مبلغ بازخرید مرخصی در روز
@@ -4120,10 +4127,12 @@ Shift Actual End,پایان واقعی شیفت
 Shift Actual Start,شروع واقعی شیفت
 Shift Assignment Breakup,تفکیک تخصیص شیفت‌ها
 Shift Assignments,تخصیص‌های شیفت
+Shift Dates,تاریخ‌های شیفت
 Shift Not Assigned,شیفت تخصیص داده نشده است
 Shift Request History,سابقه درخواست‌های شیفت
 Shift Setup,راه‌اندازی شیفت
 Shift Start,شروع شیفت
+Shift Timing,ساعت شیفت
 Shift and Attendance,شیفت و حضور و غیاب
 Shift {0} is not assigned to Employee {1} for this period.,شیفت {0} در این دوره به کارمند {1} تخصیص داده نشده است.
 Shipping,ارسال
@@ -4480,6 +4489,7 @@ Total Advance,جمع پیش‌پرداخت
 Total Allocated Amount,جمع مبلغ تخصیص‌یافته
 Total Allocated Amount (Company Currency),جمع مبلغ تخصیص‌یافته (ارز شرکت)
 Total Applicants (This month),کل متقاضیان (این ماه)
+Total Attendance Days,کل روزهای حضور و غیاب
 Total Billable Amount,جمع مبلغ قابل صورتحساب
 Total Billable Amount (via Timesheet),جمع مبلغ قابل صورتحساب (از برگه زمان کارکرد)
 Total Billable Hours,جمع ساعت‌های قابل صورتحساب
@@ -4526,6 +4536,7 @@ Total Present (This Month),کل حضورها (این ماه)
 Total Purchase Cost (via Purchase Invoice),جمع هزینه خرید (از فاکتور خرید)
 Total Salary Structure,کل ساختارهای حقوق
 Total Sales Amount (via Sales Order),جمع مبلغ فروش (از سفارش فروش)
+Total Shift Days,کل روزهای شیفت
 Total Taxes and Charges,جمع مالیات و هزینه‌ها
 Total Taxes and Charges (Company Currency),جمع مالیات و هزینه‌ها (ارز شرکت)
 Total Value Difference (Incoming - Outgoing),مغایرت ارزش (ورودی - خروجی)
@@ -4808,6 +4819,8 @@ added {0} row(s) to {1},{0} ردیف به {1} اضافه کرد
 and {0} more,و {0} مورد دیگر
 "approved, not paid",تأییدشده، پرداخت‌نشده
 changed {0},{0} را تغییر داد
+check-in,ورود
+check-out,خروج
 cleared {0},{0} را پاک کرد
 day,روز
 days,روز
@@ -4825,6 +4838,7 @@ removed {0} row(s) from {1},{0} ردیف از {1} حذف کرد
 renamed,تغییر نام یافت
 set {0} to,{0} را قرار داد روی
 set {0} to {1} in row #{2},{0} را در ردیف #{2} روی {1} قرار داد
+submission,ثبت
 then by,سپس بر اساس
 this onboarding,این آشناسازی
 up to,تا
@@ -4848,6 +4862,7 @@ working days,روزهای کاری
 {0} applicable after {1} calendar days,{0} پس از {1} روز تقویمی قابل استفاده است
 {0} asked to change their salary account,{0} خواسته است حساب حقوقش عوض شود
 {0} assigned,{0} تخصیص‌یافته
+{0} balance,مانده {0}
 {0} cannot be a group,{0} نمی‌تواند گروهی باشد
 {0} cannot be more than 366.,{0} نمی‌تواند بیشتر از ۳۶۶ باشد.
 {0} cannot be reconciled against a Bank Transaction,{0} را نمی‌توان با تراکنش بانکی تطبیق داد

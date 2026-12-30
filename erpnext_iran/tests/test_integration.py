@@ -1078,6 +1078,27 @@ class TestIranLocalization(FrappeTestCase):
 		self.addCleanup(frappe.db.set_single_value, "Iran Localization Settings", "jalali_report_periods", 1)
 		self.assertEqual(list(config("Monthly")[1].values()), [1, 2, 2, 0])  # December to March
 
+	def test_employee_app_page_gets_our_files(self):
+		from types import SimpleNamespace
+
+		from werkzeug.wrappers import Response
+
+		from erpnext_iran.overrides.employee_app import add_assets
+
+		def page(path, html="<head><title>x</title></head>", **kwargs):
+			response = Response(html, mimetype=kwargs.pop("mimetype", "text/html"), **kwargs)
+			add_assets(response=response, request=SimpleNamespace(path=path, method="GET"))
+			return response.get_data(as_text=True)
+
+		for path in ("/hrms", "/hrms/dashboard/leaves"):
+			html = page(path)
+			self.assertIn("employee_app.bundle", html)
+			self.assertLess(html.index("employee_app.bundle"), html.index("</head>"))
+		self.assertNotIn("employee_app", page("/hrms-news"))
+		self.assertNotIn("employee_app", page("/desk"))
+		self.assertNotIn("employee_app", page("/hrms", status=404))
+		self.assertNotIn("employee_app", page("/hrms", mimetype="application/json"))
+
 	def test_demo_user_cannot_lock_others_out(self):
 		email, password = "ir-demo-guest@example.com", "Dz7!qkmv21Rt"
 		from frappe.utils.password import check_password, update_password

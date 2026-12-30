@@ -4,6 +4,21 @@ and messages. Merged into fa.csv by update_translations.py; keys are the exact s
 """
 
 HR = {
+	"{0} balance": "مانده {0}",
+	"Document {0} successfully!": "سند با موفقیت {0}!",
+	"submission": "ثبت",
+	"Leave Dates": "تاریخ‌های مرخصی",
+	"Attendance Dates": "تاریخ‌های حضور و غیاب",
+	"Total Attendance Days": "کل روزهای حضور و غیاب",
+	"Shift Timing": "ساعت شیفت",
+	"Shift Dates": "تاریخ‌های شیفت",
+	"Total Shift Days": "کل روزهای شیفت",
+	"Download Failed": "دانلود انجام نشد",
+	"Enter {0}": "{0} را وارد کنید",
+	"Last {0} was at {1}": "آخرین {0}: {1}",
+	"check-in": "ورود",
+	"check-out": "خروج",
+	"Employee Checkin": "تردد کارمند",
 	"Human Resource": "منابع انسانی",
 	"Employee Lifecycle": "چرخهٔ کار کارمند",
 	"Job Offer Acceptance Rate": "نرخ پذیرش پیشنهاد کار",

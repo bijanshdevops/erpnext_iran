@@ -57,6 +57,14 @@ jobs:
           grep -q erpnext_iran /tmp/page.html
           css=$(code /app/home > /dev/null; grep -o '/assets/erpnext_iran/dist/css-rtl/[^"]*' /tmp/page.html | head -1)
           test "$(code "$css")" = 200
+          # Frappe HR's employee app opens for the demo user, with our script and style
+          test "$(code /hrms/home)" = 200
+          for file in $(grep -o '/assets/erpnext_iran/dist/[^"]*employee_app[^"]*' /tmp/page.html); do
+            test "$(code "$file")" = 200 && echo "200 $file" >> /tmp/app.txt
+          done
+          test "$(wc -l < /tmp/app.txt)" = 2
+          code "/api/method/hrms.api.get_current_employee_info" > /dev/null
+          test "$(jq -r .message.first_name /tmp/page.html)" = "رضا" # (ERPNext 15 sends it as \uXXXX)
           # realtime as a browser behind the website's HTTPS opens it: handshake, then signing in
           io() {
             curl -s -H "Host: erp.greenlanco.ir" -H "Origin: https://erp.greenlanco.ir" -H "X-Forwarded-Proto: https" \
