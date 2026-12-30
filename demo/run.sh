@@ -16,8 +16,9 @@ warm_up() {
 	wait-for-it -q -t 120 frontend:8080 || return 0
 	for _ in 1 2 3 4; do
 		curl -s -o /dev/null http://frontend:8080/login
-		curl -s -o /dev/null -c "$jar" -H "Content-Type: application/json" 			-d "{\"usr\": \"$DEMO_USER\", \"pwd\": \"$DEMO_PASSWORD\"}" http://frontend:8080/api/method/login
-		curl -s -o /dev/null -b "$jar" http://frontend:8080/app/home
+		curl -s -o /dev/null -c "$jar" -H "Content-Type: application/json" \
+			-d "{\"usr\": \"$DEMO_USER\", \"pwd\": \"$DEMO_PASSWORD\"}" http://frontend:8080/api/method/login
+		curl -sL -o /dev/null -b "$jar" http://frontend:8080/app/home # Frappe 16 redirects to /desk
 		for doctype in "Sales%20Invoice" "Purchase%20Invoice" "Item" "Customer" "IR%20Cheque" "Salary%20Slip"; do
 			curl -s -o /dev/null -b "$jar" "http://frontend:8080/api/method/frappe.desk.form.load.getdoctype?doctype=$doctype"
 		done

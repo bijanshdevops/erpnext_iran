@@ -1,3 +1,5 @@
+import frappe
+
 app_name = "erpnext_iran"
 app_title = "ERPNext Iran"
 app_publisher = "ERPNext Iran Contributors"
@@ -5,6 +7,18 @@ app_description = "Iranian localization for ERPNext"
 app_email = "info@example.com"
 app_license = "GPL-3.0"
 required_apps = ["erpnext"]
+
+# The tile on the apps screen: Frappe 16's desk opens there, and its sidebar of this app (cheques,
+# legal books, reports) has no other way in from the menus. Frappe 16 moved /app to /desk.
+add_to_apps_screen = [
+	{
+		"name": "erpnext_iran",
+		"logo": "/assets/erpnext_iran/images/app-icon.svg",
+		"title": "ERPNext Iran",
+		"route": ("/app" if frappe.__version__.startswith("15.") else "/desk") + "/ir-cheque",
+		"has_permission": "erpnext_iran.boot.check_app_permission",
+	}
+]
 
 app_include_js = "erpnext_iran.bundle.js"
 app_include_css = "erpnext_iran.bundle.css"
@@ -58,7 +72,7 @@ doc_events = {
 		"on_cancel": "erpnext_iran.doc_events.sales_invoice.on_cancel",
 	},
 	# public demo only (site config erpnext_iran_demo_user): its guest user stays as it was set up
-	"User": {"validate": "erpnext_iran.demo_site.protect_demo_user"},
+	"User": {"before_validate": "erpnext_iran.demo_site.protect_demo_user"},
 }
 
 override_whitelisted_methods = {

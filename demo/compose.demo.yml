@@ -8,7 +8,7 @@
 # website's nginx sends erp.greenlanco.ir; it is also on 127.0.0.1:DEMO_PORT for checks.
 
 x-image: &image
-  image: ghcr.io/bijanshdevops/erpnext_iran:${IMAGE_TAG:-v15}
+  image: ghcr.io/bijanshdevops/erpnext_iran:${IMAGE_TAG:-v16}
   restart: unless-stopped
 
 x-backend: &backend
@@ -21,13 +21,14 @@ x-backend: &backend
 
 services:
   db:
-    image: mariadb:10.6
+    image: mariadb:11.8
     restart: unless-stopped
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
       - --skip-character-set-client-handshake
-      - --skip-innodb-read-only-compressed
+      # Frappe reads a row again after another transaction changed it
+      - --innodb-snapshot-isolation=OFF
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD in demo.env}
     volumes:
@@ -62,6 +63,10 @@ services:
         bench set-config -g redis_queue redis://redis-queue:6379;
         bench set-config -g redis_socketio redis://redis-queue:6379;
         bench set-config -gp socketio_port 9000;
+        bench set-config -g webserver_host backend;
+        bench set-config -gp webserver_port 8000;
+        chromium=/usr/lib/chromium/chromium-headless-shell;
+        if [ -x $$chromium ]; then bench set-config -g chromium_path $$chromium; fi;
     volumes:
       - sites:/home/frappe/frappe-bench/sites
     depends_on:
