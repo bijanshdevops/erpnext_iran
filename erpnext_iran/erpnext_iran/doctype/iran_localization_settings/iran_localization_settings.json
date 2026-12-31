@@ -65,7 +65,7 @@
   },
   {
    "default": "1",
-   "description": "Monthly, quarterly and half-yearly columns of Profit and Loss, Balance Sheet, Cash Flow and other financial reports follow Jalali months (Farvardin, Ordibehesht, ...) instead of Gregorian months, and so do dashboard charts over time",
+   "description": "Monthly, quarterly and half-yearly columns of Profit and Loss, Balance Sheet, Cash Flow and other financial reports follow Jalali months (Farvardin, Ordibehesht, ...) instead of Gregorian months, and so do trend and analytics reports, dashboard charts over time and the months of a new budget",
    "fieldname": "jalali_report_periods",
    "fieldtype": "Check",
    "label": "Jalali Periods in Reports"
@@ -240,7 +240,7 @@
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-30 20:00:00.000000",
+ "modified": "2026-12-31 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "ERPNext Iran",
  "name": "Iran Localization Settings",

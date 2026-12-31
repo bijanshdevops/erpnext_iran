@@ -43,6 +43,7 @@ _SPACE = rf"[ {Z}]?"
 RULES = (
 	# (the English has this, rewrite the Persian so)
 	(r"(?i)\bitems?\b", _item),
+	(r"(?i)\bvariance\b", _plain((r"واریانس", "انحراف"))),
 	(
 		r"(?i)delivery notes?",
 		_plain(
@@ -120,6 +121,7 @@ def consistent(english, persian, app="erpnext"):
 
 # Labels whose official translation is wrong, or names the thing with another word than its neighbours
 LABELS = {
+	"Open Pipeline": "موارد در جریان",
 	"Total(Qty)": "مجموع (مقدار)",
 	"Total(Amt)": "مجموع (مبلغ)",
 	"{0} is month to date": "{0} تا امروز حساب شده است",
