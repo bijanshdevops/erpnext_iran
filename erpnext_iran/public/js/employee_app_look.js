@@ -1,7 +1,7 @@
 // The look of Frappe HR's employee app (scss/employee_app_look.scss), switched by the setting
 // "New Look for the Employee App". The app has no names on its parts, only utility classes, so
-// this puts data-ir on the few the stylesheet has to tell apart. Nothing is added to or taken from
-// the app's page: Vue keeps working on its own elements.
+// this puts data-ir on the few the stylesheet has to tell apart. Vue keeps working on its own elements:
+// none is moved or removed, and the company's mark goes after them.
 (function (root) {
 	"use strict";
 
@@ -56,8 +56,16 @@
 		if (page === "home") {
 			const links = [...inner.children].find((el) => el.querySelector(":scope > .flex-col > a"));
 			name(links, "links");
+			if (links) addPartner(body);
 		}
 		if (page === "attendance") markToday(inner.querySelector(".grid-cols-7"));
+	}
+
+	// The company's mark (utils/partner.py) after the page's own block, where Vue leaves it alone
+	function addPartner(body) {
+		if (root.ir_partner && !body.querySelector(":scope > .ir-partner")) {
+			body.insertAdjacentHTML("beforeend", root.ir_partner);
+		}
 	}
 
 	// The calendar's cells are kept by Vue when the month changes: looked at every time

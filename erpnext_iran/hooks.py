@@ -13,7 +13,7 @@ required_apps = ["erpnext"]
 add_to_apps_screen = [
 	{
 		"name": "erpnext_iran",
-		"logo": "/assets/erpnext_iran/images/app-icon.svg",
+		"logo": "/assets/erpnext_iran/images/app-icon.svg?v=2",
 		"title": app_title,
 		"route": ("/app" if frappe.__version__.startswith("15.") else "/desk") + "/ir-cheque",
 		"has_permission": "erpnext_iran.boot.check_app_permission",

@@ -11,6 +11,7 @@ import frappe
 from frappe import _
 from frappe.utils.jinja_globals import bundled_asset
 
+from erpnext_iran.utils.partner import partner_html
 from erpnext_iran.utils.settings import get_settings
 
 BUNDLES = {"/hrms": "employee_app", "/hr": "roster"}  # path: name of its files
@@ -47,6 +48,10 @@ def bundle_of(request, response):
 	return next((name for root, name in BUNDLES.items() if path == root or path.startswith(f"{root}/")), None)
 
 
+def _for_script(value):
+	return json.dumps(value, ensure_ascii=False).replace("<", "\\u003c")
+
+
 def add_assets(response=None, request=None):
 	bundle = bundle_of(request, response) if request and response else None
 	if not bundle:
@@ -64,10 +69,11 @@ def add_assets(response=None, request=None):
 		classes.append("ir-look")
 	# before the stylesheet's first use, so the page does not change its look while loading
 	script = f"document.documentElement.classList.add(...{json.dumps(classes)});" if classes else ""
+	if bundle == "employee_app" and settings.employee_app_look:
+		script += f"window.ir_partner = {_for_script(partner_html())};"
 	if bundle == "roster" and frappe.local.lang == "fa":
 		html = html.replace('<html lang="en">', '<html lang="fa" dir="rtl">', 1)
-		texts = json.dumps({text: _(text) for text in ROSTER_TEXTS}, ensure_ascii=False)
-		script += f"window.ir_texts = {texts.replace('<', chr(92) + 'u003c')};"
+		script += f"window.ir_texts = {_for_script({text: _(text) for text in ROSTER_TEXTS})};"
 	tags = [
 		f"<script>{script}</script>" if script else "",
 		f'<link rel="stylesheet" href="{bundled_asset(f"{bundle}.bundle.css", rtl=False)}">',

@@ -1,3 +1,5 @@
+<p align="center"><a href="https://greenlanco.ir"><img src="erpnext_iran/public/images/greenlanco-logo.png" width="140" alt="GreenLanCo فانوس سبز ارتباطات"></a></p>
+
 # GreenLanCo ERP — بومی‌سازی ایرانی، سازگار با ERPNext
 
 [![CI](https://github.com/bijanshdevops/erpnext_iran/actions/workflows/ci.yml/badge.svg)](https://github.com/bijanshdevops/erpnext_iran/actions/workflows/ci.yml)

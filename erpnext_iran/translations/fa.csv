@@ -110,10 +110,13 @@ New Look for the Employee App,ظاهر تازهٔ اپ کارمندان
 New Look for the Sign-in Page,ظاهر تازهٔ صفحهٔ ورود
 "Today's date on a green side, large fields, and the site's own language instead of the browser's when that is Persian. Off shows Frappe's own page.",تاریخ امروز در کنار صفحه با زمینهٔ سبز و فیلدهای بزرگ. اگر زبان سایت فارسی باشد صفحهٔ ورود هم فارسی است، حتی اگر زبان مرورگر انگلیسی باشد. اگر خاموش باشد صفحهٔ خود Frappe دیده می‌شود.
 "Frosted-glass panels over a soft colour background in the desk, in light and dark mode. Users see it after reloading the page.",پنل‌های شیشه‌ای مات روی پس‌زمینهٔ رنگی ملایم در محیط کار، در حالت روشن و تیره. کاربران پس از بارگذاری دوبارهٔ صفحه آن را می‌بینند.
-Show Partner Logo on Loading Screen,نمایش لوگوی همکار در صفحه بارگذاری
-Shown next to the ERPNext logo while the desk loads,هنگام بارگذاری نرم‌افزار کنار لوگوی ERPNext نمایش داده می‌شود
+Show Partner Logo,نمایش لوگوی همکار
+"On the loading screen, the sign-in page, the apps screen and the employee app, with a link to the website",در صفحهٔ بارگذاری، ورود، اپ‌ها و پنل کارکنان، با پیوند به وب‌سایت
+Partner Website,وب‌سایت همکار
+"Opens when the logo is clicked, e.g. https://example.ir",با کلیک روی لوگو باز می‌شود؛ مانند https://example.ir
+Setup and support at {0},نصب و پشتیبانی در {0}
 Partner Logo,لوگوی همکار
-Leave empty to use the Green Lantern of Communications logo,برای استفاده از لوگوی فانوس سبز ارتباطات خالی بگذارید
+Leave empty to use the GreenLanCo logo,برای استفاده از لوگوی GreenLanCo خالی بگذارید
 Persian Name,نام فارسی
 Rename default warehouses to Persian,تغییر نام انبارهای پیش‌فرض به فارسی
 "Stores, Finished Goods, Work In Progress, Goods In Transit and All Warehouses",انبار اصلی، انبار محصول، کالای در جریان ساخت، کالای در راه و همه انبارها
