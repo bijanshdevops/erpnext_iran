@@ -19,6 +19,7 @@ ABBR = "FNS"
 ROLES = [
 	"Accounts User", "Accounts Manager", "Sales User", "Sales Manager", "Purchase User",
 	"Purchase Manager", "Stock User", "Stock Manager", "HR User", "HR Manager", "Report Manager",
+	"Projects User", "Projects Manager",
 ]  # fmt: skip
 
 
@@ -80,6 +81,7 @@ def setup(user, password, reset_hours=6):
 	_user(user, password)
 	_employee_app(user, jalali_year)
 	_shifts()
+	_project(user, jalali_year)
 	frappe.db.commit()
 
 
@@ -238,15 +240,18 @@ def _taxes(doctype, invoice):
 		invoice.extend("taxes", get_taxes_and_charges(template_doctype, template))
 
 
-def _invoice(doctype, party, days_ago, items, update_stock=1):
+def _invoice(doctype, party, days_ago, items, update_stock=1, project=None):
 	party_field = "customer" if doctype == "Sales Invoice" else "supplier"
 	warehouse = frappe.db.get_value("Warehouse", {"company": COMPANY, "is_group": 0}, "name", order_by="creation")
 	date = add_days(nowdate(), -days_ago)
 	invoice = frappe.get_doc({
 		"doctype": doctype, "company": COMPANY, party_field: party, "posting_date": date, "set_posting_time": 1,
 		"due_date": add_days(date, 30), "currency": "IRR", "conversion_rate": 1, "update_stock": update_stock,
-		"language": "fa",
-		"items": [{"item_code": code, "qty": qty, "rate": rate, "warehouse": warehouse} for code, qty, rate in items],
+		"language": "fa", "project": project,
+		"items": [
+			{"item_code": code, "qty": qty, "rate": rate, "warehouse": warehouse, "project": project}
+			for code, qty, rate in items
+		],
 	})  # fmt: skip
 	_taxes(doctype, invoice)
 	invoice.insert()
@@ -501,8 +506,107 @@ def _shifts():
 				}).insert().submit()  # fmt: skip
 
 
+PROJECT = "راه‌اندازی شبکهٔ شعبهٔ اصفهان"
+# subject, start and end in days from today, status, priority, progress, who does it
+PROJECT_TASKS = [
+	("بازدید و نقشهٔ کابل‌کشی", -72, -64, "Completed", "Medium", 100, 0),
+	("خرید تجهیزات شبکه", -62, -48, "Completed", "High", 100, 1),
+	("کابل‌کشی طبقهٔ اول", -46, -30, "Completed", "Medium", 100, 0),
+	("کابل‌کشی طبقهٔ دوم", -29, -12, "Completed", "Medium", 100, 0),
+	("نصب رک و سوییچ‌ها", -14, -3, "Working", "High", 60, 0),
+	("راه‌اندازی سرور فایل", -4, 6, "Working", "High", 30, 1),
+	("تنظیم فایروال و دسترسی‌ها", 5, 15, "Open", "Urgent", 0, None),
+	("آموزش کارکنان شعبه", 16, 26, "Open", "Medium", 0, 1),
+	("تحویل نهایی", 38, 40, "Open", "High", 0, None),
+]
+
+
+def _project(user, jalali_year):
+	"""A project in progress: tasks, hours, a purchase, an invoice and a budget over a few months."""
+	if frappe.db.exists("Project", {"project_name": PROJECT}):
+		return
+	today = getdate(nowdate())
+	year_start = jalali_year_range(jalali_year)[0]
+
+	def day(offset, booked=False):
+		date = getdate(add_days(today, offset))
+		return max(date, year_start) if booked else date  # the ledger has this fiscal year only
+
+	frappe.get_doc({"doctype": "Item", "item_code": "SRV-NETWORK", "item_name": "خدمات و تجهیزات شبکه",
+					"item_group": "خدمات", "stock_uom": "Nos", "is_stock_item": 0,
+					"ir_stuff_id": "2720000114559"}).insert()  # fmt: skip
+	project = frappe.get_doc({
+		"doctype": "Project", "project_name": PROJECT, "company": COMPANY, "status": "Open",
+		"customer": _party("Customer", "شرکت ساختمانی البرز"), "expected_start_date": day(-72),
+		"expected_end_date": day(40), "estimated_costing": 900_000_000, "percent_complete_method": "Task Progress",
+	}).insert()  # fmt: skip
+	tasks = {}
+	for subject, start, end, status, priority, progress, _who in PROJECT_TASKS:
+		task = frappe.get_doc({
+			"doctype": "Task", "subject": subject, "project": project.name, "company": COMPANY,
+			"exp_start_date": day(start), "exp_end_date": day(end), "priority": priority, "progress": progress,
+			"status": status, "completed_on": day(end) if status == "Completed" else None,
+			"is_milestone": subject == "تحویل نهایی", "expected_time": 40,
+		}).insert()  # fmt: skip
+		tasks[subject] = task.name
+
+	from frappe.desk.form.assign_to import add as assign
+
+	for subject in ("نصب رک و سوییچ‌ها", "راه‌اندازی سرور فایل", "آموزش کارکنان شعبه"):
+		assign({"doctype": "Task", "name": tasks[subject], "assign_to": [user], "description": subject})
+
+	activity = "نصب و راه‌اندازی"
+	frappe.get_doc({"doctype": "Activity Type", "activity_type": activity, "costing_rate": 1_800_000,
+					"billing_rate": 4_000_000}).insert()  # fmt: skip
+	workers = [
+		frappe.db.get_value("Employee", {"company": COMPANY, "first_name": name}) for name in ("امیر", "رضا", "علی")
+	]
+	workers = [worker for worker in workers if worker]
+	for subject, start, end, _status, _priority, progress, who in PROJECT_TASKS:
+		if who is None or not progress or not workers:
+			continue
+		last = min(day(end), today)
+		for index, date in enumerate((day(start, True), max(last, year_start))):
+			frappe.get_doc({
+				"doctype": "Timesheet", "company": COMPANY, "employee": workers[(who + index) % len(workers)],
+				"time_logs": [{
+					"activity_type": activity, "from_time": f"{date} 08:00:00", "hours": 8, "is_billable": 1,
+					"billing_hours": 8, "project": project.name, "task": tasks[subject],
+					"costing_rate": 1_800_000, "billing_rate": 4_000_000,
+				}],
+			}).insert().submit()  # fmt: skip
+
+	arya = _party("Supplier", "بازرگانی آریا")
+	for offset, rate in ((-52, 260_000_000), (-20, 140_000_000)):
+		_invoice("Purchase Invoice", arya, (today - day(offset, True)).days, [("SRV-NETWORK", 1, rate)], 0, project.name)
+	_invoice("Sales Invoice", project.customer, (today - day(-27, True)).days, [("SRV-NETWORK", 1, 620_000_000)], 0,
+			 project.name)  # fmt: skip
+	project.reload()
+	project.update_costing()  # what is billed, on the Overview tab
+	project.save()
+	_project_budget(project.name, str(jalali_year))
+
+
+def _project_budget(project, fiscal_year):
+	from erpnext.accounts.doctype.budget.budget import Budget
+
+	account = frappe.db.get_value(
+		"GL Entry", {"project": project, "voucher_type": "Purchase Invoice", "debit": [">", 0], "account": ["like", "5%"]},
+		"account",
+	)  # fmt: skip
+	if not account or not hasattr(Budget, "get_budget_periods"):  # version 15 has another kind of budget
+		return
+	frappe.get_doc({
+		"doctype": "Budget", "company": COMPANY, "budget_against": "Project", "project": project,
+		"account": account, "from_fiscal_year": fiscal_year, "to_fiscal_year": fiscal_year,
+		"budget_amount": 600_000_000, "distribution_frequency": "Monthly", "distribute_equally": 1,
+		"applicable_on_booking_actual_expenses": 1, "action_if_annual_budget_exceeded": "Ignore",
+		"action_if_accumulated_monthly_budget_exceeded": "Ignore",
+	}).insert().submit()  # fmt: skip
+
+
 # workspaces of modules this demo has no sample data for
-HIDDEN_MODULES = ["Manufacturing", "Quality Management", "Projects", "Support", "CRM", "Website",
+HIDDEN_MODULES = ["Manufacturing", "Quality Management", "Support", "CRM", "Website",
 				  "Integrations", "ERPNext Integrations"]  # fmt: skip
 
 

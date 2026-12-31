@@ -15,6 +15,7 @@ def boot_session(bootinfo):
 		"persian_digits_everywhere": settings.get("persian_digits_everywhere") or 0,
 		"glass_theme": settings.get("glass_theme") or 0,
 		"desk_look": settings.get("desk_look") or 0,
+		"jalali_report_periods": settings.get("jalali_report_periods") or 0,
 		"partner_html": partner_html(),
 	}
 

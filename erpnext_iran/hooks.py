@@ -43,6 +43,7 @@ before_request = [
 	"erpnext_iran.overrides.chart_periods.apply",
 	"erpnext_iran.overrides.trend_periods.apply",
 	"erpnext_iran.overrides.budget_periods.apply",
+	"erpnext_iran.overrides.project_periods.apply",
 	"erpnext_iran.overrides.amount_in_words.apply",
 	"erpnext_iran.overrides.login_page.use_site_language",
 ]
@@ -51,6 +52,7 @@ before_job = [
 	"erpnext_iran.overrides.chart_periods.apply",
 	"erpnext_iran.overrides.trend_periods.apply",
 	"erpnext_iran.overrides.budget_periods.apply",
+	"erpnext_iran.overrides.project_periods.apply",
 	"erpnext_iran.overrides.amount_in_words.apply",
 ]
 
