@@ -8318,6 +8318,8 @@ Total {0} Considered,کل {0} در نظر گرفته‌شده
 Total {0} Value,ارزش کل {0}
 "Total {0} of all items is zero, charges cannot be distributed on it.",مجموع {0} همه کالاها صفر است، هزینه‌ها را نمی‌توان بر آن تقسیم کرد.
 Total {0} of all items is zero. Set 'Distribute Charges Based On' to {1}.,مجموع {0} همه کالاها صفر است. «توزیع هزینه‌ها بر اساس» را روی {1} تنظیم کنید.
+Total(Amt),مجموع (مبلغ)
+Total(Qty),مجموع (مقدار)
 Total:,جمع:
 Track attendance and shifts,پیگیری حضور و غیاب و شیفت‌ها
 Track hiring against your plan,پیگیری استخدام در برابر برنامه
@@ -9025,6 +9027,7 @@ working days,روزهای کاری
 {0} is mandatory for a {1} Blanket Order,برای سفارش کلی {1}، {0} الزامی است
 {0} is mandatory in POS Settings,{0} در تنظیمات صندوق فروش الزامی است
 {0} is missing an opening {{ or a closing }}.,در {0} یک {{ آغاز یا }} پایان جا افتاده است.
+{0} is month to date,{0} تا امروز حساب شده است
 {0} is no longer open,{0} دیگر باز نیست
 "{0} is not a field of {1}, so it would be left blank.",{0} از فیلدهای {1} نیست و خالی می‌ماند.
 {0} is not a finished good serial / batch produced by {1},{0} شماره سریال / بچ کالای تمام‌شده‌ای نیست که توسط {1} تولید شده باشد

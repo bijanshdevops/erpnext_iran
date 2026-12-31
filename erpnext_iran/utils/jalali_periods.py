@@ -32,6 +32,12 @@ def jalali_periods(start, end, months):
 	return periods
 
 
+def period_ranges(start, end, months):
+	"""[(from_date, to_date)] of the whole Jalali months (1), seasons (3) or years (12) that hold
+	start..end; the last one is cut at `end`."""
+	return jalali_periods(period_around(start, months)[0], end, months)
+
+
 def split_at(periods, last_day):
 	"""Cut periods where a fiscal year ends inside them; last_day(date) is the end of date's year."""
 	result = []
@@ -75,6 +81,19 @@ def range_label(from_date, to_date):
 	if to_jalali(from_date)[:2] == to_jalali(to_date)[:2]:
 		return month_label(to_date)
 	return f"{month_label(from_date)} - {month_label(to_date)}"
+
+
+def month_span_label(from_date, to_date, with_year=True):
+	"""«آذر», «بهار» for a whole season, «فروردین - شهریور» for other spans; each with its year."""
+	(start_year, first, start_day), (end_year, last, _day) = to_jalali(from_date), to_jalali(to_date)
+	suffix = f" {end_year}" if with_year else ""
+	if (start_year, first) == (end_year, last):
+		return MONTH_NAMES[last - 1] + suffix
+	if start_year == end_year and first % 3 == 1 and last == first + 2 and start_day == 1:
+		return SEASON_NAMES[first // 3] + suffix
+	if with_year and start_year != end_year:
+		return range_label(from_date, to_date)
+	return f"{MONTH_NAMES[first - 1]} - {MONTH_NAMES[last - 1]}{suffix}"
 
 
 def year_label(from_date, to_date):

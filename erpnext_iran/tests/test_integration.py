@@ -1078,6 +1078,191 @@ class TestIranLocalization(FrappeTestCase):
 		self.addCleanup(frappe.db.set_single_value, "Iran Localization Settings", "jalali_report_periods", 1)
 		self.assertEqual(list(config("Monthly")[1].values()), [1, 2, 2, 0])  # December to March
 
+	def jalali_periods_off(self):
+		"""ERPNext's own periods, for the rest of the test."""
+		frappe.db.set_single_value("Iran Localization Settings", "jalali_report_periods", 0)
+		self.addCleanup(frappe.db.set_single_value, "Iran Localization Settings", "jalali_report_periods", 1)
+
+	def sales_on(self, customer, amounts):
+		"""A submitted invoice for each date."""
+		if not frappe.db.exists("Customer", customer):
+			frappe.get_doc(
+				{"doctype": "Customer", "customer_name": customer, "customer_type": "Individual",
+				 "customer_group": CUSTOMER_GROUP}
+			).insert()  # fmt: skip
+		if not frappe.db.exists("Item", "IR-TREND-ITEM"):
+			frappe.get_doc(
+				{"doctype": "Item", "item_code": "IR-TREND-ITEM", "item_name": "خدمات روند",
+				 "item_group": ITEM_GROUP, "stock_uom": "Nos", "is_stock_item": 0}
+			).insert()  # fmt: skip
+		for date, amount in amounts.items():
+			invoice = frappe.get_doc(
+				{
+					"doctype": "Sales Invoice",
+					"company": COMPANY,
+					"customer": customer,
+					"set_posting_time": 1,
+					"posting_date": date,
+					"due_date": date,
+					"items": [{"item_code": "IR-TREND-ITEM", "qty": 1, "rate": amount}],
+				}
+			)
+			invoice.insert()
+			invoice.submit()
+
+	def test_trend_reports_by_jalali_month(self):
+		from erpnext_iran.overrides import trend_periods
+
+		trend_periods.apply()
+		customer = "مشتری روند"
+		# 30 Azar | 1 Dey, 30 Dey 1405: December and January would mix them
+		self.sales_on(customer, {"2026-12-21": 1000, "2026-12-22": 200, "2027-01-20": 30})
+		dates = {"from_date": "2026-12-01", "to_date": "2027-01-31"}
+
+		from erpnext.accounts.report.sales_invoice_trends import sales_invoice_trends
+
+		trends = frappe._dict(company=COMPANY, fiscal_year="1405", period="Monthly", based_on="Customer")
+
+		def trend_row(filters):
+			columns, data = sales_invoice_trends.execute(filters)[:2]
+			row = next(row for row in data if row[0] == customer)
+			labels = [c["label"] if isinstance(c, dict) else c.split(":")[0] for c in columns]
+			return {label: value for label, value in zip(labels, row, strict=True) if value}
+
+		amount = f"({_('Amt')})"
+		row = trend_row(trends)
+		self.assertEqual((row[f"آذر {amount}"], row[f"دی {amount}"]), (1000, 230))
+		self.assertEqual(row[_("Total(Amt)")], 1230)
+		row = trend_row(frappe._dict(trends, period="Quarterly"))
+		self.assertEqual((row[f"پاییز {amount}"], row[f"زمستان {amount}"]), (1000, 230))
+		self.assertIn(f"مهر - اسفند {amount}", trend_row(frappe._dict(trends, period="Half-Yearly")))
+
+		from erpnext.selling.report.sales_analytics import sales_analytics
+
+		filters = frappe._dict(
+			tree_type="Customer", doc_type="Sales Invoice", value_quantity="Value", range="Monthly",
+			company=COMPANY, **dates,
+		)  # fmt: skip
+
+		def analytics_row(**changed):
+			columns, data = sales_analytics.execute(frappe._dict(filters, **changed))[:2]
+			row = next(row for row in data if row["entity"] == customer)
+			return {column["label"]: row.get(column["fieldname"]) for column in columns[2:]}
+
+		total = _("Total")
+		self.assertEqual(
+			analytics_row(), {"آذر 1405": 1000, "دی 1405": 230, "بهمن 1405": 0, total: 1230}
+		)
+		self.assertEqual(
+			analytics_row(range="Quarterly"), {"پاییز 1405": 1000, "زمستان 1405": 230, total: 1230}
+		)
+		self.assertGreater(len(analytics_row(range="Weekly")), 8)
+
+		from erpnext.selling.report.customer_acquisition_and_loyalty import (
+			customer_acquisition_and_loyalty as acquisition,
+		)
+
+		rows = acquisition.execute(frappe._dict(view_type="Monthly", company=COMPANY, **dates))[1]
+		months = {(row["year"], row["month"]): row for row in rows}
+		self.assertEqual(list(months), [("1405", "آذر"), ("1405", "دی"), ("1405", "بهمن")])
+		self.assertGreaterEqual(months["1405", "آذر"]["new_customers"], 1)
+		# two invoices in Dey, one returning customer (December and January would count two)
+		self.assertGreaterEqual(months["1405", "دی"]["repeat_customers"], 1)
+		self.assertGreaterEqual(months["1405", "دی"]["repeat_customer_revenue"], 230)
+
+		self.jalali_periods_off()
+		self.assertNotIn(f"آذر {amount}", trend_row(trends))
+		self.assertEqual(list(analytics_row().values()), [1200, 30, 1230])
+		self.assertEqual(
+			len(acquisition.execute(frappe._dict(view_type="Monthly", company=COMPANY, **dates))[1]), 2
+		)
+
+	def test_stock_and_issue_analytics_by_jalali_month(self):
+		from erpnext.manufacturing.report.production_analytics import production_analytics
+		from erpnext.stock.report.stock_analytics import stock_analytics
+		from erpnext.support.report.issue_analytics import issue_analytics
+
+		from erpnext_iran.overrides import trend_periods
+
+		trend_periods.apply()
+		filters = frappe._dict(
+			company=COMPANY, range="Monthly", from_date="2026-12-01", to_date="2027-01-31",
+			value_quantity="Quantity", based_on="Customer",
+		)  # fmt: skip
+		for report in (stock_analytics, production_analytics, issue_analytics):
+			labels = [column["label"] for column in report.execute(frappe._dict(filters))[0]]
+			months = [label for label in labels if label.endswith("1405")]
+			self.assertEqual(months, ["آذر 1405", "دی 1405", "بهمن 1405"], report.__name__)
+		self.jalali_periods_off()
+		labels = [column["label"] for column in stock_analytics.execute(frappe._dict(filters))[0]]
+		self.assertFalse([label for label in labels if label.endswith("1405")])
+
+	def test_sales_pipeline_by_jalali_month(self):
+		from erpnext.crm.report.sales_pipeline_analytics import sales_pipeline_analytics
+
+		from erpnext_iran.overrides import trend_periods
+
+		trend_periods.apply()
+		stage = frappe.get_doc({"doctype": "Sales Stage", "stage_name": frappe.generate_hash(length=8)}).insert()
+		customer = frappe.get_doc(
+			{"doctype": "Customer", "customer_name": "مشتری فرصت", "customer_type": "Individual",
+			 "customer_group": CUSTOMER_GROUP}
+		).insert()  # fmt: skip
+		for date, amount in {"2026-12-21": 1000, "2026-12-22": 200, "2027-01-20": 30}.items():
+			frappe.get_doc(
+				{"doctype": "Opportunity", "opportunity_from": "Customer", "party_name": customer.name,
+				 "company": COMPANY, "currency": "IRR", "conversion_rate": 1, "opportunity_amount": amount,
+				 "expected_closing": date, "sales_stage": stage.name}
+			).insert()  # fmt: skip
+
+		def row(based_on, period):
+			filters = frappe._dict(
+				pipeline_by="Sales Stage", based_on=based_on, range=period, company=COMPANY,
+				from_date="2026-12-01", to_date="2027-01-31",
+			)  # fmt: skip
+			columns, data, _message, chart = sales_pipeline_analytics.execute(filters)
+			found = next(row for row in data if row["sales_stage"] == stage.name)
+			self.assertEqual(chart["data"]["labels"], [column["label"] for column in columns[1:]])
+			return {column["label"]: found.get(column["fieldname"], 0) for column in columns[1:]}
+
+		self.assertEqual(row("Number", "Monthly"), {"آذر 1405": 1, "دی 1405": 2, "بهمن 1405": 0})
+		self.assertEqual(row("Amount", "Monthly"), {"آذر 1405": 1000, "دی 1405": 230, "بهمن 1405": 0})
+		self.assertEqual(row("Amount", "Quarterly"), {"پاییز 1405": 1000, "زمستان 1405": 230})
+		self.jalali_periods_off()
+		self.assertEqual(list(row("Amount", "Monthly").values()), [1200, 30])
+
+	def test_customer_overview_by_jalali_month(self):
+		try:
+			from erpnext.buying.doctype.supplier import supplier_overview
+			from erpnext.selling.doctype.customer import customer_overview
+		except ImportError:
+			self.skipTest("ERPNext 15 has no overview")
+
+		from erpnext_iran.overrides import trend_periods
+
+		trend_periods.apply()
+		customer = "مشتری نمای کلی"
+		self.sales_on(customer, {"2026-12-21": 1000, "2026-12-22": 200, "2027-01-20": 30})
+
+		def points():
+			args = [getdate(date) for date in ("2026-11-22", "2027-01-20", "2027-01-20")]
+			trend = customer_overview.trend(customer, COMPANY, *args, True)
+			return trend, {str(point["month"]): point["value"] for point in trend["points"]}
+
+		trend, months = points()
+		self.assertEqual(months, {"2026-11-22": 1000, "2026-12-22": 230})  # 1 Azar, 1 Dey
+		self.assertEqual(frappe.parse_json(frappe.as_json(trend))["points"][1]["month"], "2026-12-22")
+		self.assertEqual((trend["average"], trend["has_mtd"]), (1000, True))
+		trend = supplier_overview.trend("-", COMPANY, getdate("2026-11-22"), getdate("2027-01-20"), True)
+		self.assertEqual([str(p["month"]) for p in trend["points"]], ["2026-11-22", "2026-12-22"])
+
+		as_of = getdate("2027-01-20")  # 30 Dey 1405
+		for module in (customer_overview, supplier_overview):
+			self.assertEqual(module.resolve_period("This Quarter", COMPANY, as_of)[0], getdate("2026-12-22"))
+			self.assertEqual(module.resolve_period("Last 12 Months", COMPANY, as_of)[0], getdate("2026-01-21"))
+		self.jalali_periods_off()
+		self.assertEqual(points()[1], {"2026-11-01": 0, "2026-12-01": 1200, "2027-01-01": 30})
+
 	def test_employee_app_page_gets_our_files(self):
 		from types import SimpleNamespace
 

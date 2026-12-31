@@ -341,6 +341,15 @@ html.ir-desk {
 		background: transparent;
 		border-bottom: 1px solid var(--ir-line);
 	}
+	// Windows draws a grey scroll bar under the tabs; they still scroll by touch, wheel and Tab
+	.form-tabs {
+		overflow: auto hidden;
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+	}
 	.form-tabs .nav-item .nav-link {
 		background: transparent;
 		font-size: 14px;

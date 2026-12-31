@@ -76,6 +76,41 @@
 			const day = (j) => `${j.jd} ${J.MONTH_NAMES[j.jm - 1]}`;
 			return `${day(from)}${from.jy === to.jy ? "" : ` ${from.jy}`} تا ${day(to)} ${to.jy}`;
 		};
+
+		// The server sends the first day of each month. It is the first of a Jalali month when the
+		// amounts are grouped by Jalali month («Jalali Periods in Reports»).
+		const trendConfig = Overview.prototype.trend_config;
+		Overview.prototype.trend_config = function (spec) {
+			const config = trendConfig.apply(this, arguments);
+			const days = (config.data || []).map((point) => point.month && J.fromISO(point.month));
+			if (!days.length || !days.every((day) => day && day.jd === 1)) return config;
+			const years = new Set(days.map((day) => day.jy)).size > 1;
+			const label = (day) => `${J.MONTH_NAMES[day.jm - 1]}${years ? ` ${day.jy}` : ""}`;
+			config.data = config.data.map((point, i) => ({ ...point, month: label(days[i]) }));
+			return config;
+		};
+
+		// Single days and months in the notes: «آذر», «12 دی»
+		const jalaliFormat = function (format) {
+			if (!["MMM", "D MMM"].includes(format) || !this.isValid()) return gregorianFormat.apply(this, arguments);
+			const day = J.fromISO(gregorianFormat.call(this.clone().locale("en"), "YYYY-MM-DD"));
+			return `${format === "MMM" ? "" : `${day.jd} `}${J.MONTH_NAMES[day.jm - 1]}`;
+		};
+		const gregorianFormat = moment.fn.format;
+		for (const method of ["render_trend", "render_pipeline"]) {
+			const original = Overview.prototype[method];
+			if (!original) continue;
+			Overview.prototype[method] = function () {
+				const mode = ((frappe.boot.erpnext_iran || {}).jalali_display) || "Off";
+				if (mode === "Off") return original.apply(this, arguments);
+				moment.fn.format = jalaliFormat;
+				try {
+					return original.apply(this, arguments);
+				} finally {
+					moment.fn.format = gregorianFormat;
+				}
+			};
+		}
 	});
 
 	// The charts of version 16 are drawn in a shadow root with their own font, which has no Persian
@@ -85,7 +120,10 @@
 		const root = attachShadow.apply(this, arguments);
 		if (this.classList.contains("frappe-island")) {
 			const style = document.createElement("style");
-			style.textContent = "*, text { font-family: var(--font-stack) !important; } .truncate { line-height: 1.7; }";
+			style.textContent = `*, text { font-family: var(--font-stack) !important; } .truncate { line-height: 1.7; }
+				/* "No data to show" is written into the chart, not translated */
+				span.text-p-sm.text-ink-gray-5:only-child { font-size: 0; }
+				span.text-p-sm.text-ink-gray-5:only-child::after { content: "داده‌ای برای نمایش نیست"; font-size: 14px; }`;
 			root.appendChild(style);
 		}
 		return root;

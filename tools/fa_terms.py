@@ -120,6 +120,9 @@ def consistent(english, persian, app="erpnext"):
 
 # Labels whose official translation is wrong, or names the thing with another word than its neighbours
 LABELS = {
+	"Total(Qty)": "مجموع (مقدار)",
+	"Total(Amt)": "مجموع (مبلغ)",
+	"{0} is month to date": "{0} تا امروز حساب شده است",
 	"Submit": "ثبت نهایی",
 	"POS": "صندوق فروش",
 	"Is created using POS": "با صندوق فروش ساخته شده",
