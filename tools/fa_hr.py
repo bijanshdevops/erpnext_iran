@@ -10,6 +10,7 @@ HR = {
 	"Month View": "نمای ماهانه",
 	"Frappe HR": "منابع انسانی",
 	"Switch to Desk": "رفتن به میز کار",
+	"No results found": "موردی پیدا نشد",  # version 15 has none
 	"Select option": "انتخاب کنید",
 	"Search Employee": "جستجوی کارمند",
 	"Schedule Settings": "تنظیمات تکرار",
