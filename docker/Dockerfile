@@ -26,6 +26,8 @@ RUN bash -lc '\
 	bench build --app erpnext_iran; \
 	rm -rf ~/.cache/yarn apps/hrms/frontend/node_modules apps/hrms/roster/node_modules'
 
-LABEL org.opencontainers.image.source="https://github.com/bijanshdevops/erpnext_iran" \
+LABEL org.opencontainers.image.title="GreenLanCo ERP" \
+	org.opencontainers.image.vendor="GreenLanCo" \
+	org.opencontainers.image.source="https://github.com/bijanshdevops/erpnext_iran" \
 	org.opencontainers.image.description="ERPNext with Frappe HR and erpnext_iran (Iranian localization)" \
 	org.opencontainers.image.licenses="GPL-3.0"

@@ -13,6 +13,7 @@ from erpnext_iran.utils.jalali import jalali_year_range, to_jalali
 from erpnext_iran.utils.persian import to_persian_digits
 from erpnext_iran.utils.validators import is_valid_legal_national_id, is_valid_national_code
 
+APP_TITLE = "GreenLanCo ERP"
 COMPANY = "شرکت نمونه فانوس"
 ABBR = "FNS"
 ROLES = [
@@ -99,9 +100,9 @@ def _setup_wizard(jalali_year):
 
 def _site_settings(user, password, reset_hours):
 	frappe.db.set_single_value("System Settings", "language", "fa")
-	frappe.db.set_single_value("System Settings", "app_name", "ERPNext Iran")
+	frappe.db.set_single_value("System Settings", "app_name", APP_TITLE)
 	frappe.db.set_single_value("System Settings", "login_with_email_link", 0)  # emails are muted
-	frappe.db.set_single_value("Website Settings", "app_name", "ERPNext Iran")  # "Login to ..." on the login page
+	frappe.db.set_single_value("Website Settings", "app_name", APP_TITLE)  # "Login to ..." on the login page
 	frappe.db.set_single_value("Website Settings", "disable_signup", 1)
 	set_login_notice(user, password, reset_hours)
 	settings = frappe.get_doc("Iran Localization Settings")
@@ -111,10 +112,10 @@ def _site_settings(user, password, reset_hours):
 	if frappe.get_meta("System Settings").has_field("enable_mcp"):  # Frappe 16, where it is on by default
 		frappe.db.set_single_value("System Settings", "enable_mcp", 0)  # the demo's login is public
 	frappe.get_doc({
-		"doctype": "Note", "title": "به دموی ERPNext Iran خوش آمدید", "public": 1, "notify_on_login": 1,
+		"doctype": "Note", "title": "به دموی " + APP_TITLE + " خوش آمدید", "public": 1, "notify_on_login": 1,
 		"notify_on_every_login": 1,
 		"content": (
-			"<p>این یک نمونهٔ آزمایشی از <b>ERPNext Iran</b> است: تقویم شمسی، کدینگ حساب‌های ایرانی، "
+			"<p>این یک نمونهٔ آزمایشی از <b>" + APP_TITLE + "</b>، سازگار با ERPNext، است: تقویم شمسی، کدینگ حساب‌های ایرانی، "
 			"ارزش افزوده، چک صیادی، دفاتر قانونی و حقوق و دستمزد با داده‌های فرضی «" + COMPANY + "».</p>"
 			f"<p>هر تغییری بدهید، هر {reset_hours} ساعت همه‌چیز به حالت اول برمی‌گردد. ارسال ایمیل و ارسال به "
 			"سامانهٔ مؤدیان در این دمو خاموش است.</p>"

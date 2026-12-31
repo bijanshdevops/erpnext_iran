@@ -1,7 +1,7 @@
 [project]
 name = "erpnext_iran"
 authors = [
-    { name = "ERPNext Iran Contributors" }
+    { name = "GreenLanCo فانوس سبز ارتباطات", email = "support@greenlanco.ir" }
 ]
 description = "Iranian localization for ERPNext: Jalali calendar, Iranian validators, chart of accounts, VAT, official invoice and Moadian (Tax Organization) e-invoicing"
 requires-python = ">=3.10"

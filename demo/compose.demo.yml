@@ -1,4 +1,4 @@
-# Public demo of ERPNext Iran (erp.greenlanco.ir): ERPNext + Frappe HR + erpnext_iran with sample
+# Public demo of GreenLanCo ERP (erp.greenlanco.ir): ERPNext + Frappe HR + erpnext_iran with sample
 # data, a guest user, and a reset to the first state every RESET_HOURS. See demo/README.md.
 #
 #   cp demo/demo.env.example demo/demo.env && nano demo/demo.env
