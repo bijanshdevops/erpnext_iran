@@ -1677,6 +1677,35 @@ class TestIranLocalization(FrappeTestCase):
 		).insert()  # fmt: skip
 		self.assertEqual(high.ir_insurable_wage, 7 * 5_541_850 * 30)
 
+	def test_app_title(self):
+		"""The app's new name reaches the sidebar and, on upgraded sites, the desktop icon."""
+		from erpnext_iran.boot import MODULE, boot_session
+		from erpnext_iran.patches.rename_app_icon import execute
+
+		title = frappe.get_hooks("app_title", app_name="erpnext_iran")[0]
+		self.assertEqual(title, "GreenLanCo ERP")
+		bootinfo = frappe._dict(module_sidebars={MODULE: {"label": MODULE}, "Selling": {"label": "Selling"}})
+		boot_session(bootinfo)
+		self.assertEqual(bootinfo.module_sidebars[MODULE]["label"], title)
+		self.assertEqual(bootinfo.module_sidebars["Selling"]["label"], "Selling")
+		bootinfo = frappe._dict(module_sidebars={MODULE: {"label": "Accounts of Iran"}})
+		boot_session(bootinfo)
+		self.assertEqual(bootinfo.module_sidebars[MODULE]["label"], "Accounts of Iran")
+		boot_session(frappe._dict())  # Frappe 15 has no sidebars
+
+		if frappe.__version__.startswith("15."):
+			execute()
+			return
+		frappe.db.delete("Desktop Icon", {"name": ["in", [MODULE, title]]})
+		frappe.get_doc({
+			"doctype": "Desktop Icon", "label": MODULE, "icon_type": "App", "link_type": "External",
+			"app": "erpnext_iran", "link": "/desk/ir-cheque",
+		}).insert(ignore_permissions=True)  # fmt: skip
+		execute()
+		execute()  # nothing left to do
+		self.assertFalse(frappe.db.exists("Desktop Icon", MODULE))
+		self.assertEqual(frappe.db.get_value("Desktop Icon", title, ["label", "app"]), (title, "erpnext_iran"))
+
 
 def read_dbf(data):
 	"""Records of a dBASE III file as {field: stripped text} (Persian fields stay Iran System bytes)."""

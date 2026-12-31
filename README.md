@@ -1,6 +1,8 @@
-# ERPNext Iran — بومی‌سازی ERPNext برای کسب‌وکارهای ایرانی
+# GreenLanCo ERP — بومی‌سازی ایرانی، سازگار با ERPNext
 
 [![CI](https://github.com/bijanshdevops/erpnext_iran/actions/workflows/ci.yml/badge.svg)](https://github.com/bijanshdevops/erpnext_iran/actions/workflows/ci.yml)
+
+ساختهٔ [GreenLanCo فانوس سبز ارتباطات](https://greenlanco.ir). دموی زنده: [erp.greenlanco.ir](https://erp.greenlanco.ir). نام پیشین این پروژه «ERPNext Iran» بود؛ نام فنی اپ همچنان `erpnext_iran` است.
 
 یک اپ Frappe که کنار ERPNext نصب می‌شود (بدون فورک و تغییر در کد ERPNext)، تا ارتقای نسخه‌های ERPNext بدون دردسر باقی بماند.
 سازگار با ERPNext / Frappe نسخه‌های ۱۵ و ۱۶؛ CI همه تست‌ها را روی هر دو نسخه اجرا می‌کند.
@@ -135,6 +137,16 @@ ERPNEXT_VERSION=version-16 bash .github/ci/integration.sh
 
 پوشه `test-env/` (کنار این مخزن) یک `docker-compose.yml` برای ساخت سریع سایت آزمایشی ERPNext v15 دارد. پس از ویرایش `ir_official_invoice.html` دستور `python tools/build_print_format.py` را اجرا کنید.
 
-## مجوز
+## نصب و پشتیبانی
 
-[GPL-3.0](LICENSE) یا هر نسخهٔ بعدی آن، همانند ERPNext. متن کامل در فایل `LICENSE` و اعلان کوتاه آن در `license.txt` آمده است.
+کد رایگان است. برای نصب، راه‌اندازی، میزبانی، آموزش و سفارشی‌سازی با GreenLanCo فانوس سبز ارتباطات تماس بگیرید: [greenlanco.ir](https://greenlanco.ir)، support@greenlanco.ir
+
+## مجوز و نام
+
+© ۲۰۲۶ GreenLanCo فانوس سبز ارتباطات و مشارکت‌کنندگان.
+
+- **کد:** [GPL-3.0](LICENSE) یا هر نسخهٔ بعدی آن، همانند ERPNext. می‌توانید آن را استفاده کنید، تغییر دهید و بفروشید. اگر آن را (با تغییر یا بدون تغییر) به دیگری می‌دهید، کد را با همین مجوز بدهید، اعلان صاحب اثر را نگه دارید و تغییرهای خود را مشخص کنید.
+- **نام و نشان:** مجوز کد، اجازهٔ استفاده از نام و نشان GreenLanCo نیست. نسخهٔ تغییریافته باید نام خودش را داشته باشد؛ گفتن اینکه بر پایهٔ این پروژه است مانعی ندارد.
+- **ERPNext و Frappe** نشان تجاری Frappe Technologies هستند. این پروژه مستقل است و آن شرکت سازنده، حامی یا تأییدکنندهٔ آن نیست.
+
+متن کامل مجوز در `LICENSE` و اعلان صاحب اثر در `license.txt` است.

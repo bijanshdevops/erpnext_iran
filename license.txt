@@ -1,5 +1,5 @@
-ERPNext Iran - Iranian localization for ERPNext
-Copyright (C) 2026 ERPNext Iran Contributors
+GreenLanCo ERP (erpnext_iran) - Iranian localization, compatible with ERPNext
+Copyright (C) 2026 GreenLanCo فانوس سبز ارتباطات (https://greenlanco.ir) and contributors
 
 This program is free software: you can redistribute it and/or modify it under the terms of
 the GNU General Public License as published by the Free Software Foundation, either version 3
@@ -8,3 +8,11 @@ of the License, or (at your option) any later version.
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
 without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 See the GNU General Public License for more details: <https://www.gnu.org/licenses/>.
+
+Names and logos: the license covers the source code. It gives no permission to use the name or
+logo of GreenLanCo (GPL version 3, section 7(e)), except to say truthfully where the code comes
+from. A changed version that you give to others must be marked as changed (section 5(a)) and
+should carry a name of its own.
+
+ERPNext and Frappe are trademarks of Frappe Technologies. This project is independent: it is not
+made, sponsored or endorsed by them.

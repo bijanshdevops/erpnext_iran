@@ -3,7 +3,7 @@ name: iran-accounting
 description: Iranian accounting on this site. Use for questions about سامانه مودیان (Moadian e-invoices), چک (cheques), ارزش افزوده (VAT), بیمه و مالیات حقوق (payroll insurance and tax), or any date or period given in the Persian calendar, such as ماه گذشته, فصل پاییز or مهر ۱۴۰۵.
 ---
 
-This site keeps Iranian accounts with the ERPNext Iran app. Five read-only functions answer the
+This site keeps Iranian accounts with the GreenLanCo ERP app. Five read-only functions answer the
 common questions. Call them with `call_api`; they run without approval and follow the user's
 permissions. Every argument is optional.
 

@@ -1,4 +1,4 @@
-# دموی عمومی ERPNext Iran
+# دموی عمومی GreenLanCo ERP
 
 دموی زندهٔ این اپ روی `erp.greenlanco.ir`: ERPNext 16، Frappe HR و erpnext_iran از روی image آمادهٔ
 `ghcr.io/bijanshdevops/erpnext_iran`، با شرکت و اسناد نمونه و یک کاربر مهمان.

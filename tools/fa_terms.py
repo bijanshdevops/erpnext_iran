@@ -452,6 +452,7 @@ LABELS = {
 	"Standard Profit and Loss (IFRS)": "صورت سود و زیان استاندارد (IFRS)",
 	"Horizontal Balance Sheet (Columnar)": "ترازنامهٔ افقی (ستونی)",
 	"Horizontal Profit and Loss (Columnar)": "سود و زیان افقی (ستونی)",
+	"ERPNext Iran": "GreenLanCo ERP",  # the module, which keeps its old name
 	"Financial Ratios Analysis": "تحلیل نسبت‌های مالی",
 }
 for _n in range(1, 11):

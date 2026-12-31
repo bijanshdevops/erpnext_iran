@@ -8,3 +8,4 @@ erpnext_iran.patches.enable_employee_app_look
 erpnext_iran.patches.enable_login_page_look
 erpnext_iran.patches.enable_desk_look
 erpnext_iran.patches.set_moadian_api_url
+erpnext_iran.patches.rename_app_icon

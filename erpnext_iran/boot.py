@@ -4,10 +4,12 @@ from erpnext_iran.utils.settings import get_settings
 
 DEFAULT_PARTNER_LOGO = "/assets/erpnext_iran/images/greenlanco-logo.png"
 DEFAULT_PARTNER_NAME = "فانوس سبز ارتباطات"
+MODULE = "ERPNext Iran"
 
 
 def boot_session(bootinfo):
 	settings = get_settings()
+	_name_sidebar(bootinfo)
 	bootinfo.erpnext_iran = {
 		"jalali_display": settings.get("jalali_display") or "Off",
 		"persian_digits": settings.get("persian_digits") or 0,
@@ -15,6 +17,15 @@ def boot_session(bootinfo):
 		"glass_theme": settings.get("glass_theme") or 0,
 		"desk_look": settings.get("desk_look") or 0,
 	}
+
+
+def _name_sidebar(bootinfo):
+	"""Head this app's sidebar (Frappe 16) with the app's title. The module keeps its old name:
+	saved records and other apps refer to it.
+	"""
+	sidebar = (bootinfo.get("module_sidebars") or {}).get(MODULE)
+	if sidebar and sidebar.get("label") in (None, MODULE):  # else the site chose a title itself
+		sidebar["label"] = frappe.get_hooks("app_title", app_name="erpnext_iran")[0]
 
 
 def update_website_context(context):

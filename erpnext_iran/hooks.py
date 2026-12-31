@@ -1,10 +1,10 @@
 import frappe
 
 app_name = "erpnext_iran"
-app_title = "ERPNext Iran"
-app_publisher = "ERPNext Iran Contributors"
-app_description = "Iranian localization for ERPNext"
-app_email = "info@example.com"
+app_title = "GreenLanCo ERP"
+app_publisher = "GreenLanCo فانوس سبز ارتباطات"
+app_description = "Iranian localization, compatible with ERPNext"
+app_email = "support@greenlanco.ir"
 app_license = "GPL-3.0"
 required_apps = ["erpnext"]
 
@@ -14,7 +14,7 @@ add_to_apps_screen = [
 	{
 		"name": "erpnext_iran",
 		"logo": "/assets/erpnext_iran/images/app-icon.svg",
-		"title": "ERPNext Iran",
+		"title": app_title,
 		"route": ("/app" if frappe.__version__.startswith("15.") else "/desk") + "/ir-cheque",
 		"has_permission": "erpnext_iran.boot.check_app_permission",
 	}
