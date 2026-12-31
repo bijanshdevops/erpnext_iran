@@ -124,7 +124,7 @@ Warehouses: {0},انبارها: {0}
 Persian Digits Everywhere,اعداد فارسی در همه جا
 "Digits 0-9 are drawn as ۰-۹ in the desk, prints and PDFs. Display only: stored values, calculations, exports and typing stay as they are.",ارقام ۰ تا ۹ در محیط نرم‌افزار، چاپ و PDF به شکل فارسی نمایش داده می‌شوند. فقط نمایش تغییر می‌کند و مقادیر ذخیره‌شده، محاسبات، خروجی‌ها و تایپ همان‌طور می‌مانند.
 Jalali Periods in Reports,دوره‌های شمسی در گزارش‌ها
-"Monthly, quarterly and half-yearly columns of Profit and Loss, Balance Sheet, Cash Flow and other financial reports follow Jalali months (Farvardin, Ordibehesht, ...) instead of Gregorian months, and so do dashboard charts over time",ستون‌های ماهانه، فصلی و شش‌ماهه سود و زیان، ترازنامه، جریان وجوه نقد و سایر گزارش‌های مالی بر اساس ماه‌های شمسی (فروردین، اردیبهشت، ...) به جای ماه‌های میلادی تنظیم می‌شوند؛ نمودارهای زمانی داشبورد هم همین‌طور
+"Monthly, quarterly and half-yearly columns of Profit and Loss, Balance Sheet, Cash Flow and other financial reports follow Jalali months (Farvardin, Ordibehesht, ...) instead of Gregorian months, and so do trend and analytics reports, dashboard charts over time and the months of a new budget",ستون‌های ماهانه، فصلی و شش‌ماهه سود و زیان، ترازنامه، جریان وجوه نقد و سایر گزارش‌های مالی بر اساس ماه‌های شمسی (فروردین، اردیبهشت، ...) به جای ماه‌های میلادی تنظیم می‌شوند؛ گزارش‌های روند و تحلیل، نمودارهای زمانی داشبورد و ماه‌های بودجهٔ تازه هم همین‌طور
 IR VAT Return,گزارش فصلی مالیات بر ارزش افزوده
 Season,فصل
 Spring,بهار
@@ -2296,7 +2296,7 @@ BOM Update Tool,ابزار به‌روزرسانی فهرست مواد
 BOM Update Tool Log with job status maintained,سابقه ابزار به‌روزرسانی فهرست مواد همراه با وضعیت کار
 BOM Updation already in progress. Please wait until {0} is complete.,به‌روزرسانی فهرست مواد در حال انجام است. لطفاً صبر کنید تا {0} کامل شود.
 BOM Updation is queued and may take a few minutes. Check {0} for progress.,به‌روزرسانی فهرست مواد در صف است و ممکن است چند دقیقه طول بکشد. برای پیشرفت، {0} را بررسی کنید.
-BOM Variance Report,گزارش واریانس فهرست مواد
+BOM Variance Report,گزارش انحراف فهرست مواد
 BOM Website Item,کالای وب‌سایت فهرست مواد
 BOM Website Operation,عملیات وب سایت فهرست مواد
 BOM and Finished Good Quantity is mandatory for Disassembly,فهرست مواد و مقدار کالای تمام شده برای دمونتاژ اجباری است
@@ -5589,6 +5589,7 @@ Open Link ({0}),باز کردن پیوند ({0})
 Open Monthly Attendance Sheet,باز کردن کاربرگ ماهانه حضور و غیاب
 Open Payroll,باز کردن حقوق و دستمزد
 Open Performance,باز کردن کارایی
+Open Pipeline,موارد در جریان
 Open Projects,پروژه‌های باز
 Open Quantities,مقدارهای باز
 Open Recruitment,باز کردن استخدام
@@ -6992,7 +6993,7 @@ Sales Order {0} is not submitted,سفارش فروش {0} ثبت نشده است
 Sales Orders Count,تعداد سفارش‌های فروش
 Sales Partner Item,ردیف شریک فروش
 Sales Partner Target Variance Based On Item Group,انحراف از هدف شریک فروش بر اساس گروه کالا
-Sales Partner Target Variance based on Item Group,واریانس هدف شریک فروش بر اساس گروه کالا
+Sales Partner Target Variance based on Item Group,انحراف هدف شریک فروش بر اساس گروه کالا
 Sales Partners Commission,کمیسیون شرکای فروش
 Sales Payment Summary,خلاصه دریافت‌های فروش
 Sales Person,کارشناس فروش
@@ -7604,6 +7605,7 @@ Stock Ledger Entries of Cancelled Vouchers,ثبت‌های دفتر انبار �
 Stock Ledger Entries of the selected vouchers have been cancelled and reposting has been queued.,ثبت‌های دفتر انبار اسناد انتخاب‌شده لغو شدند و بازثبت در صف قرار گرفت.
 Stock Ledger Entry,ثبت دفتر انبار
 Stock Ledger Entry {0} does not belong to this item and warehouse,ردیف دفتر موجودی {0} به این کالا و انبار تعلق ندارد
+Stock Ledger Variance,انحراف دفتر موجودی
 Stock Ledger report contains every submitted stock transaction. You can use filter to narrow down ledger entries.,گزارش دفتر انبار همه تراکنش‌های ثبت‌شده انبار را دارد. با فیلترها می‌توانید ثبت‌ها را محدود کنید.
 Stock Projected Qty,مقدار پیش‌بینی‌شده موجودی
 Stock Qty,مقدار به واحد انبار
@@ -7960,6 +7962,7 @@ The cash or non-trade discount cannot be combined with the discount of {0}.,تخ
 "The chart could not be exported. Try again, or with fewer teams open.",خروجی چارت گرفته نشد. دوباره امتحان کنید یا تیم‌های کمتری را باز بگذارید.
 The client opens the login page of this site and asks you to allow access.,برنامه صفحهٔ ورود این سایت را باز می‌کند و از شما اجازهٔ دسترسی می‌خواهد.
 "The closing balance {0} of the Stock Asset accounts differs from the closing value {1} of the Stock Balance report by {2}, which is within the allowed {3}% tolerance. Submit the Period Closing Voucher with this difference?",ماندهٔ پایانی حساب‌های موجودی کالا ({0}) با ارزش پایانی گزارش موجودی انبار ({1}) به اندازهٔ {2} تفاوت دارد که در محدودهٔ مجاز {3}٪ است. سند اختتامیهٔ دوره با همین تفاوت ثبت شود؟
+The closing balance {0} of the Stock Asset accounts does not match the closing value {1} of the Stock Balance report as on {2}. Resolve the difference using the Stock Ledger Variance report before closing the period.,مانده پایانی {0} حساب‌های دارایی موجودی با ارزش پایانی {1} گزارش تراز موجودی در تاریخ {2} مطابقت ندارد. قبل از بستن دوره، اختلاف را با استفاده از گزارش انحراف دفتر موجودی برطرف کنید.
 The company {0} is not in the United States. IRS 1099 is only available for companies in the United States.,شرکت {0} در ایالات متحده نیست. IRS 1099 فقط برای شرکت‌های ایالات متحده است.
 The completed quantity {0} of an operation {1} cannot be greater than the manufactured quantity {2} of a previous operation {3}. Submit the manufacturing entry for the operation {3} first.,مقدار تکمیل‌شده {0} از عملیات {1} نمی‌تواند بزرگ‌تر از مقدار تولیدشده {2} از عملیات قبلی {3} باشد. ابتدا ورودی تولید عملیات {3} را ثبت کنید.
 The contents and weight of each package in a delivery.,محتوا و وزن هر بسته در یک تحویل.
@@ -8300,6 +8303,7 @@ Total Shift Days,کل روزهای شیفت
 Total Taxes and Charges,جمع مالیات و هزینه‌ها
 Total Taxes and Charges (Company Currency),جمع مالیات و هزینه‌ها (ارز شرکت)
 Total Value Difference (Incoming - Outgoing),مغایرت ارزش (ورودی - خروجی)
+Total Variance,انحراف کل
 Total Vendor Invoices Cost (Company Currency),جمع هزینهٔ فاکتورهای فروشنده (ارز شرکت)
 Total Website Users,کل کاربران وب‌سایت
 Total Weight,وزن کل
@@ -8529,6 +8533,8 @@ Value {0} for Attribute {1} must be a number for Item {2},مقدار {0} ویژ�
 "Values, comma separated",مقدارها، جداشده با کاما
 Vara,وارا
 Variable Based On Taxable Salary,متغیر بر اساس حقوق مشمول مالیات
+Variance,انحراف
+Variance ({}),انحراف ({})
 Variant BOM,فهرست مواد گونه
 Variant Based On,گونه بر اساس
 Variant Item,کالای گونه
@@ -8930,6 +8936,7 @@ up to,تا
 up to ,تا 
 updated delivered quantity for item {0} to {1},تعداد تحویل داده شده برای کالای {0} به {1} به‌روزرسانی شد
 updated {0},{0} را به‌روز کرد
+variance,انحراف
 via BOM Update Tool,از طریق ابزار به‌روزرسانی فهرست مواد
 visible_types entries must be strings or {type: [fields]} maps,ورودی‌های visible_types باید رشته یا نگاشت {type: [fields]} باشند
 visible_types fields for {0} must be a list,فیلدهای visible_types برای {0} باید فهرست باشند

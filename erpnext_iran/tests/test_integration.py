@@ -1263,6 +1263,129 @@ class TestIranLocalization(FrappeTestCase):
 		self.jalali_periods_off()
 		self.assertEqual(points()[1], {"2026-11-01": 0, "2026-12-01": 1200, "2027-01-01": 30})
 
+	def test_budget_by_jalali_month(self):
+		from erpnext.accounts.doctype.budget import budget as budgets
+		from erpnext.accounts.report.budget_variance_report import budget_variance_report
+
+		if not hasattr(budgets.Budget, "get_budget_periods"):
+			return  # ERPNext 15 has no rows in a budget; CI takes a skipped test for a failure
+
+		from erpnext_iran.overrides import budget_periods, trend_periods
+
+		trend_periods.apply()
+		budget_periods.apply()
+		self.addCleanup(setattr, frappe.local, "lang", frappe.local.lang)
+		cost_center = frappe.get_cached_value("Company", COMPANY, "cost_center")
+		cash = get_account(COMPANY, "110101")
+		account = frappe.get_doc(
+			{"doctype": "Account", "account_name": "هزینهٔ آزمون بودجه", "company": COMPANY,
+			 "parent_account": frappe.db.get_value(
+				"Account", {"company": COMPANY, "root_type": "Expense", "is_group": 1, "parent_account": ["is", "set"]}
+			 )}
+		).insert().name  # fmt: skip
+
+		def new_budget(frequency="Monthly"):
+			budget = frappe.get_doc(
+				{
+					"doctype": "Budget",
+					"company": COMPANY,
+					"budget_against": "Cost Center",
+					"cost_center": cost_center,
+					"account": account,
+					"from_fiscal_year": "1405",
+					"to_fiscal_year": "1405",
+					"budget_amount": 1200,
+					"distribution_frequency": frequency,
+					"distribute_equally": 1,
+					"applicable_on_booking_actual_expenses": 1,
+					"action_if_annual_budget_exceeded": "Stop",
+					"action_if_accumulated_monthly_budget_exceeded": "Stop",
+				}
+			)
+			budget.insert()
+			budget.submit()
+			return budget
+
+		def spend(date, amount):
+			entry = frappe.get_doc(
+				{
+					"doctype": "Journal Entry",
+					"company": COMPANY,
+					"posting_date": date,
+					"accounts": [
+						{"account": account, "cost_center": cost_center, "debit_in_account_currency": amount},
+						{"account": cash, "credit_in_account_currency": amount},
+					],
+				}
+			)
+			entry.insert()
+			entry.submit()
+
+		def refused(date, amount):
+			frappe.db.savepoint("before_expense")
+			with self.assertRaises(budgets.BudgetError):
+				spend(date, amount)
+			frappe.db.rollback(save_point="before_expense")
+
+		def report(period="Monthly"):
+			filters = frappe._dict(
+				company=COMPANY, from_fiscal_year="1405", to_fiscal_year="1405", period=period,
+				budget_against="Cost Center",
+			)  # fmt: skip
+			columns, data, _message, chart = budget_variance_report.execute(filters)
+			row = next(row for row in data if row["account"] == account)
+			values = [round(row[column["fieldname"]], 2) for column in columns[2:]]
+			return [column["label"] for column in columns[2:]], values, chart["data"]
+
+		budget = new_budget("Quarterly")
+		rows = [(str(row.start_date), str(row.end_date), row.amount) for row in budget.budget_distribution]
+		self.assertEqual(
+			rows,
+			[
+				("2026-03-21", "2026-06-21", 300),
+				("2026-06-22", "2026-09-22", 300),
+				("2026-09-23", "2026-12-21", 300),
+				("2026-12-22", "2027-03-20", 300),
+			],
+		)
+		budget.cancel()
+		budget = new_budget()
+		self.assertEqual([row.amount for row in budget.budget_distribution], [100] * 12)
+
+		# The limit grows on the first of Ordibehesht, 21 April (by Gregorian month, on 1 April)
+		refused("2026-04-20", 150)
+		spend("2026-04-21", 150)
+		# The older controller leaves out what is spent after the month
+		frappe.db.set_single_value("Accounts Settings", "use_legacy_budget_controller", 1)
+		self.addCleanup(frappe.db.set_single_value, "Accounts Settings", "use_legacy_budget_controller", 0)
+		spend("2026-04-20", 40)
+		refused("2026-04-20", 70)
+		frappe.db.set_single_value("Accounts Settings", "use_legacy_budget_controller", 0)
+
+		for lang in ("en", "fa"):
+			frappe.local.lang = lang
+			labels, values, chart = report()
+			self.assertEqual(len(labels), 39)
+			self.assertIn("فروردین", labels[0])
+			self.assertEqual(values[:6], [100, 40, 60, 100, 150, -50])
+			self.assertEqual(values[-3:], [1200, 190, 1010])
+			self.assertEqual(chart["labels"][8], "آذر 1405")
+			self.assertEqual([data["values"][:3] for data in chart["datasets"]], [[100] * 3, [40, 150, 0]])
+			self.assertEqual(report("Half-Yearly")[1], [600, 190, 410, 600, 0, 600, 1200, 190, 1010])
+			self.assertEqual(report("Yearly")[1], [1200, 190, 1010])
+
+		# A budget from before keeps its Gregorian rows, and the report divides them
+		self.jalali_periods_off()
+		budget.cancel()
+		budget = new_budget("Quarterly")
+		self.assertEqual(str(budget.budget_distribution[0].start_date), "2026-03-01")
+		self.assertEqual(len(budget.budget_distribution), 5)
+		frappe.db.set_single_value("Iran Localization Settings", "jalali_report_periods", 1)
+		labels, values, _chart = report()
+		self.assertEqual(values[-3:], [1200, 190, 1010])
+		self.assertEqual((values[1], values[4]), (40, 150))
+		self.assertAlmostEqual(sum(values[0:36:3]), 1200, places=0)
+
 	def test_employee_app_page_gets_our_files(self):
 		from types import SimpleNamespace
 

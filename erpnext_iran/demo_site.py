@@ -61,7 +61,7 @@ def setup(user, password, reset_hours=6):
 	jalali_year = to_jalali(getdate(nowdate()))[0]
 	_setup_wizard(jalali_year)
 
-	from erpnext_iran.overrides import amount_in_words
+	from erpnext_iran.overrides import amount_in_words, budget_periods
 	from erpnext_iran.setup.api import setup_company
 
 	setup_company(COMPANY, apply_chart=1, create_taxes=1, vat_rate=10, jalali_year=jalali_year,
@@ -69,8 +69,10 @@ def setup(user, password, reset_hours=6):
 	_site_settings(user, password, reset_hours)
 	_master_data()
 	amount_in_words.apply()
+	budget_periods.apply()
 	frappe.local.lang = "fa"  # amounts in words and tax tables are written into the documents
 	_documents()
+	_budget(str(jalali_year))
 	_payroll()
 	frappe.local.lang = "en"
 	_persian_names()
@@ -276,6 +278,33 @@ def _documents():
 		"issue_date": add_days(nowdate(), -9), "due_date": add_days(nowdate(), 21),
 	}).insert()  # fmt: skip
 	cheque.submit()
+
+
+def _budget(fiscal_year):
+	"""For the Budget Variance report: the cost of goods sold, 1.5 billion rials a month."""
+	from erpnext.accounts.doctype.budget.budget import Budget
+
+	if not hasattr(Budget, "get_budget_periods") or frappe.db.exists("Budget", {"company": COMPANY}):
+		return  # version 15 has another kind of budget
+	expense = frappe.db.get_value(
+		"GL Entry",
+		{"company": COMPANY, "account": ["like", "5101 - %"], "is_cancelled": 0},
+		["account", "cost_center"],
+		as_dict=True,
+	)
+	if not expense:
+		return
+	budget = frappe.get_doc({
+		"doctype": "Budget", "company": COMPANY, "budget_against": "Cost Center",
+		"cost_center": expense.cost_center, "account": expense.account,
+		"from_fiscal_year": fiscal_year, "to_fiscal_year": fiscal_year,
+		"budget_amount": 18_000_000_000, "distribution_frequency": "Monthly", "distribute_equally": 1,
+		"applicable_on_booking_actual_expenses": 1,
+		# visitors make invoices of their own
+		"action_if_annual_budget_exceeded": "Ignore",
+		"action_if_accumulated_monthly_budget_exceeded": "Ignore",
+	}).insert()  # fmt: skip
+	budget.submit()
 
 
 def _payroll():

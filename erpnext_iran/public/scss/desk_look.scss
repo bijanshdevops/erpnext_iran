@@ -338,7 +338,8 @@ html.ir-desk {
 		font-weight: 700;
 	}
 	.form-tabs-list {
-		background: transparent;
+		background: var(--card-bg); // it stays in place while the form scrolls under it
+		border-radius: 15px 15px 0 0;
 		border-bottom: 1px solid var(--ir-line);
 	}
 	// Windows draws a grey scroll bar under the tabs; they still scroll by touch, wheel and Tab
