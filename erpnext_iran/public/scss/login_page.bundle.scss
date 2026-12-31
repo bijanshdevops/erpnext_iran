@@ -1,6 +1,7 @@
 // The sign-in page, with overrides/login_page.py: a green side with today's date, as the employee app
 // opens on it, and the form beside it (above it on a phone).
 @import "./fonts";
+@import "./partner";
 
 html.ir-login {
 	--ir-green: #0b5a48;
@@ -14,7 +15,7 @@ html.ir-login {
 	body {
 		display: grid;
 		grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
-		grid-template-rows: auto 1fr;
+		grid-template-rows: auto 1fr auto;
 		min-height: 100vh;
 		min-height: 100svh;
 		margin: 0;
@@ -81,6 +82,10 @@ html.ir-login {
 		margin-top: 8px;
 		font-size: 17px;
 		color: #cfe3da;
+	}
+
+	.ir-partner {
+		grid-row: 3;
 	}
 
 	// ---------------------------------------------------------------- the form

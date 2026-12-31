@@ -1706,6 +1706,31 @@ class TestIranLocalization(FrappeTestCase):
 		self.assertFalse(frappe.db.exists("Desktop Icon", MODULE))
 		self.assertEqual(frappe.db.get_value("Desktop Icon", title, ["label", "app"]), (title, "erpnext_iran"))
 
+	def test_partner_mark(self):
+		"""The company's logo links to its website; a partner can use its own, or none."""
+		from erpnext_iran.utils.partner import partner_html
+
+		doc = frappe.get_doc("Iran Localization Settings")
+		before = (doc.show_partner_logo, doc.partner_logo, doc.partner_url)
+
+		def html(show, logo="", url=""):
+			doc.update({"show_partner_logo": show, "partner_logo": logo, "partner_url": url})
+			doc.flags.ignore_validate = True
+			doc.save(ignore_permissions=True)
+			return partner_html()
+
+		try:
+			ours = html(1)
+			self.assertIn('href="https://greenlanco.ir"', ours)
+			self.assertIn("greenlanco-logo.png", ours)
+			self.assertEqual(html(0), "")
+			theirs = html(1, "/files/logo.png", "https://example.ir/")
+			self.assertIn('href="https://example.ir/"', theirs)
+			self.assertNotIn("greenlanco", theirs.lower())
+			self.assertNotIn("href", html(1, "/files/logo.png"))
+		finally:
+			html(*before)
+
 
 def read_dbf(data):
 	"""Records of a dBASE III file as {field: stripped text} (Persian fields stay Iran System bytes)."""

@@ -29,7 +29,10 @@
 	};
 
 	$(document).on("desktop_screen", () => {
-		if (!isOn() || (settings().jalali_display || "Off") === "Off") return;
+		if (!isOn()) return;
+		$("#page-desktop .ir-partner").remove();
+		$("#page-desktop .desktop-container").after(settings().partner_html || "");
+		if ((settings().jalali_display || "Off") === "Off") return;
 		$("#page-desktop .ir-today").remove();
 		$("#page-desktop .desktop-container").before(erpnext_iran.today_html());
 	});

@@ -15,6 +15,7 @@ from frappe.utils import escape_html, formatdate, getdate, nowdate
 from frappe.utils.jinja_globals import bundled_asset
 
 from erpnext_iran.utils.jalali import MONTH_NAMES, WEEKDAY_NAMES, to_jalali
+from erpnext_iran.utils.partner import partner_html
 from erpnext_iran.utils.settings import get_settings
 
 PAGES = ("/login", "/update-password", "/hrms")
@@ -75,6 +76,9 @@ def add_look(response=None, request=None):
 
 	html = html.replace("</head>", head + "</head>", 1)
 	html = re.sub(r"<body[^>]*>", lambda match: match.group(0) + side, html, count=1)
+	page, end, rest = html.rpartition("</body>")
+	if end:
+		html = page + partner_html() + end + rest
 	# "Continue" on the button that signs in
 	html = re.sub(
 		r'(type="submit">\s*)' + re.escape(_("Continue")) + r"(\s*</button>)",

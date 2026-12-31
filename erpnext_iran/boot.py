@@ -1,9 +1,8 @@
 import frappe
 
+from erpnext_iran.utils.partner import get_partner, partner_html
 from erpnext_iran.utils.settings import get_settings
 
-DEFAULT_PARTNER_LOGO = "/assets/erpnext_iran/images/greenlanco-logo.png"
-DEFAULT_PARTNER_NAME = "فانوس سبز ارتباطات"
 MODULE = "ERPNext Iran"
 
 
@@ -16,6 +15,7 @@ def boot_session(bootinfo):
 		"persian_digits_everywhere": settings.get("persian_digits_everywhere") or 0,
 		"glass_theme": settings.get("glass_theme") or 0,
 		"desk_look": settings.get("desk_look") or 0,
+		"partner_html": partner_html(),
 	}
 
 
@@ -30,10 +30,10 @@ def _name_sidebar(bootinfo):
 
 def update_website_context(context):
 	"""Partner logo for the desk loading screen (templates/includes/splash_screen.html)."""
-	settings = get_settings()
-	if settings.show_partner_logo:
-		context["ir_partner_logo"] = settings.partner_logo or DEFAULT_PARTNER_LOGO
-		context["ir_partner_name"] = DEFAULT_PARTNER_NAME if not settings.partner_logo else ""
+	partner = get_partner()
+	if partner:
+		context["ir_partner_logo"] = partner.logo
+		context["ir_partner_name"] = partner.name
 
 
 def check_app_permission():

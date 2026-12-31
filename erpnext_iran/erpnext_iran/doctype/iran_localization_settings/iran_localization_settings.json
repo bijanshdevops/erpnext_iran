@@ -34,7 +34,8 @@
   "employee_app_look",
   "login_page_look",
   "show_partner_logo",
-  "partner_logo"
+  "partner_logo",
+  "partner_url"
  ],
  "fields": [
   {
@@ -225,22 +226,30 @@
   },
   {
    "default": "1",
-   "description": "Shown next to the ERPNext logo while the desk loads",
+   "description": "On the loading screen, the sign-in page, the apps screen and the employee app, with a link to the website",
    "fieldname": "show_partner_logo",
    "fieldtype": "Check",
-   "label": "Show Partner Logo on Loading Screen"
+   "label": "Show Partner Logo"
   },
   {
    "depends_on": "show_partner_logo",
-   "description": "Leave empty to use the Green Lantern of Communications logo",
+   "description": "Leave empty to use the GreenLanCo logo",
    "fieldname": "partner_logo",
    "fieldtype": "Attach Image",
    "label": "Partner Logo"
+  },
+  {
+   "depends_on": "eval:doc.show_partner_logo && doc.partner_logo",
+   "description": "Opens when the logo is clicked, e.g. https://example.ir",
+   "fieldname": "partner_url",
+   "fieldtype": "Data",
+   "label": "Partner Website",
+   "options": "URL"
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-31 12:00:00.000000",
+ "modified": "2026-12-31 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "ERPNext Iran",
  "name": "Iran Localization Settings",

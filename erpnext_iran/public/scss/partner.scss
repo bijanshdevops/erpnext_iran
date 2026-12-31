@@ -1,0 +1,56 @@
+// The company's mark at the foot of the sign-in page, the apps screen and the employee app
+// (utils/partner.py)
+.ir-partner {
+	display: flex;
+	justify-content: center;
+	padding: 24px;
+
+	> a,
+	&:not(:has(> a)) {
+		align-items: center;
+		gap: 12px;
+	}
+	> a {
+		display: flex;
+		padding: 8px 14px;
+		border-radius: 14px;
+		color: inherit;
+		text-decoration: none;
+
+		&:hover {
+			background: rgba(11, 90, 72, 0.09);
+		}
+		&:focus-visible {
+			outline: 2px solid #0b5a48;
+			outline-offset: 2px;
+		}
+	}
+	img {
+		flex: none;
+		width: 44px;
+		height: 44px;
+		object-fit: contain;
+	}
+	.ir-partner-text {
+		display: grid;
+		font-size: 13px;
+		line-height: 1.7;
+		color: #53645d;
+	}
+	b {
+		font-size: 15px;
+		font-weight: 700;
+		color: #10231d;
+	}
+	[data-theme="dark"] & {
+		b {
+			color: #e8f1ed;
+		}
+		.ir-partner-text {
+			color: #a9bbb3;
+		}
+		> a:hover {
+			background: rgba(255, 255, 255, 0.07);
+		}
+	}
+}

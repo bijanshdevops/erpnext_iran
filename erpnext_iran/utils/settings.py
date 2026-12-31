@@ -25,6 +25,7 @@ DEFAULTS = {
 	"login_page_look": 1,
 	"show_partner_logo": 1,
 	"partner_logo": "",
+	"partner_url": "",
 }
 
 
