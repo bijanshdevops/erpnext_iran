@@ -78,6 +78,7 @@ def setup(user, password, reset_hours=6):
 	_persian_names()
 	_user(user, password)
 	_employee_app(user, jalali_year)
+	_shifts()
 	frappe.db.commit()
 
 
@@ -437,6 +438,66 @@ def _employee_app(user, jalali_year):
 		frappe.get_doc({
 			"doctype": "Attendance", "employee": name, "company": COMPANY, "attendance_date": date, "status": status,
 		}).insert().submit()  # fmt: skip
+
+
+def _shifts():
+	"""For Frappe HR's shift roster (/hr): four more employees, three shifts that change every week, from
+	the week the Jalali month starts in, and a leave."""
+	if not frappe.db.exists("DocType", "Shift Assignment") or frappe.db.exists("Shift Type", "شیفت صبح"):
+		return
+	for name, start, end, color in (
+		("شیفت صبح", "07:00:00", "15:00:00", "Green"),
+		("شیفت عصر", "15:00:00", "23:00:00", "Orange"),
+		("شیفت شب", "23:00:00", "07:00:00", "Violet"),
+	):
+		shift = {"doctype": "Shift Type", "start_time": start, "end_time": end, "color": color}
+		frappe.get_doc(shift).insert(set_name=name)
+
+	designations = {"رضا": "کارشناس فروش", "مریم": "مسئول انبار"}
+	for first_name, last_name, gender, designation in (
+		("علی", "رستمی", "Male", "انباردار"),
+		("نرگس", "یوسفی", "Female", "صندوق‌دار"),
+		("امیر", "صادقی", "Male", "تکنسین"),
+		("زهرا", "نوری", "Female", "صندوق‌دار"),
+	):
+		designations[first_name] = designation
+		frappe.get_doc({
+			"doctype": "Employee", "first_name": first_name, "last_name": last_name, "company": COMPANY,
+			"gender": gender, "date_of_birth": "1992-05-10", "date_of_joining": "2024-03-20", "status": "Active",
+		}).insert()  # fmt: skip
+	employees = []
+	for first_name, designation in designations.items():
+		if not frappe.db.exists("Designation", designation):
+			frappe.get_doc({"doctype": "Designation", "designation_name": designation}).insert()
+		if employee := frappe.db.get_value("Employee", {"company": COMPANY, "first_name": first_name}):
+			frappe.db.set_value("Employee", employee, "designation", designation)
+			employees.append(employee)
+
+	today = getdate(nowdate())
+	leave_type = "مرخصی استحقاقی"
+	allocated = frappe.db.get_value("Leave Allocation", {"leave_type": leave_type, "docstatus": 1}, "employee")
+	first = add_days(today, 1 - to_jalali(today)[2])
+	saturday = getdate(add_days(first, -((getdate(first).weekday() - 5) % 7)))
+	leave = add_days(saturday, 7 * ((today - saturday).days // 7 + 1) + 1)  # Sunday of next week
+	if allocated:
+		frappe.db.set_single_value("HR Settings", "leave_approver_mandatory_in_leave_application", 0)
+		frappe.get_doc({
+			"doctype": "Leave Application", "employee": allocated, "leave_type": leave_type, "company": COMPANY,
+			"from_date": leave, "to_date": add_days(leave, 1), "status": "Approved", "posting_date": today,
+			"follow_via_email": 0,
+		}).insert().submit()  # fmt: skip
+	for week in range(9):
+		start = add_days(saturday, 7 * week)
+		for index, employee in enumerate(employees):
+			days = [(start, add_days(start, 5))]  # to Thursday
+			if employee == allocated and start < getdate(leave) < getdate(add_days(start, 6)):
+				days = [(start, start), (add_days(start, 3), add_days(start, 5))]
+			for from_date, to_date in days:
+				frappe.get_doc({
+					"doctype": "Shift Assignment", "employee": employee, "company": COMPANY, "status": "Active",
+					"shift_type": ("شیفت صبح", "شیفت عصر", "شیفت شب")[(index + week) % 3],
+					"start_date": from_date, "end_date": to_date,
+				}).insert().submit()  # fmt: skip
 
 
 # workspaces of modules this demo has no sample data for

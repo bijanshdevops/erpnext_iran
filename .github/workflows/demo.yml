@@ -69,6 +69,15 @@ jobs:
             test "$(code "$file")" = 200 && echo "200 $file" >> /tmp/app.txt
           done
           test "$(wc -l < /tmp/app.txt)" = 2
+          # and its shift roster, with shifts to show
+          test "$(code /hr/roster)" = 200
+          grep -q 'dir="rtl"' /tmp/page.html
+          for file in $(grep -o '/assets/erpnext_iran/dist/[^"]*roster[^"]*' /tmp/page.html); do
+            test "$(code "$file")" = 200 && echo "200 $file" >> /tmp/roster.txt
+          done
+          test "$(wc -l < /tmp/roster.txt)" = 2
+          test "$(code /api/resource/Shift%20Assignment)" = 200
+          test "$(jq '.data | length' /tmp/page.html)" -gt 5
           code "/api/method/hrms.api.get_current_employee_info" > /dev/null
           test "$(jq -r .message.first_name /tmp/page.html)" = "رضا" # (ERPNext 15 sends it as \uXXXX)
           # realtime as a browser behind the website's HTTPS opens it: handshake, then signing in

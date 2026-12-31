@@ -54,7 +54,7 @@ before_job = [
 	"erpnext_iran.overrides.amount_in_words.apply",
 ]
 
-# Two pages outside the desk: Frappe HR's employee app, and the sign-in page
+# Pages outside the desk: Frappe HR's employee app and shift roster, and the sign-in page
 after_request = [
 	"erpnext_iran.overrides.employee_app.add_assets",
 	"erpnext_iran.overrides.login_page.add_look",
@@ -96,6 +96,7 @@ doc_events = {
 
 override_whitelisted_methods = {
 	"frappe.core.doctype.user.user.update_password": "erpnext_iran.demo_site.update_password",
+	"hrms.api.roster.swap_shift": "erpnext_iran.overrides.roster.swap_shift",
 }
 
 jinja = {
