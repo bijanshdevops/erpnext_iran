@@ -55,6 +55,29 @@
 		};
 	}
 
+	// The overview of a customer or supplier (ERPNext 16.60) writes amounts and dates by itself, and
+	// its code comes with the form.
+	$(document).on("form-load", () => {
+		const Overview = window.erpnext && erpnext.PartyOverview;
+		if (!Overview || Overview.prototype.ir_patched) return;
+		Overview.prototype.ir_patched = true;
+		Overview.prototype.short_money = function (value) {
+			const [number, unit] = frappe.utils.shorten_number(Math.abs(flt(value)), null, 4).split(" ");
+			const amount = [plain(number || 0), unit, currencyName(this.currency)].filter(Boolean).join(" ");
+			return flt(value) < 0 ? `-${amount}` : amount;
+		};
+		const J = erpnext_iran.jalali;
+		const periodText = Overview.prototype.period_text;
+		Overview.prototype.period_text = function () {
+			const range = this.overview && this.overview.data && this.overview.data.period_range;
+			const mode = ((frappe.boot.erpnext_iran || {}).jalali_display) || "Off";
+			if (!range || mode === "Off") return periodText.apply(this, arguments);
+			const [from, to] = [range.from_date, range.to_date].map((date) => J.fromISO(date));
+			const day = (j) => `${j.jd} ${J.MONTH_NAMES[j.jm - 1]}`;
+			return `${day(from)}${from.jy === to.jy ? "" : ` ${from.jy}`} تا ${day(to)} ${to.jy}`;
+		};
+	});
+
 	// The charts of version 16 are drawn in a shadow root with their own font, which has no Persian
 	// letters or digits.
 	const attachShadow = Element.prototype.attachShadow;

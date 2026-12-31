@@ -61,14 +61,18 @@ def setup(user, password, reset_hours=6):
 	jalali_year = to_jalali(getdate(nowdate()))[0]
 	_setup_wizard(jalali_year)
 
+	from erpnext_iran.overrides import amount_in_words
 	from erpnext_iran.setup.api import setup_company
 
 	setup_company(COMPANY, apply_chart=1, create_taxes=1, vat_rate=10, jalali_year=jalali_year,
 				  create_holiday_list=1, rename_warehouses=1, system_defaults=1)  # fmt: skip
 	_site_settings(user, password, reset_hours)
 	_master_data()
+	amount_in_words.apply()
+	frappe.local.lang = "fa"  # amounts in words and tax tables are written into the documents
 	_documents()
 	_payroll()
+	frappe.local.lang = "en"
 	_persian_names()
 	_user(user, password)
 	_employee_app(user, jalali_year)
@@ -237,6 +241,7 @@ def _invoice(doctype, party, days_ago, items, update_stock=1):
 	invoice = frappe.get_doc({
 		"doctype": doctype, "company": COMPANY, party_field: party, "posting_date": date, "set_posting_time": 1,
 		"due_date": add_days(date, 30), "currency": "IRR", "conversion_rate": 1, "update_stock": update_stock,
+		"language": "fa",
 		"items": [{"item_code": code, "qty": qty, "rate": rate, "warehouse": warehouse} for code, qty, rate in items],
 	})  # fmt: skip
 	_taxes(doctype, invoice)

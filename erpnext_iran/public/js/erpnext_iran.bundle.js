@@ -5,4 +5,5 @@ import "./jalali_picker";
 import "./desk";
 import "./desk_look";
 import "./numbers";
+import "./record_names";
 import "./books";

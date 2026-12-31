@@ -39,16 +39,23 @@ CURRENCY_NAMES_FA = {
 }
 
 
+# Records that come with ERPNext in English and are chosen from a list, like the units and the modes of
+# payment, but that ERPNext does not show in the user's language
+TRANSLATED_RECORDS = ("Account Category", "Financial Report Template", "Share Type", "Warehouse Type")
+
+
 def after_install():
 	setup_custom_fields()
 	setup_currency()
 	setup_currency_names()
+	setup_translated_records()
 	ensure_payroll_years()
 
 
 def after_migrate():
 	setup_custom_fields()
 	setup_currency_names()
+	setup_translated_records()
 	ensure_payroll_years()
 	keep_translations_last()
 	clear_chart_cache()
@@ -72,6 +79,9 @@ def keep_translations_last():
 
 def before_uninstall():
 	frappe.db.delete("Property Setter", {"doc_type": "Currency", "property": "search_fields", "value": "ir_local_name"})
+	frappe.db.delete(
+		"Property Setter", {"doc_type": ["in", TRANSLATED_RECORDS], "property": "translated_doctype", "value": "1"}
+	)
 	delete_custom_fields()
 
 
@@ -105,3 +115,11 @@ def setup_currency_names():
 			frappe.db.set_value("Currency", code, "ir_local_name", name, update_modified=False)
 	make_property_setter("Currency", None, "search_fields", "ir_local_name", "Data", for_doctype=True)
 	frappe.clear_cache(doctype="Currency")
+
+
+def setup_translated_records():
+	"""Show these records in Persian in link fields and lists; their names stay as they are."""
+	for doctype in TRANSLATED_RECORDS:
+		if frappe.db.exists("DocType", doctype) and not frappe.get_meta(doctype).translated_doctype:
+			make_property_setter(doctype, None, "translated_doctype", "1", "Check", for_doctype=True)
+			frappe.clear_cache(doctype=doctype)
