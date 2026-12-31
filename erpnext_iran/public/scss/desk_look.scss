@@ -451,6 +451,27 @@ html.ir-desk {
 	}
 
 	// ---------------------------------------------------------------- the first page: today
+	// the named colours of charts that a page draws itself, like a supplier's overview
+	.frappe-island {
+		--chart-categorical-1: #0b5a48;
+		--chart-categorical-2: #e3a008;
+		--chart-categorical-3: #5fae92;
+		--chart-categorical-4: #2f7ea8;
+		--chart-categorical-5: #cf5f45;
+		--chart-categorical-6: #9ac7b5;
+		--chart-categorical-7: #7a6bb0;
+		--chart-categorical-8: #8a9a93;
+	}
+	&[data-theme="dark"] .frappe-island {
+		--chart-categorical-1: #36a585;
+		--chart-categorical-2: #ffc233;
+		--chart-categorical-3: #9fd9c4;
+		--chart-categorical-4: #5fb0dc;
+		--chart-categorical-5: #f08a70;
+		--chart-categorical-6: #5f8f7e;
+		--chart-categorical-7: #a99be0;
+		--chart-categorical-8: #9db1a8;
+	}
 	&[data-theme="dark"] .modal-backdrop {
 		background: #000;
 	}

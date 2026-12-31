@@ -39,9 +39,9 @@
 		const { chart } = frappe.ui;
 		// a number card is no chart, and a heatmap's colours are steps of one colour
 		const inOurs = (config) =>
-			!config || config.type === "number" || /heatmap/.test(config.type || "") || (config.colors || []).some(Boolean)
+			!config || config.type === "number" || /heatmap/.test(config.type || "") || config.palette || [].concat(config.colors || []).some(Boolean)
 				? config
-				: { ...config, colors: chartColors() };
+				: { ...config, [config.data && !Array.isArray(config.data) ? "colors" : "palette"]: chartColors() };
 		frappe.ui.chart = Object.assign((el, config) => chart(el, inOurs(config)), chart);
 		frappe.utils.get_chart_palette = chartColors;
 	}

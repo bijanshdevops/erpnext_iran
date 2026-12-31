@@ -1104,6 +1104,34 @@ class TestIranLocalization(FrappeTestCase):
 			frappe.clear_document_cache("Iran Localization Settings", "Iran Localization Settings")
 			self.assertEqual("ir-look" in page("/hrms"), bool(on))
 
+	def test_amount_in_words(self):
+		from erpnext_iran.overrides import amount_in_words
+
+		amount_in_words.apply()
+		old = frappe.local.lang
+		try:
+			frappe.local.lang = "fa"
+			self.assertEqual(frappe.utils.money_in_words(297000000, "IRR"), "دویست و نود و هفت میلیون ریال")
+			self.assertEqual(frappe.utils.money_in_words(0, "IRR"), "صفر ریال")
+			self.assertIn("دلار", frappe.utils.money_in_words(12, "USD"))
+			self.assertEqual(frappe.utils.money_in_words(-1, "IRR"), "")
+			frappe.local.lang = "en"
+			self.assertIn("Twelve", frappe.utils.money_in_words(12, "IRR"))
+		finally:
+			frappe.local.lang = old
+
+	def test_erpnext_records_in_persian(self):
+		from erpnext_iran.install import setup_translated_records
+
+		setup_translated_records()
+		self.assertTrue(frappe.get_meta("Warehouse Type").translated_doctype)
+		for text, persian in {
+			"A bill to a customer for what you sold.": "صورتحساب مشتری برای آنچه فروخته‌اید.",
+			"Trade Receivables": "دریافتنی‌های تجاری",
+			"Create Material Request": "ایجاد درخواست کالا",
+		}.items():
+			self.assertEqual(frappe._(text, "fa"), persian)
+
 	def test_desk_look_switch(self):
 		from erpnext_iran.boot import boot_session
 		from erpnext_iran.patches.enable_desk_look import execute

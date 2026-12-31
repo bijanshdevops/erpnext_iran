@@ -1,4 +1,4 @@
-"""Merge tools/fa_missing.py, fa_flow.py, fa_desk.py, fa_hr.py, fa_labels.py and fa_overrides.py into erpnext_iran/translations/fa.csv.
+"""Merge the Persian dictionaries of this folder (tools/fa_*.py) into erpnext_iran/translations/fa.csv.
 
 Needs a site (onboarding English is read from its records):
 
@@ -17,11 +17,14 @@ CSV_PATH = APP / "erpnext_iran" / "translations" / "fa.csv"
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from fa_desk import DESK  # noqa: E402
+from fa_erpnext import ERPNEXT  # noqa: E402
 from fa_flow import FLOW  # noqa: E402
+from fa_framework import FRAMEWORK  # noqa: E402
 from fa_hr import HR  # noqa: E402
 from fa_labels import FORM_LABELS  # noqa: E402
 from fa_missing import MISSING  # noqa: E402
 from fa_overrides import CORRECTIONS, FORM_TOURS, ONBOARDING  # noqa: E402
+from fa_terms import LABELS, consistent  # noqa: E402
 
 
 def onboarding_sources(frappe):
@@ -38,6 +41,30 @@ def onboarding_sources(frappe):
 	return sources
 
 
+def official_with_our_terms():
+	"""Translations of the apps' own fa.po that name a thing with another word than ours."""
+	import re
+
+	from babel.messages.pofile import read_po
+
+	parts = re.compile(r"\{[^{}]*\}|<[^>]*>|%\S")
+	rows = {}
+	for app in ("frappe", "erpnext", "hrms"):
+		path = APP.parent / app / app / "locale" / "fa.po"
+		if not path.exists():
+			continue
+		with open(path, "rb") as f:
+			catalog = read_po(f)
+		for message in catalog:
+			english, persian = message.id, message.string
+			if not (isinstance(english, str) and english and persian) or message.fuzzy:
+				continue
+			ours = consistent(english, persian, app)
+			if ours != persian and parts.findall(ours) == parts.findall(persian):
+				rows[(english, message.context) if message.context else english] = ours
+	return rows
+
+
 def main(site):
 	import os
 
@@ -49,11 +76,15 @@ def main(site):
 	sources = onboarding_sources(frappe)
 
 	# MISSING first so that hand-picked CORRECTIONS win where both define a string
-	new_rows = dict(MISSING)
+	new_rows = official_with_our_terms()
+	new_rows.update(MISSING)
+	new_rows.update(FRAMEWORK)
+	new_rows.update(ERPNEXT)
 	new_rows.update(FLOW)
 	new_rows.update(DESK)
 	new_rows.update(HR)
 	new_rows.update(FORM_LABELS)
+	new_rows.update(LABELS)
 	new_rows.update(CORRECTIONS)
 	new_rows.update(FORM_TOURS)
 	stale = []

@@ -41,9 +41,14 @@ update_website_context = "erpnext_iran.boot.update_website_context"
 before_request = [
 	"erpnext_iran.overrides.report_periods.apply",
 	"erpnext_iran.overrides.chart_periods.apply",
+	"erpnext_iran.overrides.amount_in_words.apply",
 	"erpnext_iran.overrides.login_page.use_site_language",
 ]
-before_job = ["erpnext_iran.overrides.report_periods.apply", "erpnext_iran.overrides.chart_periods.apply"]
+before_job = [
+	"erpnext_iran.overrides.report_periods.apply",
+	"erpnext_iran.overrides.chart_periods.apply",
+	"erpnext_iran.overrides.amount_in_words.apply",
+]
 
 # Two pages outside the desk: Frappe HR's employee app, and the sign-in page
 after_request = [
