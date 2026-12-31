@@ -30,8 +30,10 @@ REPORT_MODULES = (
 	"erpnext.accounts.report.financial_ratios.financial_ratios",
 	"erpnext.accounts.report.deferred_revenue_and_expense.deferred_revenue_and_expense",
 	"erpnext.assets.report.fixed_asset_register.fixed_asset_register",
+	"erpnext.accounts.doctype.financial_report_template.financial_report_engine",
 	"erpnext.manufacturing.report.exponential_smoothing_forecasting.exponential_smoothing_forecasting",
 	"erpnext.selling.report.sales_partner_target_variance_based_on_item_group.item_group_wise_sales_target_variance",
+	"hrms.hr.report.vehicle_expenses.vehicle_expenses",
 )
 MONTHS = {"Half-Yearly": 6, "Quarterly": 3, "Monthly": 1}
 

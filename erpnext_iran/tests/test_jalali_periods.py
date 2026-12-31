@@ -6,8 +6,10 @@ from erpnext_iran.utils.jalali_periods import (
 	add_jalali_months,
 	day_label,
 	jalali_periods,
+	month_span_label,
 	period_around,
 	period_key,
+	period_ranges,
 	range_label,
 	season_label,
 	season_range,
@@ -73,6 +75,29 @@ class TestJalaliPeriods(unittest.TestCase):
 		start, end = jalali.jalali_year_range(1405)
 		keys = [period_key(t) for _, t in jalali_periods(start, end, 1)]
 		self.assertEqual(len(keys), len(set(keys)))
+
+
+class TestTrendPeriods(unittest.TestCase):
+	def test_whole_months_that_hold_the_dates(self):
+		self.assertEqual(
+			period_ranges(D(2026, 12, 1), D(2027, 1, 31), 1),
+			[
+				(D(2026, 11, 22), D(2026, 12, 21)),  # Azar, from its first day
+				(D(2026, 12, 22), D(2027, 1, 20)),  # Dey
+				(D(2027, 1, 21), D(2027, 1, 31)),  # Bahman, cut at the end
+			],
+		)
+		self.assertEqual(period_ranges(D(2026, 12, 21), D(2026, 12, 22), 3)[0][0], D(2026, 9, 23))
+
+	def test_span_labels(self):
+		azar = (D(2026, 11, 22), D(2026, 12, 21))
+		self.assertEqual(month_span_label(*azar), "آذر 1405")
+		self.assertEqual(month_span_label(*azar, with_year=False), "آذر")
+		self.assertEqual(month_span_label(*season_range(1405, 4), with_year=False), "زمستان")
+		half = (D(2026, 3, 21), D(2026, 9, 22))
+		self.assertEqual(month_span_label(*half), "فروردین - شهریور 1405")
+		self.assertEqual(month_span_label(D(2026, 1, 1), D(2026, 3, 20)), "دی - اسفند 1404")  # not whole
+		self.assertEqual(month_span_label(D(2026, 1, 21), D(2026, 4, 20)), "بهمن 1404 - فروردین 1405")
 
 
 class TestSeasonRange(unittest.TestCase):
