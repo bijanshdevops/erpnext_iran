@@ -190,7 +190,8 @@
 
 		popup.classList.toggle("ir-jpicker-range", range);
 		// the ".datepicker" wrapper makes Frappe's filter popover treat clicks here as its own
-		popup.innerHTML = `<div class="datepicker ir-jp-inner">
+		// Frappe sets its own .datepicker from left to right, also on a right-to-left desk
+		popup.innerHTML = `<div class="datepicker ir-jp-inner" style="direction: rtl !important">
 			<div class="ir-jp-head">
 				<button type="button" class="ir-jp-nav" data-step="-1" aria-label="${__("Previous")}">›</button>
 				<select class="ir-jp-month" aria-label="${__("Month")}">${J.MONTH_NAMES.map(
