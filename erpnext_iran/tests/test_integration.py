@@ -1412,6 +1412,58 @@ class TestIranLocalization(FrappeTestCase):
 			frappe.clear_document_cache("Iran Localization Settings", "Iran Localization Settings")
 			self.assertEqual("ir-look" in page("/hrms"), bool(on))
 
+		# the shift roster, which is also turned right to left when the user's language is Persian
+		self.addCleanup(setattr, frappe.local, "lang", frappe.local.lang)
+		roster = '<html lang="en"><head></head>'
+		frappe.local.lang = "en"
+		html = page("/hr/roster", roster)
+		self.assertIn("roster.bundle", html)
+		self.assertNotIn("employee_app", html)
+		self.assertNotIn("rtl", html)
+		self.assertNotIn("ir_texts", html)
+		frappe.local.lang = "fa"
+		html = page("/hr/roster", roster)
+		self.assertIn('<html lang="fa" dir="rtl">', html)
+		self.assertIn('"Shift for {0}": "فقط {0}"', html)
+
+	def test_roster_words_are_translated(self):
+		from erpnext_iran.overrides.employee_app import ROSTER_TEXTS
+
+		self.assertEqual([text for text in ROSTER_TEXTS if _(text, lang="fa") == text], [])
+
+	def test_shift_moved_in_roster_stays_active(self):
+		if "hrms" not in frappe.get_installed_apps():
+			return
+		from erpnext_iran.overrides.roster import swap_shift
+
+		shift = frappe.get_doc(
+			{"doctype": "Shift Type", "start_time": "07:00:00", "end_time": "15:00:00"}
+		).insert(set_name="شیفت آزمون")  # fmt: skip
+		employees = [
+			frappe.get_doc(
+				{"doctype": "Employee", "first_name": name, "company": COMPANY, "gender": "Male",
+				 "date_of_birth": "1990-01-01", "date_of_joining": "2023-05-01", "status": "Active"}
+			).insert().name
+			for name in ("آزمون یک", "آزمون دو")
+		]  # fmt: skip
+		assignment = frappe.get_doc(
+			{"doctype": "Shift Assignment", "employee": employees[0], "company": COMPANY, "status": "Active",
+			 "shift_type": shift.name, "start_date": "2026-04-04", "end_date": "2026-04-05"}
+		).insert()  # fmt: skip
+		assignment.submit()
+		swap_shift(assignment.name, "2026-04-04", employees[1], "2026-04-06", "")
+		shifts = frappe.get_all(
+			"Shift Assignment",
+			filters={"employee": ["in", employees], "docstatus": 1},
+			fields=["employee", "start_date", "end_date", "status"],
+			order_by="start_date",
+			as_list=True,
+		)
+		self.assertEqual(
+			[(employee, str(start), str(end), status) for employee, start, end, status in shifts],
+			[(employees[0], "2026-04-05", "2026-04-05", "Active"), (employees[1], "2026-04-06", "2026-04-06", "Active")],
+		)
+
 	def test_amount_in_words(self):
 		from erpnext_iran.overrides import amount_in_words
 

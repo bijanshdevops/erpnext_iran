@@ -1,0 +1,231 @@
+// The look of the shift roster, that of the employee app and the desk: a green field with the month in
+// it, a quiet page below. Amber is "now": the month and the column of today, nothing else. The colours
+// of the shifts are the ones chosen for each Shift Type.
+html.ir-look {
+	--ir-green: #0b5a48;
+	--ir-green-deep: #084638;
+	--ir-green-tint: #dcece5;
+	--ir-mint: #b9e4cf;
+	--ir-amber: #ffc233;
+	--ir-ground: #eff3f1;
+	--ir-line: #dbe4df;
+	--ir-ink: #10231d;
+	--ir-soft: #53645d;
+	--ir-pad: 48px;
+
+	body {
+		background: var(--ir-ground);
+		color: var(--ir-ink);
+	}
+	:focus-visible {
+		outline: 2px solid var(--ir-green);
+		outline-offset: 2px;
+	}
+
+	[data-ir-part="nav"] {
+		height: 56px;
+		padding-inline: var(--ir-pad);
+		border: 0;
+		background: var(--ir-green-deep);
+		color: #fff;
+
+		a,
+		a:hover {
+			color: var(--ir-mint);
+		}
+	}
+
+	[data-ir-part="page"] {
+		padding: 0 var(--ir-pad) 32px;
+
+		> * {
+			margin-block: 0 !important; // of space-y-8
+		}
+	}
+	[data-ir-part="title"],
+	[data-ir-part="month"] {
+		margin-inline: calc(-1 * var(--ir-pad));
+		padding-inline: var(--ir-pad);
+		background: var(--ir-green);
+		color: #fff;
+	}
+
+	[data-ir-part="title"] {
+		padding-top: 20px;
+
+		> svg,
+		> .text-gray-500 {
+			display: none; // the name of the page is in the bar above
+		}
+		> .text-2xl {
+			font-size: 16px;
+			font-weight: 500;
+			color: var(--ir-mint);
+		}
+		button {
+			height: 40px;
+			padding-inline: 16px;
+			border-radius: 10px;
+			background: rgba(255, 255, 255, 0.12);
+			color: #fff;
+
+			&:hover {
+				background: rgba(255, 255, 255, 0.2);
+			}
+		}
+		.space-x-2\.5 > :last-child button {
+			background: #fff;
+			color: var(--ir-green);
+			font-weight: 700;
+
+			&:hover {
+				background: var(--ir-green-tint);
+			}
+		}
+	}
+
+	[data-ir-part="month"] {
+		flex-wrap: wrap;
+		gap: 16px 24px;
+		padding-block: 4px 28px;
+		margin-bottom: 24px !important;
+		border-end-end-radius: 56px;
+
+		> :first-child {
+			background: transparent;
+			margin-inline-start: -10px;
+
+			span {
+				width: auto;
+				min-width: 168px;
+				font-size: 34px;
+				line-height: 48px;
+				font-weight: 700;
+			}
+			button {
+				width: 40px;
+				height: 40px;
+				border-radius: 10px;
+				color: var(--ir-mint);
+
+				&:hover {
+					background: rgba(255, 255, 255, 0.12);
+				}
+			}
+			svg {
+				width: 22px;
+				height: 22px;
+			}
+		}
+		&[data-ir-now] > :first-child span {
+			color: var(--ir-amber);
+		}
+
+		// filters
+		> :last-child button {
+			height: 36px;
+			border-radius: 10px;
+			background: rgba(255, 255, 255, 0.12);
+			color: #fff;
+
+			&:hover:not(:disabled) {
+				background: rgba(255, 255, 255, 0.2);
+			}
+			&:disabled {
+				opacity: 0.55;
+			}
+			* {
+				color: inherit;
+			}
+		}
+	}
+
+	// ---- the table
+	[data-ir-part="page"] > .overflow-auto {
+		max-height: calc(100vh - 32px);
+		border-color: var(--ir-line);
+		border-radius: 16px;
+		background: #fff;
+	}
+	th,
+	td {
+		border-color: var(--ir-line);
+	}
+	th {
+		height: 48px;
+		background: #fff;
+		color: var(--ir-soft);
+	}
+	th[data-ir-today] {
+		background: var(--ir-amber);
+		color: var(--ir-ink);
+	}
+	td {
+		.text-gray-500 {
+			color: var(--ir-soft);
+		}
+		&.bg-blue-50 {
+			background: var(--ir-ground);
+		}
+		.rounded.border-2 {
+			border-width: 1px;
+			border-radius: 10px;
+		}
+	}
+	td:first-child {
+		padding-block: 20px;
+	}
+
+	// ---- dialogs and menus
+	[role="dialog"] {
+		border-radius: 16px;
+	}
+	button.bg-surface-gray-7 {
+		background: var(--ir-green);
+
+		&:hover {
+			background: var(--ir-green-deep);
+		}
+	}
+	[data-ir-day] {
+		color: var(--ir-soft);
+
+		&:not(.text-gray-500) {
+			background: var(--ir-green);
+			color: #fff;
+		}
+	}
+	.ir-day.ir-selected {
+		background: var(--ir-green);
+	}
+
+	@media (max-width: 900px) {
+		--ir-pad: 16px;
+
+		[data-ir-part="month"] {
+			border-end-end-radius: 36px;
+
+			> :last-child {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 8px;
+				width: 100%;
+				margin: 0;
+
+				> * {
+					width: auto;
+					margin: 0;
+				}
+			}
+			> :first-child span {
+				min-width: 140px;
+				font-size: 28px;
+			}
+		}
+		th:first-child,
+		td:first-child {
+			min-width: 9.5rem;
+			max-width: 9.5rem;
+		}
+	}
+}

@@ -2,5 +2,6 @@
 // separate build that loads nothing of the desk.
 import "./jalali";
 import "./jalali_picker";
+import "./date_field";
 import "./employee_app";
 import "./employee_app_look";

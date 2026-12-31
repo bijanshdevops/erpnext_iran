@@ -1170,6 +1170,7 @@ Let's quickly create a supplier with the minimal details required. You need the 
 (G) Balance Stock Value,(G) ارزش ماندهٔ موجودی
 (H) Expected Balance Stock Value,(H) ارزش ماندهٔ مورد انتظار موجودی
 (Purchase Order + Material Request + Actual Expense),(سفارش خرید + درخواست کالا + هزینه واقعی)
+(scheduled from,(از
 --Select a group--,--یک گروه انتخاب کنید--
 --Select a period--,--یک دوره انتخاب کنید--
 0 - Draft; 1 - Submitted; 2 - Cancelled,0 - پیش‌نویس؛ 1 - ثبت شده؛ 2 - لغو شده
@@ -1859,6 +1860,7 @@ Align left,چپ‌چین
 Align right,راست‌چین
 All Activities HTML,همه فعالیت‌ها (HTML)
 All BOMs,همه فهرست‌های مواد
+All Consecutive Shifts,همهٔ روزهای این شیفت
 All Departments,همهٔ دپارتمان‌ها
 All Differences,همهٔ تفاوت‌ها
 All DocTypes,همهٔ DocTypeها
@@ -3318,6 +3320,9 @@ Delete Gravatar URLs,حذف نشانی‌های Gravatar
 Delete Leads and Addresses,حذف سرنخ‌ها و نشانی‌ها
 "Delete Leads, Addresses and Contacts",حذف سرنخ‌ها، نشانی‌ها و مخاطبان
 Delete Page,حذف صفحه,Title of confirmation dialog
+Delete Shift Assignment?,تخصیص شیفت حذف شود؟
+Delete Shift Schedule Assignment?,زمان‌بندی شیفت حذف شود؟
+Delete Shift?,شیفت این روز حذف شود؟
 Delete entire page with fields,حذف کل صفحه با فیلدها,Button text
 Delete layout <strong>{0}</strong>?,چیدمان <strong>{0}</strong> حذف شود؟
 Delete naming rule {0}?,قاعدهٔ نام‌گذاری {0} حذف شود؟
@@ -3814,6 +3819,7 @@ Failed to download PDF,دانلود PDF انجام نشد
 Failed to load Kanban board,تابلوی کانبان بارگذاری نشد
 Failed to load data.,داده‌ها بارگذاری نشد.
 Failed to load settings,تنظیمات بارگذاری نشد
+Failed to perform action. Please try again later.,انجام نشد. کمی بعد دوباره امتحان کنید.
 Failed to personalize your setup,شخصی‌سازی راه‌اندازی انجام نشد
 Failed to remove permission.,دسترسی حذف نشد.
 Failed to save,ذخیره نشد
@@ -3989,6 +3995,7 @@ Found DocTypes,نوع سندها پیدا شد
 "Fraction of one day's salary that is paid for each day of this leave. For example, 0.60 pays 60% of the daily salary for a leave day, and the remaining 40% is deducted as Leave Without Pay. Enter 1 for fully paid and 0 for fully unpaid.",کسری از حقوق یک روز که برای هر روز این مرخصی پرداخت می‌شود. مثلاً 0.60 یعنی ۶۰٪ حقوق روزانه پرداخت و ۴۰٪ باقی‌مانده به‌عنوان مرخصی بدون حقوق کسر می‌شود. برای مرخصی کاملاً با حقوق 1 و کاملاً بدون حقوق 0 وارد کنید.
 Frappe CRM,Frappe CRM
 Frappe Framework Version,نسخهٔ Frappe Framework
+Frappe HR,منابع انسانی
 "Frappe no longer uses Gravatar because it can disclose hashed email addresses to a third-party service. To fully stop this behavior, existing Gravatar image URLs must be deleted.",Frappe دیگر از Gravatar استفاده نمی‌کند، چون ممکن است نشانی ایمیل درهم‌سازی‌شده را برای سرویس شخص ثالث آشکار کند. برای توقف کامل این رفتار، نشانی‌های تصویر Gravatar موجود باید حذف شوند.
 Free Item,کالای رایگان
 Free Item Rate,نرخ کالای رایگان
@@ -5166,6 +5173,7 @@ Module is required for a standard layout,برای چیدمان استاندار�
 Monitor Progress,پایش پیشرفت
 Month To Date,از ابتدای ماه تاکنون
 Month To Date(Company Currency),از ابتدای ماه تاکنون (ارز شرکت)
+Month View,نمای ماهانه
 Month(s) after the end of the invoice month,ماه پس از پایان ماه فاکتور
 Monthly Completed Work Order,دستور تولید تکمیل‌شده ماهانه
 Monthly Pay,حقوق ماهانه
@@ -5243,6 +5251,7 @@ New Item,کالای جدید
 New Journal Entry will be posted for the difference amount. The Posting Date can be modified.,برای مبلغ مابه‌التفاوت یک سند حسابداری جدید ثبت خواهد شد. تاریخ ثبت قابل تغییر است.
 New Opportunity (Last 1 Month),فرصت‌های تازه (ماه گذشته)
 New Revision,بازنگری تازه
+New Shift Assignment,شیفت تازه
 New Template,الگوی تازه
 New Workplace,محل کار جدید
 New account,حساب تازه
@@ -5379,6 +5388,7 @@ No result,بدون نتیجه
 No results,نتیجه‌ای نیست
 No results for {0},برای {0} نتیجه‌ای نیست
 No results for {0} within the current filters,با فیلترهای فعلی نتیجه‌ای برای {0} نیست
+No results found,موردی پیدا نشد
 No roles have access yet.,هنوز نقشی دسترسی ندارد.
 "No row in this table has the ID ""{0}"".",هیچ ردیفی در این جدول شناسه «{0}» را ندارد.
 No salary slip found to submit for the above selected criteria OR salary slip already submitted,هیچ فیش حقوقی برای ارائه برای معیارهای انتخابی بالا یا فیش حقوقی که قبلاً ثبت شده است یافت نشد
@@ -6612,6 +6622,8 @@ Role allowed to edit frozen stock,نقش مجاز به ویرایش موجودی
 Role allowed to override stop action,نقش مجاز به عبور از توقف
 "Role, pay, leave, probation and notice print from this offer.",نقش، حقوق، مرخصی، دوره آزمایشی و مهلت ترک کار از روی همین پیشنهاد چاپ می‌شوند.
 Root Type,نوع سرگروه
+Roster,برنامهٔ شیفت‌ها
+Roster:,برنامهٔ شیفت‌ها:
 Rotate,چرخاندن
 Round Free Qty,گرد کردن تعداد رایگان
 Round Off Account,حساب گرد کردن
@@ -7054,6 +7066,7 @@ Schedule Conflict,تداخل زمان‌بندی
 Schedule Date,تاریخ برنامه
 Schedule Interview,زمان‌بندی مصاحبه
 Schedule Send,زمان‌بندی ارسال
+Schedule Settings,تنظیمات تکرار
 Schedule a training,زمان‌بندی آموزش
 Schedule an interview,زمان‌بندی یک مصاحبه
 Schedule email,زمان‌بندی ایمیل
@@ -7068,6 +7081,7 @@ Scrap Material Cost,هزینه مواد ضایعاتی
 Scrap Material Cost(Company Currency),هزینه مواد ضایعاتی (ارز شرکت)
 Scrapped,اسقاط‌شده
 Search API Key,کلید API جستجو
+Search Employee,جستجوی کارمند
 Search Provider,ارائه‌دهندهٔ جستجو
 Search agents…,جستجوی عامل‌ها…
 "Search by item code, serial number or barcode",جستجو بر اساس کد کالا، شماره سریال یا بارکد
@@ -7172,6 +7186,7 @@ Select format,انتخاب قالب
 Select if any of the days selected for request are holidays,اگر هر یک از روزهای درخواست تعطیل است، انتخاب کنید
 Select item group,انتخاب گروه کالا
 Select item that you have sold along with quantity and rate.,کالای فروخته‌شده را همراه با مقدار و نرخ انتخاب کنید.
+Select option,انتخاب کنید
 Select period,انتخاب دوره
 Select table…,انتخاب جدول…
 Select taxes,انتخاب مالیات‌ها
@@ -7389,14 +7404,23 @@ Shift,شیفت
 Shift Actual End,پایان واقعی شیفت
 Shift Actual Start,شروع واقعی شیفت
 Shift Assignment Breakup,تفکیک تخصیص شیفت‌ها
+Shift Assignment created successfully!,شیفت ثبت شد
+Shift Assignment deleted successfully!,تخصیص شیفت حذف شد
+Shift Assignment updated successfully!,شیفت به‌روز شد
 Shift Assignments,تخصیص‌های شیفت
 Shift Dates,تاریخ‌های شیفت
 Shift Not Assigned,شیفت تخصیص داده نشده است
 Shift Request History,سابقه درخواست‌های شیفت
+Shift Schedule Assignment created successfully!,زمان‌بندی شیفت ثبت شد
+Shift Schedule Assignment deleted successfully!,زمان‌بندی شیفت حذف شد
 Shift Setup,راه‌اندازی شیفت
 Shift Start,شروع شیفت
 Shift Timing,ساعت شیفت
 Shift and Attendance,شیفت و حضور و غیاب
+Shift deleted successfully!,شیفت حذف شد
+Shift for {0},فقط {0}
+Shift moved successfully!,شیفت جابه‌جا شد
+Shift swapped successfully!,شیفت‌ها جابه‌جا شدند
 Shift {0} is not assigned to Employee {1} for this period.,شیفت {0} در این دوره به کارمند {1} تخصیص داده نشده است.
 Ship this off by default,به‌صورت پیش‌فرض خاموش عرضه شود
 Ship with the app,عرضه همراه برنامه
@@ -7799,6 +7823,7 @@ Support,پشتیبانی
 Swimlanes (Group By),مسیرها (گروه‌بندی بر اساس)
 "Switch between light, dark, or system theme",تغییر بین ظاهر روشن، تیره یا مثل سیستم
 "Switch between light, dark, or system theme.",جابه‌جایی بین پوسته روشن، تیره یا سیستم.
+Switch to Desk,رفتن به میز کار
 Switched back to Chromium: {0},به Chromium برگشت: {0}
 Sync Data,همگام‌سازی داده
 Sync Serial No Status,همگام‌سازی وضعیت شماره سریال
@@ -8171,6 +8196,9 @@ This site is in read-only mode - it is undergoing maintenance or being updated.,
 "This table is used to set details about the 'Item', 'Qty', 'Basic Rate', etc.","این جدول برای تنظیم جزئیات مربوط به ""کالا""، ""مقدار""، ""نرخ پایه"" و غیره استفاده می‌شود."
 "This will be appended to the Item Code of the variant. For example, if your abbreviation is ""SM"", and the item code is ""T-SHIRT"", the item code of the variant will be ""T-SHIRT-SM""","این به کد کالای گونه اضافه خواهد شد. به عنوان مثال، اگر مخفف شما ""SM"" و کد کالا ""T-SHIRT"" باشد، کد کالای گونه ""T-SHIRT-SM"" خواهد بود"
 This will be applied if no naming series is configured in Item master,اگر هیچ سری نام‌گذاری در اطلاعات پایه کالای پیکربندی نشده باشد، این مورد اعمال خواهد شد.
+This will delete Shift Assignment:,این تخصیص شیفت حذف می‌شود:
+This will delete Shift Schedule Assignment:,این زمان‌بندی شیفت حذف می‌شود:
+This will remove Shift Assignment:,این شیفت حذف می‌شود:
 This will submit Salary Slips and create accrual Journal Entry. Do you want to proceed?,این برگه های حقوق و دستمزد را ثبت می‌کند و سند حسابداری تعهدی ایجاد می‌کند. آیا شما می‌خواهید ادامه دهید؟
 This will update the warehouse and status of Serial Nos counted in {0} to match the stock ledger. Continue?,انبار و وضعیت شماره سریال‌های شمارش‌شده در {0} مطابق دفتر انبار به‌روز می‌شود. ادامه می‌دهید؟
 This workspace is hidden from other users. You can see it because you're a Workspace Manager.,این فضای کار از کاربران دیگر پنهان است. شما چون مدیر فضای کار هستید آن را می‌بینید.
@@ -8859,12 +8887,14 @@ Your trial ends in {0} days,دورهٔ آزمایشی شما {0} روز دیگر
 Your trial ends today,دورهٔ آزمایشی شما امروز تمام می‌شود
 Your upload is taken back before HR checks it.,فایل شما پیش از بررسی منابع انسانی پس گرفته می‌شود.
 Zoom,بزرگ‌نمایی
+[{0}] Shift Assignment {1},شیفت {0} ({1})
 `Allow Negative rates for Items`,«نرخ های منفی برای کالاها مجاز است»
 `doctype` and `fieldname` are required for deleting property setters.,برای حذف تنظیمات ویژگی، `doctype` و `fieldname` الزامی است.
 action,اقدام
 added {0} row(s) to {1},{0} ردیف به {1} اضافه کرد
 after {0} committed,پس از {0} تعهدشده
 an operator,یک اپراتور
+and all the shifts associated with it.,و همهٔ شیفت‌های آن.
 "and then ""Add to Home Screen""",و سپس «Add to Home Screen»
 and {0} more,و {0} مورد دیگر
 app ships this off,برنامه این را خاموش عرضه می‌کند
@@ -8917,6 +8947,7 @@ renamed,تغییر نام یافت
 rgt,راست
 sales invoices,فاکتورهای فروش
 sales orders,سفارش‌های فروش
+scheduled for,در تاریخ
 set {0} to,{0} را قرار داد روی
 set {0} to {1} in row #{2},{0} را در ردیف #{2} روی {1} قرار داد
 stock consumption,مصرف انبار
