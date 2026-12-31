@@ -104,6 +104,7 @@ RULES = (
 	),
 	(r"(?i)supplier", _plain((rf"ت[اأ]مین{_SPACE}کنند(?=[هگ])", f"تأمین{Z}کنند"))),
 	(r"(?i)address", _plain((rf"آدرس{_SPACE}ها", f"نشانی{Z}ها"), (r"آدرس", "نشانی"))),
+	(r"(?i)\btasks?\b", _plain((r"تسک", "وظیفه"))),
 	(r"(?i)item groups?", _plain((r"گروه کالاهای(?= والد)", "گروه کالای"))),
 )
 # English that names something else with one of the words above
@@ -453,6 +454,13 @@ LABELS = {
 	"Horizontal Balance Sheet (Columnar)": "ترازنامهٔ افقی (ستونی)",
 	"Horizontal Profit and Loss (Columnar)": "سود و زیان افقی (ستونی)",
 	"ERPNext Iran": "GreenLanCo ERP",  # the module, which keeps its old name
+	"Budgets": "بودجه‌ها",
+	"Completed Tasks": "وظیفه‌های تکمیل‌شده",
+	"Dependent Tasks": "وظیفه‌های وابسته",
+	"Delayed Tasks Summary": "خلاصهٔ وظیفه‌های عقب‌افتاده",
+	"Open Tasks": "وظیفه‌های باز",
+	"All the mandatory tasks for employee creation are not completed yet.": "وظیفه‌های اجباری برای ایجاد کارمند هنوز تکمیل نشده‌اند.",
+	"Open tasks": "وظیفه‌های باز",
 	"Financial Ratios Analysis": "تحلیل نسبت‌های مالی",
 }
 for _n in range(1, 11):

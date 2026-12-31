@@ -1731,6 +1731,98 @@ class TestIranLocalization(FrappeTestCase):
 		finally:
 			html(*before)
 
+	def test_project_costs_by_jalali_month(self):
+		"""The Costing tab of a project (ERPNext 16): 29 Aban and 4 Azar are both in November."""
+		from unittest.mock import patch
+
+		try:
+			from erpnext.projects.doctype.project.costing import accounts as accounts_module
+			from erpnext.projects.doctype.project.costing import budgets
+			from erpnext.projects.doctype.project.costing.accounts import ProjectAccounts
+			from erpnext.projects.doctype.project.costing.project_costing import ProjectCosting
+		except ImportError:
+			return  # ERPNext 15; CI takes a skipped test for a failure
+		from erpnext_iran.overrides import budget_periods, project_periods, trend_periods
+
+		for periods in (trend_periods, budget_periods, project_periods):
+			periods.apply()
+
+		def jalali(on):
+			frappe.db.set_single_value("Iran Localization Settings", "jalali_report_periods", on)
+			frappe.clear_document_cache("Iran Localization Settings", "Iran Localization Settings")
+
+		self.addCleanup(jalali, 1)
+		jalali(1)
+		project = frappe.get_doc(
+			{"doctype": "Project", "project_name": "پروژهٔ آزمون ماه شمسی", "company": COMPANY}
+		).insert()
+		activity = frappe.get_doc({"doctype": "Activity Type", "activity_type": "کار آزمون ماه شمسی"}).insert().name
+		parent = frappe.db.get_value(
+			"Account", {"company": COMPANY, "root_type": "Expense", "is_group": 1, "parent_account": ["is", "set"]}
+		)
+		account = frappe.get_doc(
+			{"doctype": "Account", "account_name": "هزینهٔ آزمون پروژه", "company": COMPANY, "parent_account": parent}
+		).insert().name  # fmt: skip
+		for date, amount in (("2026-11-20", 100), ("2026-11-25", 30), ("2026-12-21", 7)):
+			frappe.get_doc({
+				"doctype": "Journal Entry", "company": COMPANY, "posting_date": date,
+				"accounts": [
+					{"account": account, "project": project.name, "debit_in_account_currency": amount,
+					 "cost_center": frappe.get_cached_value("Company", COMPANY, "cost_center")},
+					{"account": get_account(COMPANY, "110101"), "credit_in_account_currency": amount},
+				],
+			}).insert().submit()  # fmt: skip
+			frappe.get_doc({
+				"doctype": "Timesheet", "company": COMPANY,
+				"time_logs": [{"activity_type": activity, "project": project.name, "hours": 2,
+							   "from_time": f"{date} 08:00:00", "costing_rate": amount}],
+			}).insert().submit()  # fmt: skip
+
+		def new_budget():
+			return frappe.get_doc({
+				"doctype": "Budget", "company": COMPANY, "budget_against": "Project", "project": project.name,
+				"account": account, "from_fiscal_year": "1405", "to_fiscal_year": "1405", "budget_amount": 1200,
+				"distribution_frequency": "Monthly", "distribute_equally": 1,
+			}).insert().submit()  # fmt: skip
+
+		def ledger():
+			accounts = ProjectAccounts(project.name).build()
+			self.assertEqual([(row["actual"], row["entries"]) for row in accounts["rows"]], [(137, 3)])
+			return {row["month"]: (row["actual"], round(row["budget"], 2)) for row in accounts["monthly"]}
+
+		def to_date():
+			budget = ProjectAccounts(project.name).budgets[account]
+			return round(budgets.monthly_budget_to_date(budget), 2)
+
+		def on_15_dey(value=None, *args):
+			return getdate(value or "2027-01-05", *args)
+
+		for module in (accounts_module, budgets, budget_periods):
+			patcher = patch.object(module, "getdate", on_15_dey)
+			patcher.start()
+			self.addCleanup(patcher.stop)
+
+		budget = new_budget()
+		months = ledger()
+		self.assertEqual([*months][0], "1405-01")
+		self.assertEqual([*months.items()][-3:], [("1405-08", (100, 800)), ("1405-09", (137, 900)), ("1405-10", (137, 1000))])
+		self.assertEqual(to_date(), 1000)
+		labour = {row["month"]: row["labour"] for row in ProjectCosting(project.name).monthly()}
+		self.assertEqual(labour, {"1405-08": 200, "1405-09": 74})
+
+		jalali(0)
+		labour = {row["month"]: row["labour"] for row in ProjectCosting(project.name).monthly()}
+		self.assertEqual(labour, {"2026-11": 260, "2026-12": 14})
+		budget.cancel()
+		new_budget()  # over Gregorian months
+		gregorian = to_date()
+		self.assertEqual(ledger()["2026-11"][0], 130)
+		jalali(1)
+		self.assertEqual(to_date(), gregorian)  # as ERPNext checks this budget
+		self.assertEqual(ledger()["1405-08"][0], 100)
+		accounts = ProjectAccounts(project.name)
+		self.assertAlmostEqual(sum(accounts.budgets[account]["by_month"].values()), 1200, 2)
+
 
 def read_dbf(data):
 	"""Records of a dBASE III file as {field: stripped text} (Persian fields stay Iran System bytes)."""

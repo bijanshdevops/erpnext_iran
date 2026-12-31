@@ -91,12 +91,24 @@ def _monthly_budget_to_date(original):
 
 	def monthly_budget_to_date(budget):
 		if not is_spread_by_jalali_month(budget["name"]):
+			if enabled():  # its months were made Jalali for the chart (overrides/project_periods.py)
+				budget = {**budget, "by_month": gregorian_months(budget["name"])}
 			return original(budget)
 		from erpnext.accounts.doctype.budget.budget import get_accumulated_monthly_budget
 
 		return get_accumulated_monthly_budget(budget["name"], getdate())
 
 	return monthly_budget_to_date
+
+
+def gregorian_months(budget):
+	months = {}
+	for row in frappe.get_all(
+		"Budget Distribution", filters={"parent": budget}, fields=["start_date", "amount"]
+	):
+		month = str(row.start_date)[:7]
+		months[month] = months.get(month, 0) + flt(row.amount)
+	return months
 
 
 # Budget Variance

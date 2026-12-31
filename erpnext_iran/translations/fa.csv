@@ -1712,6 +1712,7 @@ Add Job Applicant,افزودن متقاضی کار
 Add Local Holidays,افزودن تعطیلات محلی
 Add Material,افزودن ماده
 Add More,افزودن بیشتر
+Add Multiple Tasks,افزودن چند وظیفه
 Add Operation,افزودن عملیات
 Add Or Deduct,افزودن یا کسر
 Add Permission for {0},افزودن دسترسی برای {0}
@@ -1901,6 +1902,7 @@ All quantities of Item {0} in {1} are already linked to Assets.,همهٔ مقد�
 All tasks completed,همهٔ وظیفه‌ها انجام شده‌اند
 All tasks were cancelled,همهٔ وظیفه‌ها لغو شده‌اند
 All the items have been already returned.,همه کالاها قبلاً بازگردانده شده اند.
+All the mandatory tasks for employee creation are not completed yet.,وظیفه‌های اجباری برای ایجاد کارمند هنوز تکمیل نشده‌اند.
 "All the required items (raw materials) will be fetched from BOM and populated in this table. Here you can also change the Source Warehouse for any item. And during the production, you can track transferred raw materials from this table.",تمام کالاهای مورد نیاز (مواد اولیه) از فهرست مواد واکشی شده و در این جدول پر می‌شود. در اینجا شما همچنین می‌توانید انبار منبع را برای هر کالای تغییر دهید. و در حین تولید می‌توانید مواد اولیه انتقال یافته را از این جدول ردیابی کنید.
 All these items have already been Invoiced/Returned,همه این کالاها قبلاً صورتحساب/بازگردانده شده اند
 All without a budget,همه بدون بودجه
@@ -2142,6 +2144,7 @@ Asset Item Code,کد کالای دارایی
 Asset Item Name,نام کالای دارایی
 Asset Maintenance,نگهداری دارایی
 Asset Maintenance Log,سابقه نگهداری دارایی
+Asset Maintenance Task,وظیفه نگهداری دارایی
 Asset Maintenance Team,تیم نگهداری دارایی
 Asset Movement,جابه‌جایی دارایی
 Asset Movement Item,ردیف جابه‌جایی دارایی
@@ -2499,6 +2502,7 @@ Budget records,رکوردهای بودجه
 Budget to date,بودجه تا امروز
 Budget vs spend by account,بودجه در برابر هزینه به تفکیک حساب
 Budget − spent − committed,بودجه − هزینه‌شده − تعهدشده
+Budgets,بودجه‌ها
 "Build a multi-level BOM by hand or from a CAD design, plan its operations, and create the BOMs.",فهرست مواد چندسطحی را دستی یا از طرح CAD بسازید، عملیاتش را برنامه‌ریزی کنید و فهرست‌ها را ایجاد کنید.
 Build a salary structure,ساخت ساختار حقوق
 "Build a salary structure, assign it and run payroll.",ساختار حقوق بسازید، آن را تخصیص دهید و حقوق را محاسبه کنید.
@@ -2588,8 +2592,10 @@ Cannot change docstatus from 1 (Submitted) to 0 (Draft),نمی‌توان وضع
 Cannot change the company or company shareholder status while shares or submitted share transfers exist,تا وقتی سهام یا انتقال سهام ثبت‌شده وجود دارد، شرکت یا وضعیت «شرکت سهام‌دار» را نمی‌توان تغییر داد
 Cannot change {0} for company {1} since it has active assets in this category,{0} شرکت {1} را نمی‌توان تغییر داد، چون در این دسته دارایی فعال دارد
 Cannot change {0} of a certificate that is used in Tax Withholding Entries,{0} گواهی به‌کاررفته در ثبت‌های کسر مالیات را نمی‌توان تغییر داد
+Cannot complete task {0} as its dependant task {1} are not completed / cancelled.,نمی‌توان وظیفه {0} را تکمیل کرد زیرا وظیفه‌های وابستهٔ آن ({1}) هنوز تکمیل یا لغو نشده‌اند.
 Cannot contain a comma,نمی‌تواند ویرگول داشته باشد
 Cannot contain {0} or {1},نمی‌تواند {0} یا {1} داشته باشد
+Cannot convert Task to non-group because the following child Tasks exist: {0}.,نمی‌توان وظیفه را به غیر گروهی تبدیل کرد زیرا وظیفه‌های فرزند زیر وجود دارند: {0}.
 Cannot create Intercompany {0}. All items in the source {1} have already been fully invoiced. Please check the existing linked {2}s.,امکان ایجاد {0} بین‌شرکتی وجود ندارد. تمام کالاهای {1} منبع قبلاً به طور کامل فاکتور شده‌اند. لطفاً {2}های پیوندشده موجود را بررسی کنید.
 Cannot create Intercompany {0}. All items in the source {1} have already been fully ordered. Please check the existing linked {2}s.,ایجاد {0} بین‌شرکتی ممکن نیست. همه کالاهای {1} مبنا قبلاً کامل سفارش داده شده‌اند. {2}های مرتبط موجود را بررسی کنید.
 Cannot create Material Request for item {0} in group warehouse {1}.,نمی‌توان درخواست کالا برای کالای {0} در انبار گروه {1} ایجاد کرد.
@@ -2719,6 +2725,7 @@ Checks an item against its quality parameters.,کالا را با پارامتر
 Cheque Print Format Requires Review,قالب چاپ چک نیاز به بررسی دارد
 Cheque/Reference Date,تاریخ چک / مرجع
 Cheque/Reference No,شماره چک / مرجع
+Child Task exists for this Task. You can not delete this Task.,وظیفه فرزند برای این وظیفه وجود دارد. شما نمی‌توانید این وظیفه را حذف کنید.
 Child table rows laid out with your own template,ردیف‌های جدول با الگوی خود شما
 Choose a starting point for your print format.,نقطهٔ شروع قالب چاپ را انتخاب کنید.
 Choose an agent,یک عامل انتخاب کنید
@@ -2839,6 +2846,7 @@ Complete or skip {0} on onboarding {1} before creating the employee,پیش از 
 Complete the earlier steps before continuing.,پیش از ادامه، مرحله‌های قبل را کامل کنید.
 Completed On,تکمیل‌شده در
 Completed Qty,مقدار تکمیل‌شده
+Completed Tasks,وظیفه‌های تکمیل‌شده
 Completed by Assignee,انجام‌شده به تفکیک مسئول
 Completed by Completed On,انجام‌شده به تفکیک تاریخ انجام
 Completed over Time,انجام‌شده در طول زمان
@@ -3057,6 +3065,7 @@ Create Shift Type,ساخت نوع شیفت
 Create Stock Entry,ایجاد سند انبار
 Create Stock Reconciliation,ایجاد انبارگردانی
 Create Supplier Quotation,ایجاد استعلام قیمت تأمین‌کننده
+Create Task,ایجاد وظیفه
 Create Template,ساخت الگو
 Create Training Event,ساخت رویداد آموزشی
 Create Training Program,ساخت برنامه آموزشی
@@ -3378,7 +3387,11 @@ Department wise Expense Claims,مطالبه هزینه هر دپارتمان
 Department wise Timesheet Hours,ساعت کارکرد هر دپارتمان
 Department {0} is not in {1},دپارتمان {0} در {1} نیست
 Dependant SLE Voucher Detail No,شماره جزئیات سند ثبت انبار وابسته
+Dependent Task,وظیفه وابسته
+Dependent Task {0} is not a Template Task,وظیفه وابسته {0} یک وظیفه الگو نیست
+Dependent Tasks,وظیفه‌های وابسته
 Depends on Payment Days,وابسته به روزهای پرداخت
+Depends on Tasks,بستگی به وظیفه‌ها دارد
 Depends on: {0},وابسته به: {0}
 Depreciation Entry,سند استهلاک
 Depreciation Expense Account,حساب هزینه استهلاک
@@ -3528,11 +3541,13 @@ Duplicate Assignment,تخصیص تکراری
 Duplicate Item Group,گروه کالای تکراری
 Duplicate Kanban Board,کپی تابلوی کانبان
 Duplicate Label,برچسب تکراری
+Duplicate Project with Tasks,تکرار پروژه با وظیفه‌ها
 Duplicate entry against the item code {0} and manufacturer {1},ثبت تکراری در برابر کد کالای {0} و تولید کننده {1}
 Duplicate item group found in the item group table,گروه کالای تکراری در جدول گروه کالا یافت شد
 Dynamic Condition,شرط متغیر
 EAN-12,EAN-12
 ERPNext Integrations,یکپارچه‌سازی‌های ERPNext
+ERPNext Iran,GreenLanCo ERP
 ERPNext will make a stock ledger entry for each transaction of this item. Keep unchecked for non-stock or service items.,ERPNext برای هر تراکنش این کالا یک ثبت دفتر موجودی ایجاد می‌کند. برای کالاهای غیرموجودی یا خدماتی، این گزینه را خالی بگذارید.
 Each Transaction,با هر تراکنش
 Each employee's attendance for every day of the month.,حضور و غیاب هر کارمند در تک‌تک روزهای ماه.
@@ -3782,6 +3797,7 @@ Expand {0},باز کردن {0}
 Expected Amount,مبلغ مورد انتظار
 Expected Delivery Date,تاریخ تحویل مورد انتظار
 Expected End Date,تاریخ پایان مورد انتظار
+Expected End Date should be less than or equal to parent task's Expected End Date {0}.,تاریخ پایان مورد انتظار باید کمتر یا مساوی با تاریخ پایان مورد انتظار وظیفه والد {0} باشد.
 Expected End date,تاریخ پایان مورد انتظار
 Expected Hrs,ساعت مورد انتظار
 Expected Start Date,تاریخ شروع مورد انتظار
@@ -4048,6 +4064,7 @@ Fully Paid,کامل پرداخت‌شده
 Fw: {0},چارچوب: {0}
 GL Balance (Account Currency),ماندهٔ دفتر کل (واحد پول حساب)
 Gain/Loss Account on Asset Disposal,حساب سود / زیان فروش دارایی
+Gantt chart of all tasks.,نمودار گانت از همه وظیفه‌ها.
 Gap,فاصله
 Gender Diversity Ratio,نسبت تنوع جنسیتی
 Genderqueer,جنسیت‌کوئیر
@@ -4969,6 +4986,7 @@ Link {0} URL,نشانی پیوند {0}
 Link {0} title,عنوان پیوند {0}
 Linked Field,فیلد مرتبط
 Linked Job Offer {0} was {1}. Please update the Job Offer status if this hire was intended.,پیشنهاد کار {0} در وضعیت {1} بود. اگر این استخدام مورد نظر بوده، وضعیت پیشنهاد کار را به‌روز کنید.
+Linked Project {} and Tasks deleted.,پروژه پیوند شده {} و وظیفه‌ها حذف شدند.
 Linked with submitted documents,مرتبط با اسناد ثبتی
 Linking to Supplier Failed. Please try again.,پیوند به تأمین‌کننده انجام نشد. لطفا دوباره تلاش کنید.
 Links To,پیوند به
@@ -5025,6 +5043,8 @@ Maintenance Manager {0} must be a member of the team.,مدیر نگه‌داری
 Maintenance Schedule,برنامه نگهداری
 Maintenance Schedule Item,کالای زمان‌بندی نگهداری
 Maintenance Status has to be Cancelled or Completed to Submit,برای ثبت، وضعیت نگهداری باید لغو یا تکمیل شود
+Maintenance Task,وظیفه تعمیر و نگهداری
+Maintenance Tasks,وظیفه‌های تعمیر و نگهداری
 Maintenance Visit,بازدید نگهداری
 Major/Optional Subjects,رشته / گرایش
 Make Adjustment Entry,ساخت سند تعدیل
@@ -5255,6 +5275,7 @@ New Journal Entry will be posted for the difference amount. The Posting Date can
 New Opportunity (Last 1 Month),فرصت‌های تازه (ماه گذشته)
 New Revision,بازنگری تازه
 New Shift Assignment,شیفت تازه
+New Task,وظیفه جدید
 New Template,الگوی تازه
 New Workplace,محل کار جدید
 New account,حساب تازه
@@ -5266,6 +5287,7 @@ New joiners,تازه‌واردها
 "New lines separated list of strings representing ways to contact people responsible for this client, typically email addresses.",فهرست رشته‌هایی که با خطوط جدید جدا شده‌اند و راه‌های تماس با افراد مسئول این کلاینت را نشان می‌دهند، معمولاً نشانی‌های ایمیل.
 New notifications will show up here.,اعلان‌های تازه اینجا نمایش داده می‌شوند.
 New passwords do not match,رمزهای عبور تازه یکسان نیستند
+New task,وظیفه جدید
 Next Depreciation Date,تاریخ استهلاک بعدی
 Next Milestone,نقطهٔ عطف بعدی
 No Available Purchase Row,ردیف خرید در دسترسی نیست
@@ -5373,6 +5395,7 @@ No of Shares,تعداد سهام
 No one found,کسی پیدا نشد
 No open Material Requests found for the given criteria.,هیچ درخواست کالا بازی با معیارهای داده‌شده یافت نشد.
 No open Sales Orders found for this Sales Forecast's items. Use {0} to see the forecasted demand.,برای کالاهای این پیش‌بینی فروش سفارش بازی پیدا نشد. برای دیدن تقاضای پیش‌بینی‌شده از {0} استفاده کنید.
+No open task,هیچ وظیفه بازی نیست
 No open tasks,وظیفهٔ بازی نیست
 No operations in this BOM,این فهرست مواد عملیات ندارد
 No options,گزینه‌ای نیست
@@ -5614,7 +5637,9 @@ Open Salary Register,باز کردن دفتر حقوق
 Open Shift & Attendance,باز کردن شیفت و حضور و غیاب
 Open Source applications for the web.,برنامه‌های متن‌باز برای وب.
 Open Supplier Quotations,استعلام‌های قیمت باز
+Open Task,وظیفه باز
 Open Task List,باز کردن فهرست وظیفه‌ها
+Open Tasks,وظیفه‌های باز
 Open Tasks by Assignee,وظیفه‌های باز به تفکیک مسئول
 Open Tax & Benefits,باز کردن مالیات و مزایا
 Open Tenure,باز کردن سابقه خدمت
@@ -5632,6 +5657,7 @@ Open in full page,باز کردن در صفحهٔ کامل
 Open in new tab,باز کردن در زبانهٔ تازه
 Open profile,باز کردن نمایه
 Open purchase orders + material requests,سفارش‌های خرید باز + درخواست‌های کالا
+Open tasks,وظیفه‌های باز
 Open template,باز کردن الگو
 Open the Desk,باز کردن میز کار
 Open the app dock,باز کردن نوار برنامه
@@ -5732,6 +5758,7 @@ Over by,بیشتر به اندازهٔ
 Over estimate,بیشتر از برآورد
 Overdue,سررسید گذشته
 Overdue Deliveries,تحویل‌های عقب‌افتاده
+Overdue Tasks,وظیفه‌های معوقه
 Overdue and Discounted,سررسیدگذشته و تخفیف‌خورده
 Overdue {0} · {1}% of unpaid bills,سررسیدگذشته {0} · {1}٪ صورتحساب‌های پرداخت‌نشده
 "Overdue, blocked, unassigned, or due in the next {0} days",سررسیدگذشته، متوقف، بدون مسئول، یا با سررسید تا {0} روز آینده
@@ -5803,7 +5830,9 @@ Parent Node,گرهٔ والد
 Parent Sales Person,کارشناس فروش والد
 Parent Supplier Group,گروه تأمین‌کننده والد
 Parent Task,وظیفه والد
+Parent Task {0} is not a Template Task,وظیفه والد {0} یک وظیفه الگو نیست
 Parent Task {0} is not in Project {1}. Pick a group task of the same project.,وظیفه والد {0} در پروژه {1} نیست. یک وظیفه گروهی از همان پروژه انتخاب کنید.
+Parent Task {0} must be a Group Task,وظیفه والد {0} باید یک وظیفه گروهی باشد
 Parent Warehouse,انبار والد
 Parent Warehouse {0} must be a group warehouse of Company {1},انبار والد {0} باید انبار گروهی شرکت {1} باشد
 Parent Warehouse {0} must be a group warehouse of company {1},انبار والد {0} باید انبار گروهی شرکت {1} باشد
@@ -6200,8 +6229,10 @@ Proforma Invoice Item,کالای پیش‌فاکتور
 Progress % for a task must be between 0 and 100.,درصد پیشرفت وظیفه باید بین ۰ و ۱۰۰ باشد.
 Progress updates,گزارش‌های پیشرفت
 "Progress, deadlines, workload and costs for this project will show up here once tasks are added.",پس از افزودن وظیفه، پیشرفت، مهلت‌ها، حجم کار و هزینه‌های این پروژه اینجا دیده می‌شود.
+Project Template Task,وظیفه الگوی پروژه
 Project Template {0} is disabled,الگوی پروژهٔ {0} غیرفعال است
 Project Update,گزارش پیشرفت پروژه
+Project activity / task.,فعالیت / وظیفه پروژه
 Project cost,هزینهٔ پروژه
 Project wise Stock Tracking,پیگیری موجودی به تفکیک پروژه
 Project {0} is only {1} complete. Complete or cancel its tasks first.,پروژه {0} فقط {1} پیشرفت دارد. ابتدا وظایف آن را تکمیل یا لغو کنید.
@@ -7331,6 +7362,7 @@ Set Landed Cost Based on Purchase Invoice Rate,محاسبه بهای تمام‌
 Set Operating Cost / Secondary Items From Sub-assemblies,تنظیم هزینه عملیاتی / کالاهای ثانویه از زیرمونتاژها
 Set Operating Cost Based On BOM Quantity,تنظیم هزینه عملیاتی بر اساس مقدار فهرست مواد
 Set Process Loss Item Quantity,تنظیم مقدار کالای هدررفت فرآیند
+Set Project and all Tasks to status {0}?,پروژه و همه وظیفه‌ها روی وضعیت {0} تنظیم شود؟
 Set Purchase Date,تاریخ خرید را وارد کنید
 Set Purpose to Opening Stock to set the stock opening balance.,برای ثبت موجودی افتتاحیه، هدف را «موجودی افتتاحیه» قرار دهید.
 Set Reserve Warehouse,تعیین انبار رزرو
@@ -7862,13 +7894,22 @@ Target Warehouse is set for some items but the customer is not an internal custo
 Target Warehouse {0} must be same as Delivery Warehouse {1} in the Subcontracting Inward Order Item.,انبار مقصد {0} باید با انبار تحویل {1} در کالای سفارش پیمانکاری فرعی ورودی یکسان باشد.
 Task,وظیفه
 Task Completion,تکمیل وظیفه
+Task Depends On,وظیفه بستگی دارد
+Task Description,شرح وظیفه
 Task List,فهرست وظیفه‌ها
+Task Name,نام وظیفه
 Task Progress,پیشرفت وظیفه
+Task Type,نوع وظیفه
 Task Weight,وزن وظیفه
+Task id is required.,شناسه وظیفه الزامی است.
 Task updated,وظیفه به‌روز شد
+Task {0} depends on Task {1}. Please add Task {1} to the Tasks list.,وظیفه {0} به وظیفه {1} بستگی دارد. لطفاً وظیفه {1} را به لیست وظیفه‌ها اضافه کنید.
 Task {0} does not belong to Asset Maintenance {1},وظیفهٔ {0} متعلق به نگه‌داری دارایی {1} نیست
 Task {0} has child tasks in another project. Move them out of this group first.,وظیفه {0} زیروظایفی در پروژه دیگری دارد. ابتدا آن‌ها را از این گروه خارج کنید.
+Tasks,وظیفه‌ها
+Tasks Completed,وظیفه‌ها تکمیل شد
 Tasks Delivered,وظیفه‌های تحویل‌شده
+Tasks Overdue,وظیفه‌های معوقه
 Tasks by Outcome,وظیفه‌ها به تفکیک نتیجه
 Tasks by Status,وظیفه‌ها به تفکیک وضعیت
 Tasks cannot be sorted by {0} {1},وظیفه‌ها را نمی‌توان بر اساس {0} {1} مرتب کرد
@@ -7914,6 +7955,7 @@ Template <strong>{0}</strong> updated,الگوی <strong>{0}</strong> به‌ر�
 Template Item,کالای الگو
 Template Item Selected,کالای الگو انتخاب شد
 Template Name,نام الگو
+Template Task,وظیفه الگو
 Template Type,نوع الگو
 Template applied,الگو اعمال شد
 Template not found,الگو پیدا نشد
@@ -8091,8 +8133,8 @@ The steps of a process you follow to keep quality in check.,مرحله‌های 
 "The stock has been reserved for the following Items and Warehouses, un-reserve the same to {0} the Stock Reconciliation: <br /><br /> {1}",موجودی برای اقلام و انبارهای زیر رزرو شده است، همان را در {0} انبارگردانی لغو کنید: <br /><br /> {1}
 "The stock qty and value of the selected items are set right on this date, without reposting. Stock and accounting reports before it keep the old values, and no stock transaction can be posted before it for these items afterwards.",مقدار و ارزش موجودی کالاهای انتخاب‌شده در این تاریخ بدون ثبت مجدد درست می‌شود. گزارش‌های انبار و حسابداری پیش از آن مقدارهای قدیمی را نگه می‌دارند و پس از آن نمی‌توان برای این کالاها تراکنشی پیش از این تاریخ ثبت کرد.
 The tariff code an item is declared under at customs.,کد تعرفه‌ای که کالا با آن در گمرک اظهار می‌شود.
-"The task has been enqueued as a background job. In case there is any issue on processing in background, the system will add a comment about the error on this Stock Reconciliation and revert to the Draft stage",تسک به عنوان یک کار پس‌زمینه در نوبت قرار گرفته است. در صورت وجود هرگونه مشکل در پردازش در پس‌زمینه، سیستم نظری در مورد خطا در این انبارگردانی اضافه می‌کند و به مرحله پیش‌نویس باز می‌گردد.
-"The task has been enqueued as a background job. In case there is any issue on processing in background, the system will add a comment about the error on this Stock Reconciliation and revert to the Submitted stage",تسک به عنوان یک کار پس‌زمینه در نوبت قرار گرفته است. در صورت وجود هرگونه مشکل در پردازش در پس‌زمینه، سیستم نظری در مورد خطا در این انبارگردانی اضافه می‌کند و به مرحله ثبت باز می‌گردد.
+"The task has been enqueued as a background job. In case there is any issue on processing in background, the system will add a comment about the error on this Stock Reconciliation and revert to the Draft stage",وظیفه به عنوان یک کار پس‌زمینه در نوبت قرار گرفته است. در صورت وجود هرگونه مشکل در پردازش در پس‌زمینه، سیستم نظری در مورد خطا در این انبارگردانی اضافه می‌کند و به مرحله پیش‌نویس باز می‌گردد.
+"The task has been enqueued as a background job. In case there is any issue on processing in background, the system will add a comment about the error on this Stock Reconciliation and revert to the Submitted stage",وظیفه به عنوان یک کار پس‌زمینه در نوبت قرار گرفته است. در صورت وجود هرگونه مشکل در پردازش در پس‌زمینه، سیستم نظری در مورد خطا در این انبارگردانی اضافه می‌کند و به مرحله ثبت باز می‌گردد.
 "The tasks to finish when someone joins, reused for every new hire. See [Employee Onboarding](https://docs.frappe.io/hr/employee-onboarding).",کارهایی که هنگام پیوستن هر نفر انجام می‌شود و برای هر استخدام دوباره به کار می‌رود. [راهنما](https://docs.frappe.io/hr/employee-onboarding)
 The tax rate for each range of income. See [Income Tax Slab](https://docs.frappe.io/hr/income-tax-slab).,نرخ مالیات هر بازه درآمد. [راهنما](https://docs.frappe.io/hr/income-tax-slab)
 "The taxes and charges, like shipping or insurance, to add to purchases.",مالیات و هزینه‌هایی مثل حمل یا بیمه که به خرید اضافه می‌شود.
@@ -8220,6 +8262,7 @@ Timeline data is only available for Employee,داده‌های خط زمانی �
 Timesheet,برگه زمان کارکرد
 Timesheet Activity Breakup,تفکیک فعالیت‌های برگه زمان
 Timesheet Details,جزئیات برگه زمان کارکرد
+Timesheet for tasks.,برگه ساعات کار برای وظیفه‌ها
 To Bill,در انتظار صورتحساب
 To Date cannot be a future date,«تا تاریخ» نمی‌تواند در آینده باشد
 To Deliver,در انتظار تحویل
@@ -8331,6 +8374,7 @@ Total Salary Structure,کل ساختارهای حقوق
 Total Sales Amount (via Sales Order),جمع مبلغ فروش (از سفارش فروش)
 Total Sales amount (via Sales Order),جمع مبلغ فروش (از سفارش فروش)
 Total Shift Days,کل روزهای شیفت
+Total Tasks,کل وظیفه‌ها
 Total Taxes and Charges,جمع مالیات و هزینه‌ها
 Total Taxes and Charges (Company Currency),جمع مالیات و هزینه‌ها (ارز شرکت)
 Total Value Difference (Incoming - Outgoing),مغایرت ارزش (ورودی - خروجی)
@@ -8707,6 +8751,7 @@ Which warehouse received items go to.,کالاهای دریافتی به کدا�
 "While making a Purchase Receipt or Purchase Invoice from a Purchase Order, use the exchange rate on its posting date rather than inheriting it from the Purchase Order.",هنگام ایجاد رسید یا فاکتور خرید از روی سفارش خرید، نرخ ارز تاریخ همان سند به کار رود نه نرخ سفارش خرید.
 "Who answers incoming calls, and when.",چه کسی و کی به تماس‌های ورودی پاسخ می‌دهد.
 Who can see this workspace,چه کسی این فضای کار را می‌بیند
+"Who does what, by when. Tasks roll up into the project's progress. See [Task](https://docs.frappe.io/erpnext/user/manual/en/task).",چه کسی چه کاری را تا چه زمانی انجام می‌دهد. وظیفه‌ها در پیشرفت پروژه لحاظ می‌شوند. مشاهده [وظیفه](https://docs.frappe.io/erpnext/user/manual/en/task).
 Why is it rejected?,چرا رد می‌شود؟
 Width (px),پهنا (px)
 "With no Pending Qty and no Process Loss Qty, the Completed Qty can be up to {0} as per the Overproduction Percentage For Work Order ({1}) in Manufacturing Settings.",بدون مقدار در انتظار و ضایعات فرآیند، مقدار تکمیل‌شده طبق «درصد تولید مازاد دستور تولید» ({1}) در تنظیمات تولید می‌تواند تا {0} باشد.
@@ -8788,6 +8833,7 @@ You are not authorized to set Frozen value,شما مجاز به تنظیم مق�
 You are not permitted to access Company {0},شما مجوز دسترسی به شرکت {0} را ندارید
 You are not permitted to access the CTC report of another employee.,اجازه دیدن گزارش هزینه کل کارمند دیگر را ندارید.
 You are not permitted to access this file.,شما اجازهٔ دسترسی به این فایل را ندارید.
+You are not permitted to create a Task for Project {0},شما مجاز به ایجاد وظیفه برای پروژه {0} نیستید
 You are not permitted to link or update User {0},شما اجازهٔ پیوند یا به‌روزرسانی کاربر {0} را ندارید
 You are not permitted to repair the Stock Ledger Entries of {0} {1},شما مجوز اصلاح ثبت‌های دفتر انبار {0} {1} را ندارید
 You are not permitted to update another employee's goal.,اجازه تغییر هدف کارمند دیگر را ندارید.
@@ -8958,6 +9004,7 @@ submission,ثبت
 submit,ثبت
 submitted,ثبت شده
 submitted this document,این سند را ثبت کرد
+tasks,وظیفه‌ها
 the app,برنامه
 the sidebar generated from this module's contents,نوار کناری ساخته‌شده از محتوای این ماژول
 the site's,چینش سایت
@@ -9249,4 +9296,3 @@ working days,روزهای کاری
 {0}: {1} has an invalid {2},{0}: {1} دارای {2} نامعتبر است
 {0}: {1} moved out of {2},{0}: {1} از {2} بیرون آمد
 {} Published,{} منتشر شده
-ERPNext Iran,GreenLanCo ERP
